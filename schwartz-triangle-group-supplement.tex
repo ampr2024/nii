@@ -44,11 +44,7 @@ urlcolor=blue!50!black]{hyperref}
 \DeclareMathOperator{\Ax}{Ax}
 \newcommand{\Dih}{\mathrm{Dih}}
 % wall form, its matrix, the matrix of the form v -> Phi(Jv)
-\newcommand{\bPhi}{\boldsymbol{\Phi}}
-\newcommand{\bPhiJ}{\boldsymbol{\Phi}^{J}}
 \newcommand{\Vc}{\mathcal V}
-\newcommand{\are}{a_{\mathrm{re}}}
-\newcommand{\aim}{a_{\mathrm{im}}}
 \newcommand{\eperp}[1]{e_{#1}^{\perp}}
 \newcommand{\fp}{\mathfrak p}
 \DeclareRobustCommand{\nn}{n}
@@ -72,7 +68,7 @@ Liverpool L69~7ZL, UK}
 
 \subjclass[2020]{Primary 22E40; Secondary 20H10, 32M15, 51M10}
 \keywords{Complex hyperbolic triangle groups, bisectors, screw-parabolic
-isometries, certificates}
+isometries}
 \hypersetup{pdftitle={Supplement to Schwartz's conjecture for
 (n,infinity,infinity) complex hyperbolic triangle groups},pdfauthor={Krishnendu
 Gongopadhyay and Anna Pratoussevitch}}
@@ -89,11 +85,7 @@ the critical parameter $\theta_B(n)$ the half-space of points closer to
 $I_1P$ than to $P$ meets its image under a rotation about $P$, and that at
 $\theta_B(n)$ no bisector whose sides are exchanged by $I_1$ can replace
 its boundary; this explains why the paper uses a trapping region bounded
-by two bisectors. We also record numerical remarks on the
-estimates for the wedge conditions, a conditional version of an elementary
-slice inequality, a shorter argument for $n=10$, and an independent
-computer-assisted verification of the nonadjacent rotation conditions for
-$10\le n\le14$, by certificates in exact rational arithmetic.
+by two bisectors.
 \end{abstract}
 
 \maketitle
@@ -104,12 +96,14 @@ conjecture for the complex hyperbolic triangle groups of type
 $(n,\infty,\infty)$. It collects material that is not needed for the
 proofs of the main results of~\cite{P} and is only mentioned there. We use the notation and conventions
 of~\cite{P} throughout, and refer to its statements, sections, tables and
-equations in the form \cite[Lemma~3.6]{P},
-\cite[Section~5]{P} or \cite[(24)]{P}. The four
-sections that follow can be read independently of each other.
+equations in the form \cite[Lemma~2.2.6]{P},
+\cite[Section~2.4]{P} or \cite[(22)]{P}.
 
 Section~\ref{sec:obstruct} explains why the single cap $D$, bounded by the
-bisector of $P$ and $JP$, is not enough for $n\ge10$. At the critical
+bisector of $P$ and $JP$, is not enough for $n\ge10$. At the parameter
+$\theta=\pi/n$ the caps $D$ and $RD$ are disjoint exactly when $n\le9$; the
+slice of the caps in an $R$-invariant complex geodesic shows why
+(Proposition~\ref{prop:endpoint} and Figure~\ref{fig:caps}). At the critical
 parameter $\theta_B(n)$ the element $g=RJ$ is screw-parabolic, and its screw
 motion makes $D$ overlap its rotation $RD$
 (Proposition~\ref{prop:obstruct}); moreover, no bisector whose sides are
@@ -119,48 +113,160 @@ $\theta_V(n)$ above which the single cap still works
 (Proposition~\ref{prop:capthreshold}) and lists its numerical values
 (Table~\ref{tab:thresholds}).
 
-Section~\ref{sec:estimates} records numerical remarks on the estimates for
-the cone condition (W2) and the harmonic condition (W3) in
-\cite[Part~3]{P}, and a conditional version of the elementary
-slice inequality \cite[Lemma~C.1]{P} (Lemma~\ref{lem:E2univ}).
-
-Section~\ref{sec:n10} shows that for $n=10$ the harmonic condition (W3)
-follows directly from the cone condition (W2)
-(Proposition~\ref{prop:n10cone}).
-
-Section~\ref{sec:comp} gives the matrix formulation of the wedge conditions
-and an independent, computer-assisted verification of the nonadjacent
-rotation conditions for $10\le n\le14$ by certificates
-(Proposition~\ref{prop:cert}).
-
-\emph{Use of computers.} The program \texttt{free\_bounds.py}
-in~\cite{Code}, which checks the numerical inequalities of~\cite{P} in
-exact rational arithmetic, also checks the identities and root counts in
-the proof of Lemma~\ref{lem:E2univ} and the three bounds of
-Proposition~\ref{prop:n10cone} (SHA-256 checksum
-\texttt{b9348766\ldots ffa3fafd}). Proposition~\ref{prop:cert} is proved by a run of the
-program \texttt{cert\_W2W3.py} in~\cite{Code}
-(Section~\ref{ssec:verifier}). The values in Table~\ref{tab:thresholds},
-in Remark~\ref{rem:twomethods} and in Section~\ref{ssec:margin} are
-numerical observations and are not used in any proof.
+\emph{Use of computers.} The program \texttt{identities.py}
+in~\cite{Code} checks the comparisons in Section~\ref{ssec:critical}. The
+values in Table~\ref{tab:thresholds} are numerical observations and are not
+used in any proof.
 
 \section{Why one bisector is not enough for
 \texorpdfstring{$n\ge10$}{n>=10}}\label{sec:obstruct}
-The results of this section are not used in the proof of
-\cite[Theorem~A]{P}. They explain why the wedge of
-\cite[Part~2]{P} is used.
+The results of this section are not used in the proofs of
+\cite[Theorems~A and~B]{P}. They explain why the wedge of
+\cite[Section~3]{P} is used.
 
 \subsection{What changes beyond \texorpdfstring{$n=9$}{n=9}}\label{ssec:changes}
-For $n\ge10$ we have $3\sin(\pi/n)<1$ by \cite[Lemma~3.6]{P}, and the
-argument of \cite[Section~5]{P} breaks down at $\theta=\pi/n$ in two
+For $n\ge10$ we have $3\sin(\pi/n)<1$ by \cite[Lemma~2.2.6]{P}, and the
+argument of \cite[Section~2.4]{P} breaks down at $\theta=\pi/n$ in two
 ways. First, $W_B$ is regular elliptic there
-(\cite[Proposition~3.7]{P}), so $\rho_\theta$ is not a discrete embedding
+(\cite[Proposition~2.2.7]{P}), so $\rho_\theta$ is not a discrete embedding
 for $\theta$ near $\pi/n$. Second, $D$ meets~$RD$
-(\cite[Proposition~4.11]{P}). \cite[Corollary~4.5(b)]{P}
+(Proposition~\ref{prop:endpoint} below). \cite[Corollary~2.3.5(b)]{P}
 still gives discrete embeddings for $\theta\ge\arccos(7/(8c))$; this
 bound is $0.4026\ldots$ for $n=10$ and tends to $\arccos(7/8)=0.5053\ldots$
-as $n\to\infty$, and \cite[Corollary~4.9]{P} improves it to
+as $n\to\infty$, and \cite[Corollary~2.3.9]{P} improves it to
 $\arcsin\frac13$.
+
+\subsection{The parameter
+\texorpdfstring{$\theta=\pi/n$}{theta=pi/n}}\label{ssec:critical}
+At $\theta=\pi/n$ the behaviour changes between $n=9$ and $n=10$,
+because $3\sin(\pi/n)-1$ changes sign there \cite[Lemma~2.2.6]{P}.
+This subsection was Section~4.3 of an earlier version of~\cite{P}; it
+exhibits the geometric reason for the change of type.
+
+\begin{lemma}[the slice in the invariant complex geodesic]\label{lem:C0}
+Let $\theta=\alpha$ (so $\theta=\pi/n$). The complex geodesic $C_u$ through $P$ in the
+direction $u$ is preserved by $R$ and by $J$, and it contains $JP$. In the
+coordinate $\zeta$ with $z=\zeta u$, the slice $D\cap C_u$ is
+$\{\zeta:|\zeta|<1,\ |3-2\sqrt2\,\zeta|<1\}$, the half-plane bounded by the
+geodesic with ideal endpoints $e^{\pm i\varphi_0}$, $\varphi_0=\arcsin\frac13$,
+and $R$ acts on $C_u$ as the rotation $\zeta\mapsto e^{2i\alpha}\zeta$. Hence
+the slices of $D$ and $RD$ in $C_u$ are disjoint if and only if
+$\alpha\ge\varphi_0$, that is, $3\sin\alpha\ge1$.
+\end{lemma}
+
+\begin{proof}
+At $\theta=\alpha$ we have $q=0$ and $r=1$, so $u$ is an eigenvector of $R$
+with eigenvalue $e^{2i\alpha}$, and $N=(\sqrt2\,u,1)$ lies in the span of
+$(u,0)$ and $\widehat P$. Hence $C_u$ is preserved by $R$ and by $J$, and it
+contains $P$ and $JP$. As $a=3$ and $b=2\sqrt2$, the slice is as stated.
+Its boundary circle $|\zeta-\frac{3}{2\sqrt2}|=\frac{1}{2\sqrt2}$ meets
+$|\zeta|=1$ orthogonally, since $\frac98=1+\frac18$, at the points
+$e^{\pm i\varphi_0}$ with $\sin\varphi_0=\frac{1/(2\sqrt2)}{3/(2\sqrt2)}=\frac13$.
+Circles orthogonal to $|\zeta|=1$ are preserved by inversion in it, so two
+such circles that cross do so at a point inside $|\zeta|<1$ and at its
+inverse. So the two half-planes, bounded by geodesics with ideal endpoints
+$e^{\pm i\varphi_0}$ and $e^{i(2\alpha\pm\varphi_0)}$, are disjoint exactly
+when $2\alpha\ge2\varphi_0$.
+\end{proof}
+
+For $n\ge10$ the slices overlap, so the caps intersect
+(Figure~\ref{fig:caps}). For $n\le9$ we still have to rule out an
+intersection outside $C_u$. The planar test does this.
+
+\begin{prop}\label{prop:endpoint}
+Let $\theta=\alpha$. Then $D\cap RD=\varnothing$ if and only if
+$3\sin\alpha\ge1$, that is, if and only if $n\le9$. For $n\le9$ even
+$\overline D\cap R\overline D=\varnothing$.
+\end{prop}
+
+\begin{proof}
+Here $r=1$, $a=3$, $b=2\sqrt2$, and $(p,q)=(1,0)$ by \cite[(8)]{P}.
+Then $E_\alpha$ in \cite[Lemma~2.3.1]{P} is the segment
+$\{xe^{i\alpha}:-1\le x\le1\}$, and we need the distance $d_0$ from $3$
+to the segment $2\sqrt2E_\alpha$. The foot of the perpendicular from $3$
+to the line $\R e^{i\alpha}$ is $3\cos\alpha\,e^{i\alpha}$. If
+$3\cos\alpha\le2\sqrt2$, which is equivalent to $3\sin\alpha\ge1$, this
+point lies on the segment and $d_0=3\sin\alpha$. Otherwise the nearest
+point is the endpoint $2\sqrt2e^{i\alpha}$ and
+$d_0^2=17-12\sqrt2\cos\alpha<17-16=1$. Hence $d_0\ge1$ exactly when
+$3\sin\alpha\ge1$, and $d_0>1$ when $3\sin\alpha>1$. By
+\cite[Lemma~2.2.6]{P} the latter holds for $n\le9$, and equality never
+occurs.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\newcommand{\capring}[1]{%
+  \foreach \k in {1,...,#1}{%
+    \filldraw[draw=capink,fill=capink,fill opacity=0.17,thick]
+      ({360*\k/#1}:{3/sqrt(8)}) circle[radius={1/sqrt(8)}];}}
+\newcommand{\fitpanel}[6]{%
+% n, xshift, centre of magnified window, magnification, label
+  \begin{scope}[xshift=#2,scale=2.0]
+    \begin{scope}\clip (0,0) circle (1); \capring{#1} \end{scope}
+    \draw[wallink,thin] (0,0) circle (1);
+    \draw[wallink,thin,densely dashed] (0,0) -- (19.4712:1);
+    \draw[wallink,thin,densely dashed] (0,0) -- (-19.4712:1);
+    \fill (0,0) circle[radius=0.55pt] node[left] {$P$};
+    \node at (0,-1.2) {#6};
+    \coordinate (Q) at (#3,#4);
+    \coordinate (W) at (1.75,-0.62);
+    \draw[black!45,thin] (Q) circle ({0.6/#5});
+    \draw[black!45,thin] ($(Q)!{0.6/#5}!(W)$) -- ($(W)!0.6!(Q)$);
+    \begin{scope}
+      \clip (W) circle (0.6);
+      \begin{scope}[shift={(W)},scale=#5,shift={(-#3,-#4)}]
+        \begin{scope}\clip (0,0) circle (1); \capring{#1} \end{scope}
+        \draw[wallink,thin] (0,0) circle (1);
+        \draw[wallink,thin,densely dashed] (0,0) -- (19.4712:1);
+      \end{scope}
+    \end{scope}
+    \draw[black!45,thin] (W) circle (0.6);
+  \end{scope}}
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+    \begin{scope}[scale=1.57]
+      \begin{scope}
+        \clip (0,0) circle (1);
+        \foreach \ang in {0,90,180,270}{
+          \begin{scope}[rotate=\ang]
+            \filldraw[draw=capink,fill=capink!15,thick]
+              ({3/sqrt(8)},0) circle[radius={1/sqrt(8)}];
+          \end{scope}
+        }
+      \end{scope}
+      \draw[wallink,thin] (0,0) circle (1);
+      \fill (0,0) circle[radius=1.2pt] node[below left] {$P$};
+      \fill ({sqrt(8)/3},0) circle[radius=1.1pt];
+      \draw[wallink,thin] ({sqrt(8)/3},0) -- (1.17,-.22)
+        node[right,inner sep=1.5pt] {$JP$};
+      \node[right] at (1.00,.20) {$D$};
+      \node[above] at (0,1.00) {$RD$};
+      \node[left] at (-1.00,0) {$R^2D$};
+      \draw[wallink,thin] (.12,-.88) -- (.45,-1.05)
+        node[right,inner sep=2pt] {$R^3D$};
+      \node at (0,-1.45) {$n=4$};
+    \end{scope}
+\end{tikzpicture}
+
+\medskip
+\begin{tikzpicture}[font=\small,line cap=round,line join=round]
+  \fitpanel{9}{0cm}{0.9256}{0.33689}{10}{$n=9$}
+  \fitpanel{10}{7.2cm}{0.89399}{0.29048}{5}{$n=10$}
+\end{tikzpicture}
+\caption{The slices of the caps $R^kD$ in the complex geodesic $C_u$ at the
+critical parameter $\theta=\pi/n$, in the coordinate $\zeta$ with $z=\zeta u$
+(Lemma~\ref{lem:C0}),
+for $n=4$ (top), $n=9$ and $n=10$ (bottom, with magnified views of the
+region between two neighbouring caps). Here $P$ is $0$, $JP$ is
+$2\sqrt2/3$, and the circle bounding $D$ is $|3-2\sqrt2\,\zeta|=1$. Each slice
+is bounded by a geodesic whose ideal endpoints are seen from $P$ at angles
+$\pm\varphi_0$, $\varphi_0=\arcsin(1/3)$ (dashed rays), and $R$ rotates $C_u$
+through $2\pi/n$. For $n=4$ and $n=9$ neighbouring caps are disjoint, for
+$n=9$ with a gap of $2\pi/9-2\varphi_0\approx1.06^\circ$ on the circle at
+infinity. For $n=10$ they overlap (darker).}
+\label{fig:caps}
+\end{figure}
+
 
 \subsection{The Siegel model and normal form of
 \texorpdfstring{$g$}{g}}\label{ssec:siegel}
@@ -188,7 +294,7 @@ A screw-parabolic element fixing $\infty$ acts on the Heisenberg group as a
 Euclidean rotation about a vertical axis followed by a vertical
 translation \cite{G}, and a Heisenberg translation moves this axis to
 $z=0$. If $e^{i\beta_g}=1$, then $g$ would be unipotent, which
-\cite[Theorem~3.12]{P} excludes. A screw-parabolic lift in
+\cite[Theorem~2.2.12]{P} excludes. A screw-parabolic lift in
 $\mathrm{SU}(2,1)$ has eigenvalues $(\lambda_B,\lambda_B,\lambda_B^{-2})$
 with $|\lambda_B|=1$, and its rotation in the horizontal Heisenberg plane
 is the ratio of the simple and repeated eigenvalues,
@@ -244,7 +350,7 @@ neighbourhood of $\theta_B(n)$.
 \end{prop}
 
 \begin{proof}
-By \cite[Theorem~3.12]{P} and Lemma~\ref{lem:normalform}, $g$ is
+By \cite[Theorem~2.2.12]{P} and Lemma~\ref{lem:normalform}, $g$ is
 screw-parabolic and $P$ does not lie on its invariant complex geodesic.
 Apply Lemma~\ref{lem:screwoverlap} with $x=P$: the two half-spaces are
 $RD$ and $D$, because $RP=P$, $gP=RJP$ and $g^{-1}P=JP$
@@ -311,13 +417,13 @@ every $\theta\ge\pi/n$ with $c\cos\theta\le7/8$. Moreover
 \end{prop}
 
 \begin{proof}
-For $\theta\ge\pi/n$, \cite[Corollary~3.3(a)]{P} separates the
-reflected caps, and \cite[Corollary~4.3]{P} reduces all rotated caps
-to $D\cap RD$, so \cite[Corollary~2.6]{P} applies at every
+For $\theta\ge\pi/n$, \cite[Corollary~2.2.3(a)]{P} separates the
+reflected caps, and \cite[Corollary~2.3.3]{P} reduces all rotated caps
+to $D\cap RD$, so \cite[Corollary~2.1.6]{P} applies at every
 $\theta\in\mathcal T_n$. The set $\mathcal T_n$ is closed: the function
 $\min_\xi H_\alpha(\xi)-a$ is continuous in $\theta$, because
 $H_\alpha(\xi)\ge|\xi|\cot\alpha$, so the minimum may be taken over a fixed
-compact interval of $\xi$. By \cite[Corollary~4.5(b)]{P},
+compact interval of $\xi$. By \cite[Corollary~2.3.5(b)]{P},
 $\mathcal T_n$ contains every $\theta\ge\pi/n$ with $c\cos\theta\le7/8$.
 For $n\ge10$ we have $c^2>7/8$, so $7/(8c)<c$ and these $\theta$ form the
 interval $[\arccos(7/(8c)),\pi]\subset(\pi/n,\pi]$. Hence $\theta_V(n)$ is
@@ -333,17 +439,17 @@ $\theta_V(n)\le\arcsin\frac13$.
 \end{cor}
 
 \begin{proof}
-This is \cite[Corollary~4.9]{P}.
+This is \cite[Corollary~2.3.9]{P}.
 \end{proof}
 
 We have not shown that $\mathcal T_n$ is an interval, that is, that
 $D\cap RD\ne\varnothing$ for every $\theta\in[\alpha,\theta_V(n))$; we know
 this only near $\theta_B(n)$, near $\alpha$ (by
-\cite[Proposition~4.11]{P}, $D\cap RD\ne\varnothing$ at $\alpha$, and
+Proposition~\ref{prop:endpoint}, $D\cap RD\ne\varnothing$ at $\alpha$, and
 the complement of the closed set $\mathcal T_n$ is open), and at
 parameters arbitrarily close to $\theta_V(n)$ from below. Numerically it holds. The values of
 $\theta_V(n)$ in Table~\ref{tab:thresholds} were computed by minimising
-over $\xi$ in the cap test of \cite[Section~4.1]{P}.
+over $\xi$ in the cap test of \cite[Section~2.3.1]{P}.
 
 \begin{table}[htbp]
 \centering\small
@@ -359,7 +465,7 @@ over $\xi$ in the cap test of \cite[Section~4.1]{P}.
 \caption{The thresholds for $n\ge10$, in increasing order, rounded to four
 decimals. $\theta_B(n)$ is computed as the root of \cite[(1)]{P} and
 $\theta_V(n)$ by minimising over $\xi$ in the cap test of
-\cite[Section~4.1]{P}; the column $\infty$ gives the limits
+\cite[Section~2.3.1]{P}; the column $\infty$ gives the limits
 $\arccos(61/64)$ and $\arccos(7/8)$. These values are not used in the
 proofs.}
 \label{tab:thresholds}
@@ -373,9 +479,9 @@ $\theta=\theta_B(n)$ the caps $D$ and $RD$ meet in $\CH$.
 \end{cor}
 
 \begin{proof}
-For a reflection use \cite[Corollary~3.3(a)]{P}, since $\theta>\pi/n$.
-For $f=R^k$ with $2\le k\le n-2$ use \cite[Proposition~4.6]{P},
-whose hypothesis holds by \cite[Lemma~3.9]{P}. The last assertion is
+For a reflection use \cite[Corollary~2.2.3(a)]{P}, since $\theta>\pi/n$.
+For $f=R^k$ with $2\le k\le n-2$ use \cite[Proposition~2.3.6]{P},
+whose hypothesis holds by \cite[Lemma~2.2.9]{P}. The last assertion is
 Proposition~\ref{prop:obstruct}.
 \end{proof}
 
@@ -481,7 +587,7 @@ is invariant, so $T_0$ is the contact plane.
 \begin{thm}\label{thm:nobisector}
 Let $n\ge10$ and $\theta=\theta_B(n)$. Let $E\subset\CH$ be a bisector
 whose two sides are exchanged by $J$, and let $D'$ be one of its sides.
-Then $D'\cap RD'\ne\varnothing$. In particular \cite[Corollary~2.6]{P}
+Then $D'\cap RD'\ne\varnothing$. In particular \cite[Corollary~2.1.6]{P}
 cannot be applied with $D'$ in place of $D$.
 \end{thm}
 
@@ -491,7 +597,7 @@ The hypothesis implies $J(E)=E$. It is used twice: in the first step
 \begin{proof}
 The steps of the proof are illustrated in Figure~\ref{fig:nobisector}.
 Suppose $D'\cap RD'=\varnothing$. Write $g=RJ$, a screw-parabolic element
-conjugate to $W_B$ (\cite[Theorem~3.12]{P}), and $\fp_g$ for its fixed
+conjugate to $W_B$ (\cite[Theorem~2.2.12]{P}), and $\fp_g$ for its fixed
 point. By Lemma~\ref{lem:normalform}, $e^{i\beta_g}\ne\pm1$.
 
 \emph{Dynamics.} Since $RD'$ is open and disjoint from $D'$, it is
@@ -541,7 +647,7 @@ $R$ on $\C^{2,1}$ are distinct, so every invariant two-dimensional vector
 subspace is spanned by two eigenvectors. An invariant subspace of
 signature $(1,1)$ must therefore contain $\widehat P$ and exactly one of
 the positive eigenlines $\C\nu_+$, $\C\nu_-$ of
-\cite[Section~3.5]{P}. A complex line invariant under $J$ is
+\cite[Section~2.2.5]{P}. A complex line invariant under $J$ is
 either the mirror $N^\perp$ or contains the polar vector $N$. The mirror
 does not contain $P$, since $\ip PN\ne0$. So $N\in\operatorname{span}(\widehat
 P,\nu_\pm)$, which means that one of the two coordinates of $u$ in the
@@ -623,535 +729,9 @@ $\theta_B(n)$, one of them has a side $D'$ with $D'\cap
 fD'=\varnothing$ for all $f\in F\setminus\{1\}$. If not, then the
 infimum of the parameters covered by single-bisector ping-pong would be
 strictly greater than $\theta_B(n)$ (and at most $\theta_V(n)$), so the
-wedge of \cite[Part~2]{P}, or some other idea, would still be needed
+wedge of \cite[Section~3]{P}, or some other idea, would still be needed
 near $\theta_B(n)$.
 \end{remark}
-
-
-\section{Remarks on the estimates for the wedge conditions}\label{sec:estimates}
-This section records numerical observations on the estimates by which
-\cite[Part~3]{P} proves the cone condition (W2) and the
-harmonic condition (W3), and a conditional version of the elementary slice
-inequality \cite[Lemma~C.1]{P}. None of it is used in the proofs
-of~\cite{P}.
-
-\subsection{The margin in the cone condition}\label{ssec:margin}
-We use the notation of \cite[Appendix~B]{P}. On the range
-\cite[(29)]{P} the quotient $(\mathfrak A+\beta'\mathfrak B)/\eta_0$ lies
-between $1.88$ and $1.99$ for $n=10$, and it decreases with $n$ to values
-between $0.86$ and $0.92$; so the cone condition holds with room to spare.
-The losses are in the estimates. The bound
-$\mathfrak a_0+\mathsf w_0\mathfrak b_0/\eta_0^2$ of \cite[Lemma~B.1]{P}
-is about $0.78$ for large $n$ and at least $0.56$ for $n\ge12$, but only
-about $0.19$ for $n=10$ and $0.43$ for $n=11$, where $\mathfrak a_0$ itself
-is negative (about $-0.17$ and $-0.04$). This is why $n=10,11$ need the
-enclosure of $t$ in \cite[Proposition~B.3]{P}.
-
-\subsection{The true slice radius}\label{ssec:trueslice}
-We use the notation of \cite[Section~15]{P} and
-\cite[Appendix~C]{P}.
-
-\begin{remark}[two methods and the true slice geometry]\label{rem:twomethods}
-The following numerical observations are not used in the proofs. The proof
-of \cite[Theorem~15.1]{P} uses (W2) only through the weakened lower bound
-$x_w^->T_w$, together with $d_w\le\frac9{10}T_w$ and $T_w\le0.57$
-(\cite[Lemma~C.1]{P}). By \cite[(36)]{P}, replacing $x_w^-$ by $T_w$
-corresponds to replacing the true ratio
-$\gamma_w:=\sqrt{\ip{\mathbf p_w}{\mathbf p_w}}/T_w$ by $1$.
-Numerically, the largest value of $d_w/T_w$ is about $0.75$, between
-$0.745$ and $0.759$, for every order, while the largest value of $T_w$ is
-$0.619$,
-$0.673$, $0.737$, $0.815$ and $0.911$ for $n=14,13,12,11,10$. With the
-inflated radius $\hat r=\hat x_w-T_w$ ($\gamma_w=1$), these three facts no
-longer suffice for $10\le n\le12$: at $T\in[0.7,0.75]$ and $d=0.75\,T$ the
-function $\mathcal Q$ of \cite[Lemma~C.1]{P} becomes negative near $x^+$
-(Figure~\ref{fig:slicee}). For the true discs $C_w\cap\overline{\B}$,
-however, the ratio $\gamma_w$ stays below $\frac56$ numerically for every
-order $n\ge10$: $\max_{w\in\Delta_g}\gamma_w\in[0.6871,0.8275)$, and
-$\max d_w/T_w\le0.7588<\frac45$. Lemma~\ref{lem:E2univ} below shows that whenever $\gamma_w\le\frac56$ and
-$d_w\le\frac45T_w$, the quartic inequality $\mathcal Q_w>0$ holds for
-\emph{all} $T_w\in(0,1)$, with no bound on $T_w$ such as $T_w\le0.57$. So
-the slice method would extend to all $n\ge10$ if these two bounds were
-proved; we have not proved them, and for $10\le n\le16$ we use the
-criterion of \cite[Proposition~16.1]{P} instead. Conversely, at the true
-parameters the difference of the two sides of \cite[(40)]{P} is positive on
-all of $I_n$ for $10\le n\le20$ (its minimum decreases from about $0.66$
-at $n=10$ to $0.007$ at $n=20$). For $n=21$ and $n=22$ it changes sign on
-$I_n$, and for the orders $n\ge23$ that we computed it is negative on all
-of $I_n$; both sides tend to $2$ as $n\to\infty$.
-\end{remark}
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[scale=7.8,font=\small,>=stealth]
-  % Exact contour Psi_w(e)=0 for T=0.74, d=0.56, eps=0
-  \fill[black!5]
-    plot[smooth] coordinates {
-      (0.560,0.000) (0.562,0.030) (0.568,0.059) (0.577,0.088) (0.590,0.117)
-      (0.606,0.143) (0.626,0.169) (0.648,0.192) (0.673,0.214) (0.701,0.233)
-      (0.730,0.249) (0.761,0.262) (0.794,0.271) (0.827,0.278) (0.861,0.280)
-      (0.895,0.279) (0.928,0.275) (0.960,0.267) (0.991,0.255) (1.021,0.240)
-      (1.048,0.222) (1.074,0.201) (1.096,0.178) (1.116,0.152) (1.132,0.124)
-      (1.145,0.094) (1.154,0.064) (1.160,0.032) (1.162,0.000)
-      (1.160,-0.032) (1.154,-0.064) (1.145,-0.094) (1.132,-0.124)
-      (1.116,-0.152) (1.096,-0.178) (1.074,-0.201) (1.048,-0.222)
-      (1.021,-0.240) (0.991,-0.255) (0.960,-0.267) (0.928,-0.275)
-      (0.895,-0.279) (0.861,-0.280) (0.827,-0.278) (0.794,-0.271)
-      (0.761,-0.262) (0.730,-0.249) (0.701,-0.233) (0.673,-0.214)
-      (0.648,-0.192) (0.626,-0.169) (0.606,-0.143) (0.590,-0.117)
-      (0.577,-0.088) (0.568,-0.059) (0.562,-0.030) (0.560,0.000)};
-  \draw[wallink,thick]
-    plot[smooth] coordinates {
-      (0.560,0.000) (0.562,0.030) (0.568,0.059) (0.577,0.088) (0.590,0.117)
-      (0.606,0.143) (0.626,0.169) (0.648,0.192) (0.673,0.214) (0.701,0.233)
-      (0.730,0.249) (0.761,0.262) (0.794,0.271) (0.827,0.278) (0.861,0.280)
-      (0.895,0.279) (0.928,0.275) (0.960,0.267) (0.991,0.255) (1.021,0.240)
-      (1.048,0.222) (1.074,0.201) (1.096,0.178) (1.116,0.152) (1.132,0.124)
-      (1.145,0.094) (1.154,0.064) (1.160,0.032) (1.162,0.000)
-      (1.160,-0.032) (1.154,-0.064) (1.145,-0.094) (1.132,-0.124)
-      (1.116,-0.152) (1.096,-0.178) (1.074,-0.201) (1.048,-0.222)
-      (1.021,-0.240) (0.991,-0.255) (0.960,-0.267) (0.928,-0.275)
-      (0.895,-0.279) (0.861,-0.280) (0.827,-0.278) (0.794,-0.271)
-      (0.761,-0.262) (0.730,-0.249) (0.701,-0.233) (0.673,-0.214)
-      (0.648,-0.192) (0.626,-0.169) (0.606,-0.143) (0.590,-0.117)
-      (0.577,-0.088) (0.568,-0.059) (0.562,-0.030) (0.560,0.000)};
-  % Inflated disc (x^- = T_w = 0.74, xhat = 0.9563, r_inf = 0.2163)
-  \draw[orange!80!black,densely dashed,thick] (0.9563,0) circle[radius=0.2163];
-  % True disc C_w cap Bbar (sigma = 0.78 => r_act = 0.1687)
-  \fill[capink!18] (0.9563,0) circle[radius=0.1687];
-  \draw[capink,thick] (0.9563,0) circle[radius=0.1687];
-  % Real axis
-  \draw[->,black!55] (0.48,0) -- (1.28,0) node[right] {$X_{\mathsf e}$};
-  % Key points
-  \fill[wallink] (0.560,0) circle[radius=0.25pt]
-    node[below left,font=\scriptsize] {$d_w$};
-  \fill[orange!80!black] (0.740,0) circle[radius=0.25pt]
-    node[below,font=\scriptsize] {$T_w$};
-  \fill[capink] (0.7876,0) circle[radius=0.25pt]
-    node[above right,font=\scriptsize,xshift=0.5pt] {$x_w^-$};
-  \fill[capink] (0.9563,0) circle[radius=0.25pt]
-    node[below,font=\scriptsize] {$\hat x_w$};
-  \fill[black] (1.000,0) circle[radius=0.25pt]
-    node[above right,font=\scriptsize] {$1$};
-  \fill[capink] (1.1250,0) circle[radius=0.25pt]
-    node[below left,font=\scriptsize,xshift=1pt] {$x_w^+$};
-  % Labels
-  \node[wallink,font=\scriptsize] at (0.71,0.29) {$\Psi_w(\mathsf e)=0$};
-  \node[capink,font=\scriptsize] at (0.95,0.11) {$C_w\cap\overline{\B}$};
-  \draw[orange!80!black,thin] (1.132,0.125) -- (1.195,0.155);
-  \node[orange!80!black,font=\scriptsize,right,align=left] at (1.195,0.155)
-    {inflated disc\\($x^-=T_w$)};
-\end{tikzpicture}
-\caption{The quartic slice criterion in the $\mathsf e$-plane (shown for
-$T_w=0.74$, $d_w=0.56$, $\epsilon_w=0$ and
-$\gamma_w=\sqrt{\ip{\mathbf p_w}{\mathbf p_w}}/T_w=0.78$
-(Remark~\ref{rem:twomethods}), representative of
-$n=12$). Inside the oval $\Psi_w(\mathsf e)=0$ (shaded light grey) we have
-$\Psi_w>0$, i.e.\ $C_w\cap\B\subset\mathcal M$. The true disc
-$C_w\cap\overline{\B}$ (blue, diameter $[x_w^-,x_w^+]$ surrounding the
-point $\mathsf e=1$ where $v_-=0$) lies strictly inside $\{\Psi_w>0\}$,
-whereas the inflated disc with $x^-=T_w$ (dashed orange) crosses outside
-$\{\Psi_w>0\}$ on the right. The figure illustrates
-Remark~\ref{rem:twomethods} and is not used in the proofs.}
-\label{fig:slicee}
-\end{figure}
-
-The following lemma is the conditional version mentioned in
-Remark~\ref{rem:twomethods} and in \cite[Section~19]{P}. It
-shows that the bound $T\le0.57$ of \cite[Lemma~C.1]{P} can be
-dropped when the true slice radius is used, provided $\gamma_w\le\frac56$
-and $d_w\le\frac45T_w$. The function $\mathcal Q$ and the notation are
-those of \cite[Lemma~C.1]{P}. Unlike the proofs in~\cite{P}, its
-proof was carried out with computer algebra: the polynomial bound for
-$\mathcal Q$ below and the Sturm sequences were computed, and not checked
-by hand. The program \texttt{free\_bounds.py} in~\cite{Code} checks the
-expansion of $P_{\mathrm{quad}}$ and the root counts in exact rational
-arithmetic.
-
-\begin{lemma}[universal slice inequality for all $T\in(0,1)$]%
-\label{lem:E2univ}
-Let $0<T<1$, $\hat x_T=2T/(1+T^2)$,
-$0\le\hat r\le\frac56\,T\frac{1-T^2}{1+T^2}$, $x^\pm=\hat x_T\pm\hat r$,
-$\Pi=x^-x^+$ and $0\le d\le\frac45T$. Then $\mathcal Q(x)>0$ for all
-$x\in[x^-,x^+]$.
-\end{lemma}
-
-\begin{proof}
-Set $s_T=T^2\in(0,1)$. Note that
-$x^+\le\hat x_T+\frac56(\hat x_T-T)=\frac{T(17-5s_T)}{6(1+s_T)}$, so
-$dx\le\frac45T\cdot\frac{T(17-5s_T)}{6(1+s_T)}<1$ (as $s_T<1$). By Steps~1
-and~2 of \cite[Lemma~C.1]{P} it suffices to treat $d=\frac45T$ and
-$\hat r=\frac56T\frac{1-s_T}{1+s_T}$. Write $x=\hat x_T+s_x\hat r$ with
-$s_x\in[-1,1]$, so $\mathsf w=\varrho-x^2=\hat r^2(1-s_x^2)\ge0$. Using
-$\frac{1}{1+\mathsf w}\ge1-\mathsf w$ and bounding $x^2\le(x^+)^2$ only in
-the subtracted term $d^2x^2\mathsf w$ (keeping the bound exact at
-$s_x=\pm1$, where $\mathsf w=0$) yields
-\[
- \frac{(1+s_T)^4}{s_T}\,\mathcal Q(x)\ \ge\ P_{\mathrm{quad}}(s_x)
- :=A_2(s_T)\,s_x^2+A_1(s_T)\,s_x+A_0(s_T),
-\]
-where
-\begin{align*}
- A_2(s_T)&=\frac{(1-s_T)^2}{324}\bigl(100s_T^4-536s_T^3+2119s_T^2-2106s_T+675
- \bigr),\\
- A_1(s_T)&=\frac{s_T-1}{135}\bigl(517s_T^3-2186s_T^2+2677s_T-720\bigr),\\
- A_0(s_T)&=-\frac{10000s_T^6-72375s_T^5+221600s_T^4-4714s_T^3-465948s_T^2
- +423721s_T-133020}{32400}.
-\end{align*}
-By Sturm's theorem on exact rational polynomials: (1)
-$A_2(s_T)/(1-s_T)^2$ has no root in $[0,1]$ (values $\frac{25}{12}$ and
-$\frac79$), so $A_2>0$ on $(0,1)$; (2) the reduced discriminant
-$(4A_0A_2-A_1^2)/(1-s_T)^2$ has no root in $[0,\frac{9}{20}]$ (its first
-positive root is near $0.4942$), so $P_{\mathrm{quad}}(s_x)>0$ for all
-real $s_x$ when $s_T\in(0,\frac{9}{20}]$; (3) the reduced endpoint
-derivative $(A_1+2A_2)/(1-s_T)$ has a single root in $[0,1]$ near
-$0.4231<\frac{9}{20}$ and is negative on $[\frac{9}{20},1]$, so on
-$[\frac{9}{20},1]$ we have $P_{\mathrm{quad}}'(+1)\le0$ and (since $A_2>0$)
-$P_{\mathrm{quad}}$ decreases on $[-1,1]$ to
-\[
- P_{\mathrm{quad}}(+1)=\frac{(17-5s_T)(61-49s_T)
- (360-1133s_T+922s_T^2-5s_T^3)}{32400}>0,
-\]
-since $360-1133s_T+922s_T^2-5s_T^3\ge922s_T^2-1133s_T+355>0$ (discriminant
-$1133^2-4\cdot922\cdot355=-25{,}551<0$). Hence $\mathcal Q(x)>0$.
-\end{proof}
-
-
-\section{The order \texorpdfstring{$n=10$}{n=10} from the cone
-condition}\label{sec:n10}
-This section gives the shorter argument for $n=10$ mentioned in
-\cite[Section~16]{P}; it is not used in the proofs
-of~\cite{P}. We use the notation of \cite[Section~16]{P} and
-\cite[Appendix~D]{P}. The program \texttt{free\_bounds.py}
-in~\cite{Code} checks the three bounds of Proposition~\ref{prop:n10cone}
-in exact rational arithmetic.
-
-
-\begin{prop}[the order $n=10$ from the cone condition]\label{prop:n10cone}
-Let $n=10$. On the range \cite[(29)]{P},
-\[
-\mathsf b_+\ge0.1583,\qquad \mathsf b_-\le0.0481,\qquad \mathsf
-c_*\le0.0681,\qquad\text{hence}\qquad
-\sqrt2\,\mathsf c_*<\mathsf b_+-\mathsf b_- .
-\]
-Consequently every negative vector $v=(v_+,v_-,1)\ne\widehat P$ with
-$\lvert v_-\rvert\le\lvert v_+\rvert$ lies in $\mathcal M$. In particular
-$\Vc_+\subset\mathcal M$, so that for $n=10$ condition \textup{(W3)}
-follows from \textup{(W2)}.
-\end{prop}
-
-\begin{proof}
-\emph{The three bounds.} Use the notation of \cite[Lemma~D.2]{P} for the
-first row of \cite[Table~9]{P}: $t_a=0.312$, $t_b=0.315$,
-$\Lambda_a=4.3509$, $\Lambda_b=4.5017$. As in the proof of that lemma,
-\cite[Lemma~D.1]{P} gives
-\[
-\mathsf b_+=\frac{s\sqrt{\mathfrak
-n_+(\chi_Z)}}{E_0+sE_1}\ge\frac{s\sqrt{\mathfrak
-n_+(\chi_b)}}{\eta_{0,b}+4St_b+4sc\,y_a},\qquad
-\mathsf b_-=\frac{s\sqrt{\mathfrak
-n_-(\chi_Z)}}{E_0-sE_1}\le\frac{s\sqrt{\mathfrak n_-(\chi_b)}}{E_a^-},
-\]
-\[
-\mathsf c_*=\frac s{\eta_0}\,\mathsf G(\Lambda,\varsigma_t,y)\le
-\frac{s}{\eta_{0,a}}\cdot\frac{\Lambda_b(\Lambda_b-4\varsigma_b)}{(\Lambda_a
-+4S)^2-16c^2y_a^2\varsigma_b}.
-\]
-The values of the three expressions on the right are at least $0.1583$,
-at most $0.0481$ and at most $0.0681$, respectively. Finally
-$\sqrt2\cdot0.0681<0.0964<0.1102=0.1583-0.0481$.
-
-\emph{The cone.} Let $v$ be as stated. If $v_-=0$, then $v_+\ne0$ and
-$\xi_2=0\ne\xi_1$. Otherwise $v_+v_-\ne0$, and with $z$ and $x$ as in the
-proof of \cite[Proposition~16.1]{P} we have $\lvert z\rvert\le1$ and
-$\lvert v_+\rvert\le(1+x)^{-1/2}$. If $\lvert\xi_1\rvert\le2\lvert\xi_2\rvert$,
-then by \cite[(41)]{P}
-\[
-\mathsf b_+-\mathsf b_-\ \le\ \mathsf b_+-\mathsf b_-\lvert
-z\rvert\ \le\ \lvert\mathsf b_++\mathsf b_-z\rvert\ \le\
-\frac{2\mathsf c_*\lvert z\rvert}{\sqrt{1+\lvert
-z\rvert^2}}\ \le\ \sqrt2\,\mathsf c_* ,
-\]
-a contradiction. Since $\kappa_D>1$ (\cite[Lemma~4.12]{P}), points of
-$\Vc_+$ have $\lvert v_-\rvert<\lvert v_+\rvert$.
-\end{proof}
-
-\section{A computer-assisted check for \texorpdfstring{$10\le
-n\le14$}{10<=n<=14}}\label{sec:comp}
-This section is not needed for the proof of \cite[Theorem~A]{P}: for
-$10\le n\le14$ the wedge conditions are proved by hand in
-\cite[Part~3]{P} (\cite[Theorem~16.4]{P}). It gives the $3\times3$
-matrix formulation of the wedge conditions and describes an independent
-verification of the nonadjacent rotation conditions by computer, which
-does not use \cite[Part~3]{P}.
-
-\subsection{Matrix formulation of the wedge conditions}\label{ssec:matrix}
-Identify a Hermitian form on $\C^3$ with its matrix $Q$ acting on columns,
-so that its value at $v$ is $v^*Qv$. With the vectors $\are,\aim$ of
-\cite[(28)]{P}, put
-\begin{equation}\label{eq:FG}
-\begin{gathered}
- \bPhi=i\bigl(\are\aim^*-\aim\are^*\bigr),\qquad
- \bPhiJ=\tfrac12R^*\bigl[(\eta^2-2)\bPhi-\eta\,\are\are^*
- -\eta(\eta^2-4)\,\aim\aim^*\bigr]R,\\
- \mathbf D=\widehat P\widehat P^*-\mathbf d\mathbf d^*,\quad
- \mathbf d=(2re^{-i\alpha}N_+,\,2re^{i\alpha}N_-,\,-1-2r^2)^T.
-\end{gathered}
-\end{equation}
-These matrices depend rationally on $\eta$, with denominators
-$E_0\pm sE_1$ bounded away from zero, and stay regular at $\theta_B(n)$
-where $L=1$ and $\Phi$ itself vanishes.
-
-\begin{lemma}\label{lem:formsmatrix}
-With $\kappa_L=L-L^{-1}$ as in \cite[Lemma~10.2]{P}:
-\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-\item $v\mapsto\Phi(v)$ has matrix $2\kappa_L\,\bPhi$;
-\item $v\mapsto\Phi(Jv)$ has matrix $2\kappa_L\,\bPhiJ$;
-\item $v\mapsto|\ip v{\widehat P}|^2-|\ip v{J\widehat P}|^2$ has matrix
-$\mathbf D$. So $D=\{\mathbf D>0\}$ and $\cl D=\{\mathbf D\ge0\}$ on
-negative lines.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(a) By \cite[Lemma~10.2]{P}, $\ip v{\hat e(\lambda)}=-(\are
-+i\kappa_L\aim)^*v$ and $\ip v{\hat e(\bar\lambda^{-1})}=-(\are
--i\kappa_L\aim)^*v$, so the matrix of $\Phi$ is
-$(\are-i\kappa_L\aim)(\are-i\kappa_L\aim)^*-(\are+i\kappa_L\aim)(\are
-+i\kappa_L\aim)^*=2\kappa_L\,\bPhi$.
-(b) If $ge=\zeta e$, then $Je=\zeta R^{-1}e$ (since $g=RJ$), so
-$\Phi(Jv)=L^{-2}|\ip{Rv}{\hat e(\bar\lambda^{-1})}|^2
--L^2|\ip{Rv}{\hat e(\lambda)}|^2$, whose matrix is
-$R^*\bigl[L^{-2}w_-w_-^*-L^2w_+w_+^*\bigr]R$ with
-$w_\pm=\are\pm i\kappa_L\aim$. Expanding with $L^2+L^{-2}=\eta^2-2$,
-$L^2-L^{-2}=\eta\kappa_L$ and $\kappa_L^2=\eta^2-4$ gives $2\kappa_L\bPhiJ$.
-(c) Since $\ip{\widehat P}N=-r$, we have $J\widehat P=-\widehat P-2rN$ and
-$\mathbf HJ\widehat P=-\mathbf d$.
-\end{proof}
-
-For the computer verification we split \textup{(WR)} of
-\cite[Theorem~6.5]{P} into two conditions for each $2\le k\le n-2$:
-\[
-\textup{(R1)}_k\quad R^k\mathcal C\subset\mathcal O,\qquad\qquad
-\textup{(R2)}_k\quad R^kD\cap\mathcal C^*=\varnothing .
-\]
-
-\begin{cor}\label{cor:W2W3}
-Let $\theta_B(n)<\theta\le\pi$ and $2\le k\le n-2$.
-\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-\item \textup{(R1)}$_k$ holds if $R^jJ\Sigma^+\subset\mathcal O$ for
-$j=\pm k$, and \textup{(R2)}$_k$ holds if
-$R^j(\cl D)\cap J\{\Phi\ge0\}=\varnothing$ for $j=\pm k$.
-\item If \textup{(R1)}$_k$ and \textup{(R2)}$_k$ hold for every
-$2\le k\le n-2$, then \textup{(WR)} of \cite[Theorem~6.5]{P} holds.
-\end{enumerate}
-\end{cor}
-
-\begin{proof}
-(a) Using $\sigma R^k=R^{-k}\sigma$, $\sigma\mathcal O=\mathcal O$ and
-\cite[Lemma~6.7]{P}, $R^k\sigma J\Sigma^+=\sigma R^{-k}J\Sigma^+
-\subset\mathcal O$ gives \textup{(R1)}$_k$, and applying $\sigma$ to
-$R^{-k}(\cl D)\cap J\{\Phi\ge0\}=\varnothing$ gives
-$R^k(\cl D)\cap\sigma J\{\Phi\ge0\}=\varnothing$, hence \textup{(R2)}$_k$.
-(b) For $x\in\mathcal U=(D\cap\mathcal W)\cup\mathcal C$: if
-$x\in\mathcal C$, then $R^kx\in\mathcal O$ by \textup{(R1)}$_k$; if
-$x\in D\cap\mathcal W$, then $R^kx\notin\cl D$ by
-\cite[Proposition~4.6]{P} and \cite[Lemma~3.9]{P}, and
-$R^kx\notin\mathcal C^*$ by \textup{(R2)}$_k$.
-\end{proof}
-
-\subsection{Certificates}\label{ssec:certificates}
-
-\begin{definition}\label{def:cert}
-A list $Q_1,\dots,Q_j$ of Hermitian $3\times3$ matrices is
-\emph{certified} with respect to a Hermitian matrix $\mathbf H_0$ of
-signature $(2,1)$ if there are $\mu_1,\dots,\mu_j\ge0$ such that
-$\mathbf H_0-\sum_i\mu_iQ_i$ is positive definite. Without further
-mention, $\mathbf H_0=\mathbf H$.
-\end{definition}
-
-\begin{lemma}\label{lem:slemma}
-If $Q_1,\dots,Q_j$ is certified with respect to $\mathbf H_0$, then no
-vector $v$ with $v^*\mathbf H_0v<0$ satisfies $v^*Q_iv\ge0$ for all $i$.
-\end{lemma}
-
-\begin{proof}
-For such $v$ we would have
-$0<v^*\mathbf H_0v-\sum_i\mu_iv^*Q_iv\le v^*\mathbf H_0v<0$.
-\end{proof}
-
-For $j\in\Z$ write $\bPhi_j=(R^j)^*\bPhi R^j$ and
-$\mathbf D_j=(R^{-j})^*\mathbf DR^{-j}$. Note the opposite conventions:
-$\bPhi_j$ is the matrix of $v\mapsto\bPhi(R^jv)$ and is positive on
-$R^{-j}\Sigma^+$, while $\mathbf D_j$ is the matrix of
-$v\mapsto\mathbf D(R^{-j}v)$ and is positive on $R^{j}D$. Since $R^n=1$,
-$\bPhi_{n-k}=\bPhi_{-k}$ and $\mathbf D_{n-k}=\mathbf D_{-k}$.
-
-\begin{lemma}\label{lem:reduce}
-Let $\theta_B(n)<\theta<\pi$ and $2\le k\le n-2$.
-\begin{enumerate}[label=\textup{(\alph*)},leftmargin=*]
-\item If the list $\bPhiJ,-\bPhi_j,\bPhi_{j+1}$ is certified
-for $j=k$ and for $j=-k$, then \textup{(R1)}$_k$ holds.
-\item If the list $\bPhiJ,\mathbf D_j$ is certified for $j=k$ and
-for $j=-k$, then \textup{(R2)}$_k$ holds.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:formsmatrix}, $\{\bPhiJ\ge0\}=J\{\Phi\ge0\}$ on
-negative lines. We use Corollary~\ref{cor:W2W3}(a).
-
-(a) The complement of $\mathcal O$ in $\B$ is
-$\{\Phi\le0\le\Phi\circ R\}$. By Lemma~\ref{lem:slemma}, no negative $v'$
-with $\bPhiJ(v')\ge0$ has $\Phi(R^jv')\le0\le\Phi(R^{j+1}v')$, so
-$R^jJ\{\Phi\ge0\}\subset\mathcal O$, in particular $R^jJ\Sigma^+\subset\mathcal
-O$,
-for $j=\pm k$.
-
-(b) For $j=\pm k$, no negative $v'$ has $\bPhiJ(v')\ge0$ and
-$\mathbf D(R^{-j}v')\ge0$, so $R^j(\cl D)\cap J\{\Phi\ge0\}=\varnothing$.
-\end{proof}
-
-\subsection{The statement}
-We use the range \cite[(29) in Section~10.2]{P}.
-The computation does not work with $\theta$ but with the spectral
-parameter. For a fixed $n$, $S=\sin^2(\pi/n)$, $t\in[\frac14,1]$ and a
-sign $\pm$ put $c=\sqrt{1-S}$, $m=3-4S$ and $y=\sqrt{1-t^2}$, let
-$\eta$ be given by \cite[(24)]{P} with this sign in front of
-the root, and let $\delta$ and $\sin\theta=\sqrt{2\delta-\delta^2-S}/c$ be
-given by \cite[(25)]{P}. Call the pair $(\pm,t)$ \emph{admissible} if
-the radicand in \cite[(24)]{P} and $2\delta-\delta^2-S$ are nonnegative
-and $\eta\ge2$, $\delta\le\frac18$, $\sin\theta\le\frac13$ and
-$\delta\ge S$.
-
-\begin{table}[htbp]\centering\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\raggedright}p{27mm}>{\raggedright}p{63mm}>{\raggedright%
-\arraybackslash}p{36mm}@{}}
-\toprule
-List & Meaning of ``no negative $v$ makes all forms $\ge0$'' & Gives\\
-\midrule
-$\bPhiJ,\ -\bPhi_j,\ \bPhi_{j+1}$ & $R^{j}J\{\Phi\ge0\}\subset\mathcal O$ &
-(R1)$_k$, from $j=\pm k$\\\addlinespace
-$\bPhiJ,\ \mathbf D_j$ & $R^{j}(\cl D)\cap J\{\Phi\ge0\}=\varnothing$ &
-(R2)$_k$, from $j=\pm k$\\
-\bottomrule
-\end{tabular}
-\caption{The certified lists and what they mean (Lemma~\ref{lem:reduce}).}
-\label{tab:lists}
-\end{table}
-
-\begin{prop}\label{prop:cert}
-Let $10\le n\le14$. For every admissible pair $(\pm,t)$, the matrices
-defined by \cite[(28)]{P}, \eqref{eq:FG} and \cite[Lemma~10.1]{P} are such
-that the lists of Table~\ref{tab:lists} are certified with respect to
-$\mathbf H$, for all $j$ with $2\le j\le n-2$.
-\end{prop}
-
-\begin{proof}[Computer-assisted proof]
-The proof is a finite computation in exact rational arithmetic. It is
-carried out by the program \texttt{cert\_W2W3.py} with the certificate
-file \texttt{certificates\_W2W3.json}, both available in~\cite{Code}, and
-is described in Section~\ref{ssec:verifier}.
-\end{proof}
-
-\begin{remark}\label{rem:admissible}
-By \cite[Lemma~7.5]{P}, every $\theta$ satisfying \cite[(29)]{P}
-gives an admissible pair $(+,t)$, at which these matrices are those of
-Lemma~\ref{lem:formsmatrix}. The sign $-$ never arises from a
-parameter $\theta$ (\cite[Lemma~7.5]{P}); it is not claimed, and not
-needed, that every admissible pair arises from some $\theta$. Since $R^n=1$,
-the indices $j=-k$ of Lemma~\ref{lem:reduce} are the indices $n-k$ of
-Proposition~\ref{prop:cert}. The computation treats both signs; for
-the sign $-$ every parameter box is discarded, so in fact no pair
-$(-,t)$ is admissible for $10\le n\le14$.
-\end{remark}
-
-\emph{Consequence.} For $10\le n\le14$ and $\theta$ in the range
-\cite[(29)]{P} this gives a second proof of \cite[Theorem~A]{P}, in
-which the rotation condition (WR) is checked by computer instead of through
-the harmonic condition (W3): by Remark~\ref{rem:admissible},
-Proposition~\ref{prop:cert} applies at the pair $(+,t)$ of $\theta$, and
-with Lemma~\ref{lem:reduce} and Corollary~\ref{cor:W2W3} it gives
-\textup{(WR)}; with \cite[Theorems~7.1 and~13.5]{P},
-\cite[Theorem~6.5]{P} applies.
-
-\subsection{How the computation works}\label{ssec:verifier}
-The program \texttt{cert\_W2W3.py} is written in Python~3. It is deposited,
-with the certificate file, a description and the output of a run of
-\texttt{check}, in~\cite{Code}. It has two
-modes: \texttt{search} produces the certificates, and \texttt{check}
-verifies them; the proof of Proposition~\ref{prop:cert} is the run of
-\texttt{check}, which uses only the standard library.
-
-\emph{Arithmetic.} All enclosures are intervals whose endpoints are
-rational numbers, rounded outwards to integer multiples of $2^{-96}$.
-Square roots are enclosed by integer square roots; where the enclosure of
-a radicand that is known to be nonnegative contains negative numbers, its
-lower end is replaced by $0$. The number $\pi$ is enclosed by
-$3.14159265358979<\pi<3.14159265358980$, and $\sin\frac\pi n$,
-$\cos\frac\pi n$ by alternating Taylor bounds; the eigenvalues
-$e^{\pm2ij\pi/n}$ of $R^j$ are enclosed as powers of the enclosure of
-$e^{i\pi/n}$. Complex numbers are pairs of real intervals. No
-floating-point number decides any inequality.
-
-\emph{Parameters and discarding.} For fixed $n$ and each sign the
-program covers $\frac14\le t\le1$ by closed intervals
-obtained by repeated bisection, to depth at most $40$; reaching this depth
-counts as failure. For each box it computes, in this order, enclosures of
-the radicand in \cite[(24)]{P}, of $\eta$, of $\delta$, of
-$2\delta-\delta^2-S$ and of $\sin\theta$. The box is discarded if the
-radicand is negative on the whole box, or if one of $\eta\ge2$,
-$S\le\delta\le\frac18$, $2\delta-\delta^2-S\ge0$, $\sin\theta\le\frac13$
-fails on the whole box; otherwise each enclosure is intersected with the
-corresponding condition as soon as it is computed, which keeps every
-admissible parameter. Only then are the denominators $E_0\pm sE_1$ and
-$r$ formed; if their enclosures are not positive, the box is bisected.
-
-\emph{Certificates.} On each remaining box the program computes enclosures
-of all entries of $\bPhi$, $\bPhiJ$, $\mathbf D$, $\bPhi_j$ and
-$\mathbf D_j$ from \cite[(28)]{P}, \eqref{eq:FG} and
-\cite[Lemma~10.1]{P}. A certificate for a list on a box is a vector $\mu$
-of nonnegative rationals, constant on the box. It is accepted if the
-enclosures of the entries of $Q=\mathbf H-\sum_i\mu_iQ_i$ prove
-\[
- Q_{11}>0,\qquad Q_{11}Q_{22}-|Q_{12}|^2>0,\qquad \det Q>0,
-\]
-with each entry enclosed separately; by Sylvester's criterion, every
-Hermitian matrix with entries in these enclosures is then positive
-definite. A list certified on a box is not tested again on its sub-boxes;
-if some list is not certified on a box, the box is bisected. In mode
-\texttt{search} the multipliers are found numerically, by maximising the
-smallest eigenvalue of $\mathbf H-\sum_i\mu_iQ_i$ at the midpoint of the
-box in floating point and rounding $\mu$ to rationals with denominators at
-most $10^6$. How they were found plays no role in the proof.
-
-\emph{Verification.} Mode \texttt{check} reads the certificate file and
-verifies, in the arithmetic above, that for each $n$ and each sign
-the terminal boxes tile $[\frac14,1]$, that every discarded box is
-discarded by the tests above, and that for every terminal box and every
-one of the $2(n-3)$ lists there is a certificate on a box containing it
-which is accepted.
-
-\emph{Result.} The verification succeeds. For the sign $+$ the numbers
-of terminal boxes (discarded and certified) are $105$ $(18,87)$ for
-$n=10$, $265$ $(21,244)$ for $n=11$, $508$ $(16,492)$ for $n=12$, $956$
-$(18,938)$ for $n=13$ and $1110$ $(22,1088)$ for $n=14$; the certified
-boxes lie in $0.312\le t\le0.315$ for $n=10$ and in $0.273\le t\le0.286$
-for $n=14$. For the sign $-$ all boxes are discarded. The maximal
-depth reached is $16$, and $12\,009$ certificates are verified in total.
-The run of \texttt{check} takes a few minutes on one processor core,
-and that of \texttt{search} about twenty. The SHA-256 checksums are
-\texttt{c6a62918\ldots d9e2e5c6} for \texttt{cert\_W2W3.py} and
-\texttt{35ebdde5\ldots 5e4c7ef6} for \texttt{certificates\_W2W3.json}.
-
-\emph{Tests of the program.} At sample parameters for $n=10,12,14$ the
-matrices $\bPhi$, $\bPhiJ$, $\mathbf D$, $\bPhi_1$ and $\mathbf D_1$
-computed by the program agree, up to positive factors and to about
-$10^{-13}$, with those of an independent floating-point model that builds
-the reflections from \cite[(4)]{P}, computes the eigenvectors of $g$
-numerically and changes to the eigenbasis of $R$. A deliberately false
-list, $\bPhiJ,-\mathbf D_4$, is not certified.
 
 
 \section*{AI use declaration}
@@ -1170,7 +750,7 @@ Mathematical Monographs, Oxford University Press, 1999.
 \bibitem{P} K.~Gongopadhyay and A.~Pratoussevitch, Schwartz's conjecture
 for $(n,\infty,\infty)$ complex hyperbolic triangle groups, 2026.
 \bibitem{Code} K.~Gongopadhyay and A.~Pratoussevitch, Verification
-programs and certificates for ``Schwartz's conjecture for
+programs for ``Schwartz's conjecture for
 $(n,\infty,\infty)$ complex hyperbolic triangle groups'', GitHub
 repository, 2026, \url{https://github.com/ampr2024/nii}.
 \end{thebibliography}
