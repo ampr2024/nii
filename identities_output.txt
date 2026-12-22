@@ -124,6 +124,12 @@ Supplement, Lemma 2.1 [lem:C0] and Proposition 2.2 [prop:endpoint]
   ok   |3 - 2 sqrt2 e^(ia)|^2 = 17 - 12 sqrt2 cos(a)
   ok   12 sqrt2 * 2 sqrt2/3 = 16, so 3 cos(a) > 2 sqrt2 gives d_0^2 < 17 - 16 = 1
 
+Lemma 2.3.7 [lem:cone]
+  ok   (sqrt p + sqrt q)^2 - r^2 (sqrt p - sqrt q)^2 = (1 + r^2) 2 sqrt(pq) - (r^2 - 1) when p + q = 1; by (8) this is (r^2 - 1)(1/c - 1) > 0
+
+Proposition 3.2.2 [prop:W1meaning]
+  ok   (21) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)
+
 Lemma 3.2.3 [lem:qq]
   ok   (zeta + 1)(zeta + v)(zeta + 1/v) = zeta^3 + m zeta^2 + m zeta + 1 with m = 1 + v + 1/v, v = e^(2 i alpha)
   ok   2 lambda (lambda - 1/conj(lambda)) (lambda - conj(lambda)/lambda) = 2(lambda^3 + 1 - |lambda|^2 - lambda^2/conj(lambda))
@@ -222,14 +228,10 @@ Lemma 4.1.3 [lem:ids]
 Lemma 4.1.4 [lem:xicoords]
   ok   Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)
 
-Lemma 4.3.1 [lem:slices]
-  ok   (b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho
-  ok   (b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)
-  ok   (b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta
-  ok   (b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta
-  ok   (c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)
-  ok   (c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)
-  ok   (31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B
+Section 4 [eq:range]: the interval is not empty
+  ok   64 G_c(7/(8c)) = 64C^4 + 512C^3 - 1440C^2 + 1176C - 307 with C = c^2
+  ok   as a polynomial in C - 9/10 it has positive coefficients
+  ok   cos^2(pi/10) = (5 + sqrt5)/8 > 9/10, since 5 > (11/5)^2
 
 Lemma 4.2.1 [lem:trace]
   ok   Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2
@@ -249,14 +251,29 @@ Lemma 4.2.2 [lem:constants]
   ok   G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)
   ok   c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64
   ok   the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2
+  ok   the same for independent Lambda, t, S (the trace relation is not needed): the difference is t^2 (Lambda + 4S)/4 times the expression displayed
+  ok   and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4)) = 0
+  ok   (8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2
   ok   c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2
   ok   (r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)
   ok   the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
   ok   c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
   ok   (1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 
 
+Lemma 4.3.1 [lem:slices]
+  ok   (b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho
+  ok   (b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)
+  ok   (b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta
+  ok   (b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta
+  ok   (c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)
+  ok   (c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)
+  ok   (31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B
+
 Section 4.3.1 [ssec:normslice]
   ok   (k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]
+  ok   a_+ = (k + 2y) b_+ for k = c eta_0/s
+  ok   a_- = (k - 2y) b_-
+  ok   (36) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3
   ok   (35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h
   ok   (37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)
 
@@ -278,6 +295,7 @@ Lemma 4.4.1 [lem:key]
   ok   at Lambda = 4 these are < 5/2 and = 5/2
 
 Proposition 4.4.2 [prop:nustar]
+  ok   (39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S
   ok   (1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma
   ok   (10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))
   ok   the last function is > 26 at 4 and > 9 at 36/5, and its second derivative 3 - (5/18)(6 Lambda + 1) is < 0 on [4, 36/5]
@@ -334,4 +352,4 @@ Proposition 4.5.5 [prop:twovar]
   ok   Case 3: the logarithmic derivatives
   ok   Case 3: e^(u/3) <= 1/(1 - u/3) <= 1 + u/2 for 0 <= u <= 1 (equality at 1), and 2.907/2 < 1.816
 
-269 checks, all passed.
+281 checks, all passed.

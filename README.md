@@ -10,26 +10,26 @@ itself.
 
 | File | Contents |
 |---|---|
-| `identities.py` | Exact check of the polynomial and trigonometric identities and of the numerical comparisons used in the proofs (269 checks) |
+| `identities.py` | Exact check of the polynomial and trigonometric identities and of the numerical comparisons used in the proofs (281 checks) |
 | `identities_output.txt` | Output of `identities.py` |
 | `schwartz-triangle-group-supplement.tex`, `.pdf` | The supplement: why one bisector is not enough for n ≥ 10, and the obstruction at θ_B(n) |
 
-## Running the programs
+## Running the program
 
 ```
 python3 identities.py
 ```
 
-The program prints one line per check and ends with `269 checks, all
+The program prints one line per check and ends with `281 checks, all
 passed.` If any check fails, it exits with status 1. It needs SymPy and was
 tested with SymPy 1.14 and Python 3.13. It runs in well under a minute.
 
 ## What is checked
 
-The program checks the identities and numerical comparisons in Sections
-2.2, 2.3, 3.2 and 4 of the paper, and in Section 2.2 and Appendix A of the
-supplement. The header of the program lists them, with the number and label
-of the statement each belongs to. For each identity, the difference of the
+The program checks the identities and numerical comparisons listed in its
+header, with the number and label of the statement each belongs to. They
+come from Sections 2.2, 2.3, 3.2 and 4 of the paper, and from Section 2.2
+and Appendix A of the supplement. For each identity, the difference of the
 two sides is expanded to zero as a rational function. Relations between the
 variables, such as c² = 1 − S, y² = 1 − t² and the trace relation Θ = 0, are
 used only where the text uses them. Every numerical comparison is decided in

@@ -7,7 +7,7 @@ Paper: K. Gongopadhyay and A. Pratoussevitch, Schwartz's conjecture for
 "Lemma 2.2.5" refer to the current version of the paper; the LaTeX label is
 given in brackets, e.g. [lem:discWB].
 
-What is checked, in the order of the paper:
+What is checked:
   Proposition 2.2.1 [prop:Jfk]     (5) [eq:mirror] and tr W_A
   Lemma 2.2.4 [lem:traces]         the expansion of the trace of a product of
                                  three lifts, and tr W_B
@@ -26,8 +26,10 @@ What is checked, in the order of the paper:
                                  eq:aminusE]
   Corollary 2.3.5 [prop:bound]     the inequalities in its proof
   Proposition 2.3.6 [prop:second]  the identities and comparisons in its proof
+  Lemma 2.3.7 [lem:cone]           kappa_D > 1
   Supplement, Lemma 2.1 [lem:C0] and
   Proposition 2.2 [prop:endpoint]   the comparisons at theta = pi/n
+  Proposition 3.2.2 [prop:W1meaning]  the parallelogram identity (21)
   Lemma 3.2.3 [lem:qq]             det(zeta + R) and the formula for
                                  <e+perp, e-perp>
   Lemma 3.2.4 [lem:Tpsi]           (a) the trace relation Theta = 0; (b) the
@@ -49,11 +51,12 @@ What is checked, in the order of the paper:
                                  3.2.5), whose square is checked modulo
                                  Theta = 0; (b) and (c)
   Lemma 4.1.4 [lem:xicoords]       xi_1 and xi_2
+  Section 4 [eq:range]             theta_B < arccos(7/(8c))
   Lemma 4.2.1 [lem:trace]          the trace relation (29) and (a)-(c)
   Lemma 4.2.2 [lem:constants]      the closed forms
   Lemma 4.3.1 [lem:slices]         (b) the Apollonius disc D_g; (c) <M_w, M_w>;
                                  (31) [eq:wmeaning]
-  Section 4.3.1 [ssec:normslice]   (32), (35) and (37)
+  Section 4.3.1 [ssec:normslice]   a_+- = (k +- 2y) b_+-, (32), (35)-(37)
   Lemma 4.4.1 [lem:key]            (38) and the comparisons at the ends
   Proposition 4.4.2 [prop:nustar]  the identities and comparisons in its proof
   Theorem 4.4.3 [thm:cone]         the two identities in its proof
@@ -68,14 +71,11 @@ How it is checked.  Every identity is decided exactly by sympy: the
 difference of the two sides is written as a single fraction, and its
 numerator is expanded and must be 0.  The coefficients are rational numbers
 and square roots of positive integers.  Relations between the variables,
-such as c^2 + s^2 = 1 or t^2 = S + x, are used by substitution, as stated
-at each check.  Every numerical comparison is reduced, as in the paper, to
+such as c^2 = 1 - S, y^2 = 1 - t^2 or the trace relation Theta = 0, are used
+by substitution or by polynomial remainder, exactly where the text uses them,
+as stated at each check.  Every numerical comparison is reduced, as in the paper, to
 a comparison of integers or rational numbers, which is decided exactly.  No
 floating-point number decides anything.
-
-Relations between the variables, such as c^2 = 1 - S, y^2 = 1 - t^2 and the
-trace relation Theta = 0, are used by reduction (polynomial remainder in the
-variable concerned) exactly where the text uses them, as stated at each check.
 
 Not checked: the analytic (non-algebraic) steps of the proofs, such as
 continuity, convexity and monotonicity arguments.
@@ -381,7 +381,20 @@ trig_identity("|3 - 2 sqrt2 e^(ia)|^2 = 17 - 12 sqrt2 cos(a)",
 check("12 sqrt2 * 2 sqrt2/3 = 16, so 3 cos(a) > 2 sqrt2 gives d_0^2 < 17 - 16 = 1",
       12*sqrt(2)*2*sqrt(2)/3 == 16)
 
+section("Lemma 2.3.7 [lem:cone]")
+sP, sQ = symbols("sqrt_p sqrt_q", positive=True)
+identity("(sqrt p + sqrt q)^2 - r^2 (sqrt p - sqrt q)^2 = (1 + r^2) 2 sqrt(pq) - (r^2 - 1) when p + q = 1; by (8) this is (r^2 - 1)(1/c - 1) > 0",
+         (sP + sQ)**2 - r**2*(sP - sQ)**2 - (1 - r**2)*(sP**2 + sQ**2 - 1), (1 + r**2)*2*sP*sQ - (r**2 - 1))
+
 # ============================================================ Section 3.2 ===
+section("Proposition 3.2.2 [prop:W1meaning]")
+f00, f01r, f11, cNr, cNi, m01 = symbols("f00 f01 f11 cN1 cN2 f01i", real=True)
+def herm(a1, a2, b1, b2):
+    """A Hermitian form on span(v_0, N) at (a1 + i a2) v_0 + (b1 + i b2) N."""
+    return f00*(a1**2 + a2**2) + f11*(b1**2 + b2**2) + 2*(f01r*(a1*b1 + a2*b2) - m01*(a2*b1 - a1*b2))
+identity("(21) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)",
+         herm(1, 0, cNr, cNi) + herm(-1, 0, cNr, cNi), 2*f00 + 2*(cNr**2 + cNi**2)*f11)
+
 section("Lemma 3.2.3 [lem:qq]")
 identity("(zeta + 1)(zeta + v)(zeta + 1/v) = zeta^3 + m zeta^2 + m zeta + 1 with m = 1 + v + 1/v, v = e^(2 i alpha)",
          (z + 1)*(z + v)*(z + 1/v), z**3 + (1 + v + 1/v)*z**2 + (1 + v + 1/v)*z + 1)
@@ -550,7 +563,6 @@ eta0 = eta - 2*t
 E0 = eta0 + 4*Sx*t
 E1 = 4*c*y
 E2 = E0**2 - Sx*E1**2
-E3 = c**2*eta0**2 - 4*Sx*y**2
 delta = (4*Sx - 2*t**2 + eta*t)/8           # (23) [eq:delta]
 Zq = 2*delta - Sx
 etaL = L + 1/L                              # eta in terms of L = e^l
@@ -656,22 +668,6 @@ harm = zz*xi1 - zz**2*xi2
 identity("Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)",
          (prod - conj(prod, (zz,)))/(2*I), (harm - conj(harm, (zz,)))/(2*I))
 
-section("Lemma 4.3.1 [lem:slices]")
-Xs, Ys = symbols("X Y", real=True)
-Yc_L = kapL*(L**4 + 1)/(L**4 - 1)
-identity("(b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): "
-         "the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho",
-         Xs**2 + (Ys + kapL)**2 - L**4*(Xs**2 + (Ys - kapL)**2), -(L**4 - 1)*(Xs**2 + (Ys - Yc_L)**2 - (2*kapL*L**2/(L**4 - 1))**2))
-identity("(b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)", L**4 - 1 + I*(L**2 + L**-2), L**2*kapL*etaL + I*(etaL**2 - 2))
-identity("(b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta", Yc_L + I*2*kapL*L**2/(L**4 - 1), (etaL - 2/etaL) + I*2/etaL)
-identity("(b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta", (etaL - 2/etaL) - 2/etaL + I*((etaL - 2/etaL) + 2/etaL), kapL**2/etaL + I*etaL)
-identity("(c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)",
-         absq(a_p - (Xs - I*Ys)*b_p) + absq(a_m + (Xs - I*Ys)*b_m) - 1, (a_p**2 + a_m**2 - 1) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m))
-identity("(c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)",
-         (-ka**2*(b_p**2 + b_m**2)) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m), (b_p**2 + b_m**2)*(Xs**2 + Ys**2 - ka**2) - 2*Xs*(a_p*b_p - a_m*b_m))
-identity("(31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B",
-         (-(A1 + I*A2) - I*ka*(B1 + I*B2))/(-(A1 + I*A2) + I*ka*(B1 + I*B2)), ((A1 + I*A2)/(B1 + I*B2) + I*ka)/((A1 + I*A2)/(B1 + I*B2) - I*ka))
-
 # ============================================================ Section 4.2 ===
 # Independent variables: Lambda and varsigma.  The trace relation (29)
 # [eq:tracex] is used to express t^2 by them; S = varsigma t^2.
@@ -700,6 +696,13 @@ def is_zero(expr):
     return expand(num) == 0
 
 
+section("Section 4 [eq:range]: the interval is not empty")
+Cc = symbols("C", positive=True)
+q78 = lambda z_: 64*z_**4 + 512*z_**3 - 1440*z_**2 + 1176*z_ - 307
+identity("64 G_c(7/(8c)) = 64C^4 + 512C^3 - 1440C^2 + 1176C - 307 with C = c^2", 64*G(c, R(7, 8)/c), q78(c**2))
+check("as a polynomial in C - 9/10 it has positive coefficients", coeffs_positive(q78(Cc + R(9, 10)), (Cc,)))
+check("cos^2(pi/10) = (5 + sqrt5)/8 > 9/10, since 5 > (11/5)^2", is_zero(cos(pi/10)**2 - (5 + sqrt(5))/8) and (5 + R(11, 5))/8 == R(9, 10) and R(11, 5)**2 < 5)
+
 section("Lemma 4.2.1 [lem:trace]")
 m4 = 3 - 4*vs*Tf
 identity("Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2",
@@ -723,6 +726,18 @@ identity("G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)", e02*(1 - Sq/Zn)/E2q, 
 identity("c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64", Zn - dn**2, (1 - tt)*tt*(La + 4)**2/64)
 identity("the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2",
          dn*(E0q2 + Sq*E1q2) - Sq*(1 - tt)*tt*(La + 4)*(La + 4*Sq), E2q*(Zn - Sq + 2*Sq*tt)/2)
+Zf, Lf, tf2, Sf2 = symbols("Z_f L_f t2_f S_f2")
+E2f = tf2*(Lf + 4*Sf2)**2 - 16*Sf2*(1 - Sf2)*(1 - tf2)
+E0f = tf2*(Lf + 4*Sf2)**2
+identity("the same for independent Lambda, t, S (the trace relation is not needed): the difference is t^2 (Lambda + 4S)/4 times the expression displayed",
+         ((tf2*Lf/4 + Sf2)/2*(2*E0f - E2f) - Sf2*(1 - tf2)*tf2*(Lf + 4)*(Lf + 4*Sf2)) - E2f*(tf2*Lf/4 - Sf2 + 2*Sf2*tf2)/2,
+         tf2*(Lf + 4*Sf2)/4*((tf2*Lf + 4*Sf2)*(Lf + 4*Sf2) - E2f - 4*Sf2*(1 - tf2)*(Lf + 4)))
+identity("and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4)) = 0",
+         (tf2*Lf + 4*Sf2)*(Lf + 4*Sf2) - E2f - 4*Sf2*(1 - tf2)*(Lf + 4), 0)
+rv = symbols("rho_v", positive=True)
+xv, Tv = (1 - vs)*rv, (1 - vs)*rv + 6 + 2*vs
+identity("(8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2",
+         (8*Tv - vs*rv*xv)*(Tv*(rv + 4) + vs*rv**2)**2 - 8*Tv**3*(rv + 4)**2, vs*rv**2*(8*Tv - rv*xv)*(Tv + vs*rv)**2)
 identity("c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2",
          cq2*(1 + jq)**2 - 1, vs*(1 - tt)*vth**2*(1 + vs*rho/Tq)**2)
 Mq, sq, rq = symbols("delta_q s_q r_q", positive=True)
@@ -738,12 +753,31 @@ identity("c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 
 identity("(1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 ",
          (1 - vs)*(rho + 6 + 2*vs) + I*(Tq - (xq + (1 - vs)*(6 + 2*vs))), xq + (1 - vs)*(6 + 2*vs) + I*(6*vs + 2*vs**2))
 
+section("Lemma 4.3.1 [lem:slices]")
+Xs, Ys = symbols("X Y", real=True)
+Yc_L = kapL*(L**4 + 1)/(L**4 - 1)
+identity("(b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): "
+         "the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho",
+         Xs**2 + (Ys + kapL)**2 - L**4*(Xs**2 + (Ys - kapL)**2), -(L**4 - 1)*(Xs**2 + (Ys - Yc_L)**2 - (2*kapL*L**2/(L**4 - 1))**2))
+identity("(b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)", L**4 - 1 + I*(L**2 + L**-2), L**2*kapL*etaL + I*(etaL**2 - 2))
+identity("(b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta", Yc_L + I*2*kapL*L**2/(L**4 - 1), (etaL - 2/etaL) + I*2/etaL)
+identity("(b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta", (etaL - 2/etaL) - 2/etaL + I*((etaL - 2/etaL) + 2/etaL), kapL**2/etaL + I*etaL)
+identity("(c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)",
+         absq(a_p - (Xs - I*Ys)*b_p) + absq(a_m + (Xs - I*Ys)*b_m) - 1, (a_p**2 + a_m**2 - 1) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m))
+identity("(c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)",
+         (-ka**2*(b_p**2 + b_m**2)) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m), (b_p**2 + b_m**2)*(Xs**2 + Ys**2 - ka**2) - 2*Xs*(a_p*b_p - a_m*b_m))
+identity("(31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B",
+         (-(A1 + I*A2) - I*ka*(B1 + I*B2))/(-(A1 + I*A2) + I*ka*(B1 + I*B2)), ((A1 + I*A2)/(B1 + I*B2) + I*ka)/((A1 + I*A2)/(B1 + I*B2) - I*ka))
+
 section("Section 4.3.1 [ssec:normslice]")
 kq = symbols("k_q", positive=True)
 identity("(k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]",
          2*((kq + 2*y - w)*b_p*vp + (kq - 2*y + w)*b_m*vm),
          (2*kq*b_p*vp)*(1 + (2*y - w)/kq) + (2*kq*b_m*vm)*(1 - (2*y - w)/kq))
+identity("a_+ = (k + 2y) b_+ for k = c eta_0/s", ap, (c*eta0/s + 2*y)*bp)
+identity("a_- = (k - 2y) b_-", am, (c*eta0/s - 2*y)*bm)
 hh = symbols("h", positive=True)
+check("(36) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3", is_zero(6*(1 - t**2) + R(12, 4) - (9 - 6*t**2)))
 identity("(35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h",
          R(3, 2)*(4*(1 - t**2) + hh - 4 + 4/hh) + 12/hh, R(3, 2)*hh + 18/hh - 6*t**2)
 identity("(37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)",
@@ -777,6 +811,9 @@ identity("omega_0 at h = 4 and h = h_2", (Om0/La).subs(hh, 4) + I*(Om0/La).subs(
 check("at Lambda = 4 these are < 5/2 and = 5/2", R(32, 36) + R(9, 8) < R(5, 2) and R(1, 2) + R(6, 4) + R(18, 36) == R(5, 2))
 
 section("Proposition 4.4.2 [prop:nustar]")
+Wq = symbols("W", positive=True)            # |2y - w|^2
+identity("(39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S",
+         cq2*La/(rho + 4)*(1 + Wq*Sq/(cq2*e02)), La/(rho + 4)*(1 + vs*(Wq - e02)/La**2))
 o1, ep1 = symbols("omega_0 epsilon_1", positive=True)
 nst = (La + vs*o1)/(rho + 4)
 identity("(1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma",
