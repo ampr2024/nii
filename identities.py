@@ -736,6 +736,14 @@ identity("and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4
          (tf2*Lf + 4*Sf2)*(Lf + 4*Sf2) - E2f - 4*Sf2*(1 - tf2)*(Lf + 4), 0)
 rv = symbols("rho_v", positive=True)
 xv, Tv = (1 - vs)*rv, (1 - vs)*rv + 6 + 2*vs
+identity("T(rho + 4) + varsigma rho^2 = rho T_1 + 4T with T_1 = T + varsigma rho = rho + 6 + 2 varsigma",
+         Tv*(rv + 4) + vs*rv**2 + I*(Tv + vs*rv), rv*(rv + 6 + 2*vs) + 4*Tv + I*(rv + 6 + 2*vs))
+T1v = rv + 6 + 2*vs
+identity("the difference of the two sides divided by 8 varsigma rho^2 T is the displayed expression",
+         ((8*Tv - vs*rv*xv)*(rv*T1v + 4*Tv)**2 - 8*Tv*(rv*T1v + 4*Tv - vs*rv**2)**2 - vs*rv**2*(8*Tv - rv*xv)*T1v**2)/(8*vs*rv**2*Tv),
+         2*(rv*T1v + 4*Tv) - vs*rv**2 - (1 - vs)*(rv*T1v + 2*Tv) - T1v**2)
+identity("which equals (1 + varsigma) rho T_1 + (6 + 2 varsigma) T - varsigma rho^2 - T_1^2 = 0",
+         2*(rv*T1v + 4*Tv) - vs*rv**2 - (1 - vs)*(rv*T1v + 2*Tv) - T1v**2 + I*((1 + vs)*rv*T1v + (6 + 2*vs)*Tv - vs*rv**2 - T1v**2), 0)
 identity("(8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2",
          (8*Tv - vs*rv*xv)*(Tv*(rv + 4) + vs*rv**2)**2 - 8*Tv**3*(rv + 4)**2, vs*rv**2*(8*Tv - rv*xv)*(Tv + vs*rv)**2)
 identity("c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2",
@@ -748,7 +756,7 @@ identity("(r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin
          lhsq.subs(Mq, sq**2*(rq**2 + 1)/2), -(2*(rq**2 - 1)/(cqq*sq))*(rq*sq - cqq*stq))
 identity("the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
          (Zn - Sq)*8/(4*(La + 4)*tt)*vth*(1 + vs*rho/Tq), xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
-identity("c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
+identity("c^2 j kappa_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
          jq*xq*(rho + 4)/(16*(La + 4))*(1 - vs)*(rho + 6 + 2*vs)/Tq, Sq*xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
 identity("(1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 ",
          (1 - vs)*(rho + 6 + 2*vs) + I*(Tq - (xq + (1 - vs)*(6 + 2*vs))), xq + (1 - vs)*(6 + 2*vs) + I*(6*vs + 2*vs**2))
@@ -814,9 +822,9 @@ section("Proposition 4.4.2 [prop:nustar]")
 Wq = symbols("W", positive=True)            # |2y - w|^2
 identity("(39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S",
          cq2*La/(rho + 4)*(1 + Wq*Sq/(cq2*e02)), La/(rho + 4)*(1 + vs*(Wq - e02)/La**2))
-o1, ep1 = symbols("omega_0 epsilon_1", positive=True)
+o1, ep1 = symbols("omega_0 kappa_1", positive=True)
 nst = (La + vs*o1)/(rho + 4)
-identity("(1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma",
+identity("(1 - kappa*(1 + j(1 + kappa_1))) T (rho + 4)^2/varsigma",
          (1 - nst*(1 + jq*(1 + ep1)))*Tq*(rho + 4)**2/vs,
          Tq*((4 - o1)*rho - 4*o1) + rho**2*(2 + 2*vs - vs*o1 - ep1*(La + vs*o1)))
 identity("(10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))",
@@ -853,7 +861,7 @@ identity("e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d e
 
 section("Lemma 4.5.3 [lem:reduce]")
 hs = R(7, 2) + R(29, 2)/hh + hh*(R(5, 8) - (La**2 + 6)/(La + 2)**2)
-identity("7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = h of (41) for t^2 = h/(Lambda + 2)^2",
+identity("7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (41) for t^2 = h/(Lambda + 2)^2",
          R(7, 2) - 6*tL + R(5, 8)*hh + R(29, 2)/hh - tL*La**2, hs)
 identity("1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho", 1 - La/(rho + 4) + I*La/(rho + 4), vs*vth + I*vth*La/rho)
 check("6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32",
@@ -869,11 +877,11 @@ Bq1 = lambda z_: R(77, 8) - (4*z_**2 - R(80, 9)*z_ + 24)/(z_ + 2)**2
 Bq2 = lambda z_: R(74, 9) - 3*z_/8 - R(7, 2)/z_ + R(29, 2)*z_/(z_ + 2)**2
 identity("a_1, the value at h = 4", aq.subs(hh, 4), La - tau1(La) - Bq1(La)/rh)
 identity("a_2, the value at h = (Lambda + 2)^2/Lambda", aq.subs(hh, h2q), La - R(5, 9) - Bq2(La)/rh)
-identity("tau_1'", sp.diff(tau1(La), La), -20*(La - 2)/(9*(La + 2)**3))
+identity("B_0'", sp.diff(tau1(La), La), -20*(La - 2)/(9*(La + 2)**3))
 identity("B_1'", sp.diff(Bq1(La), La), -(224*La - 592)/(9*(La + 2)**3))
 identity("B_2' = -3/8 + 7/(2 Lambda^2) - 29(Lambda - 2)/(2(Lambda + 2)^3)", sp.diff(Bq2(La), La), -R(3, 8) + R(7, 2)/La**2 - R(29, 2)*(La - 2)/(La + 2)**3)
 check("-3/8 + 7/32 < 0", -R(3, 8) + R(7, 32) < 0)
-check("the values of tau_1, B_1, B_2 at 5 and 6",
+check("the values of B_0, B_1, B_2 at 5 and 6",
       tau1(R(5)) < R(5, 22) and Bq1(R(5)) < R(8002, 1000) and Bq2(R(5)) < R(713, 100)
       and tau1(R(6)) == R(5, 24) and Bq1(R(6)) == R(47, 6) and Bq2(R(6)) < R(27, 4))
 check("(a) 5/8 - 22/36 = 1/72; 57/8 + 1/18 < 7.2; 7.2 + 25/18 < 8.6; the values at x = 0, 1 are > 3.72, > 2.77",
@@ -884,7 +892,7 @@ check("(a) x <= 3/10: 1 - 0.09 * 6.3/32 > 0.982 and 0.096 * 6.3^2 < 3.82 < 4 * 0
       1 - R(9, 100)*R(63, 10)/32 > R(982, 1000) and R(96, 1000)*R(63, 10)**2 < R(382, 100) < 4*R(982, 1000))
 check("(b) 5/9 - 5/22 > 0.32 > (8.002 - 7.13)/3.2", R(5, 9) - R(5, 22) > R(32, 100) > (R(8002, 1000) - R(713, 100))/R(32, 10))
 check("(c) 1.35 * 7.35 < 10; the bounds at x = 2", R(135, 100)*R(735, 100) < 10 and 6 - R(5, 24) - R(47, 12) == R(15, 8) and 6 - R(5, 9) - R(27, 8) > 2)
-check("(c) |tau_1'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]", 20*R(4)/(9*R(7)**3) < R(1, 25) and (R(224)*6 - 592)/(9*R(7)**3) < R(1, 4))
+check("(c) |B_0'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]", 20*R(4)/(9*R(7)**3) < R(1, 25) and (R(224)*6 - 592)/(9*R(7)**3) < R(1, 4))
 g1 = 6 - uu - R(5, 24) - uu/25 - (R(47, 6) + uu/4)*(16 - 10*uu + uu**2)/32
 g2 = 6 - uu - R(5, 9) - R(713, 100)*(16 - 10*uu + uu**2)/32
 c1, c2_ = sp.Poly(expand(g1), uu).all_coeffs()[::-1], sp.Poly(expand(g2), uu).all_coeffs()[::-1]

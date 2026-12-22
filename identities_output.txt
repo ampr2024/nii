@@ -253,11 +253,14 @@ Lemma 4.2.2 [lem:constants]
   ok   the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2
   ok   the same for independent Lambda, t, S (the trace relation is not needed): the difference is t^2 (Lambda + 4S)/4 times the expression displayed
   ok   and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4)) = 0
+  ok   T(rho + 4) + varsigma rho^2 = rho T_1 + 4T with T_1 = T + varsigma rho = rho + 6 + 2 varsigma
+  ok   the difference of the two sides divided by 8 varsigma rho^2 T is the displayed expression
+  ok   which equals (1 + varsigma) rho T_1 + (6 + 2 varsigma) T - varsigma rho^2 - T_1^2 = 0
   ok   (8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2
   ok   c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2
   ok   (r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)
   ok   the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
-  ok   c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
+  ok   c^2 j kappa_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
   ok   (1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 
 
 Lemma 4.3.1 [lem:slices]
@@ -296,7 +299,7 @@ Lemma 4.4.1 [lem:key]
 
 Proposition 4.4.2 [prop:nustar]
   ok   (39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S
-  ok   (1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma
+  ok   (1 - kappa*(1 + j(1 + kappa_1))) T (rho + 4)^2/varsigma
   ok   (10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))
   ok   the last function is > 26 at 4 and > 9 at 36/5, and its second derivative 3 - (5/18)(6 Lambda + 1) is < 0 on [4, 36/5]
   ok   (Lambda + 4 varsigma rho/(rho + 4))/(rho + 4) = 1 - varsigma vartheta^2
@@ -313,7 +316,7 @@ Lemma 4.5.1 [lem:circle]
   ok   e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d epsilon cos + e^2 sin
 
 Lemma 4.5.3 [lem:reduce]
-  ok   7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = h of (41) for t^2 = h/(Lambda + 2)^2
+  ok   7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (41) for t^2 = h/(Lambda + 2)^2
   ok   1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho
   ok   6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32
   ok   (1 - varsigma vartheta^2) = (Lambda + 4 varsigma vartheta)/(rho + 4)
@@ -322,17 +325,17 @@ Lemma 4.5.3 [lem:reduce]
 Section 4.5.3 and Lemma 4.5.4 [lem:abounds]
   ok   a_1, the value at h = 4
   ok   a_2, the value at h = (Lambda + 2)^2/Lambda
-  ok   tau_1'
+  ok   B_0'
   ok   B_1'
   ok   B_2' = -3/8 + 7/(2 Lambda^2) - 29(Lambda - 2)/(2(Lambda + 2)^3)
   ok   -3/8 + 7/32 < 0
-  ok   the values of tau_1, B_1, B_2 at 5 and 6
+  ok   the values of B_0, B_1, B_2 at 5 and 6
   ok   (a) 5/8 - 22/36 = 1/72; 57/8 + 1/18 < 7.2; 7.2 + 25/18 < 8.6; the values at x = 0, 1 are > 3.72, > 2.77
   ok   (a) S/varsigma < (12/125)/(25/32) < 1/8 and 49/8 is the bound for h
   ok   (a) x <= 3/10: 1 - 0.09 * 6.3/32 > 0.982 and 0.096 * 6.3^2 < 3.82 < 4 * 0.982
   ok   (b) 5/9 - 5/22 > 0.32 > (8.002 - 7.13)/3.2
   ok   (c) 1.35 * 7.35 < 10; the bounds at x = 2
-  ok   (c) |tau_1'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]
+  ok   (c) |B_0'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]
   ok   (c) the coefficients of the two expansions
   ok   (c) both exceed 15/8 + u for 0 < u < 0.65
 
@@ -352,4 +355,4 @@ Proposition 4.5.5 [prop:twovar]
   ok   Case 3: the logarithmic derivatives
   ok   Case 3: e^(u/3) <= 1/(1 - u/3) <= 1 + u/2 for 0 <= u <= 1 (equality at 1), and 2.907/2 < 1.816
 
-281 checks, all passed.
+284 checks, all passed.

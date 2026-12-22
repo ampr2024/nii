@@ -10,7 +10,7 @@ itself.
 
 | File | Contents |
 |---|---|
-| `identities.py` | Exact check of the polynomial and trigonometric identities and of the numerical comparisons used in the proofs (281 checks) |
+| `identities.py` | Exact check of the polynomial and trigonometric identities and of the numerical comparisons used in the proofs (284 checks) |
 | `identities_output.txt` | Output of `identities.py` |
 | `schwartz-triangle-group-supplement.tex`, `.pdf` | The supplement: why one bisector is not enough for n ≥ 10, and the obstruction at θ_B(n) |
 
@@ -20,7 +20,7 @@ itself.
 python3 identities.py
 ```
 
-The program prints one line per check and ends with `281 checks, all
+The program prints one line per check and ends with `284 checks, all
 passed.` If any check fails, it exits with status 1. It needs SymPy and was
 tested with SymPy 1.14 and Python 3.13. It runs in well under a minute.
 
