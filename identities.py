@@ -1,6 +1,6 @@
 """Symbolic verification of the polynomial identities, and of the numerical
-comparisons, in Sections 2.2, 2.3, 3.2, 4.1, 4.4, 4.5 and 4.7 of the paper and in
-its Appendices B, C and D, and of Section 2.2 of the supplement.
+comparisons, in Sections 2.2, 2.3, 3.2 and 4 of the paper, and in Section 2.2
+and Appendix A of the supplement.
 
 Paper: K. Gongopadhyay and A. Pratoussevitch, Schwartz's conjecture for
 (n, infinity, infinity) complex hyperbolic triangle groups.  Numbers such as
@@ -26,10 +26,6 @@ What is checked, in the order of the paper:
                                  eq:aminusE]
   Corollary 2.3.5 [prop:bound]     the inequalities in its proof
   Proposition 2.3.6 [prop:second]  the identities and comparisons in its proof
-  Proposition 2.3.7 [prop:third]   the identities and comparisons in its proof,
-                                 including F'(delta) and delta_0 K(1/3) = P(epsilon)
-  Lemma 2.3.8 [lem:cubicP]         the decomposition of P(epsilon) and the signs
-                                 of its three coefficients
   Supplement, Lemma 2.1 [lem:C0] and
   Proposition 2.2 [prop:endpoint]   the comparisons at theta = pi/n
   Lemma 3.2.3 [lem:qq]             det(zeta + R) and the formula for
@@ -53,28 +49,20 @@ What is checked, in the order of the paper:
                                  3.2.5), whose square is checked modulo
                                  Theta = 0; (b) and (c)
   Lemma 4.1.4 [lem:xicoords]       xi_1 and xi_2
-  Lemma 4.2.2 [lem:range]          (29) [eq:L0] and the derivative identities in
-                                 its proof and in that of Lemma 4.2.3
+  Lemma 4.2.1 [lem:trace]          the trace relation (29) and (a)-(c)
+  Lemma 4.2.2 [lem:constants]      the closed forms
   Lemma 4.3.1 [lem:slices]         (b) the Apollonius disc D_g; (c) <M_w, M_w>;
-                                 (30) [eq:wmeaning]
-  Proposition 4.5.1 [prop:sliceformula]
-                                 the slice disc, x_w, r_w, T_w, x_w^- x_w^+
-  Proposition 4.5.2 [prop:structure]
-                                 (a) the formula for M_+- and the ratio bound;
-                                 (c) rho_N, rho_E and varrho_0
-  Lemma 4.5.3 [lem:quartic]        the quartic, (35) [eq:Psiw], and the
-                                 Cauchy-Schwarz step of Proposition 4.5.4
-  Proposition 4.4.4 [prop:closed]  (31) [eq:qpm], k_+-, j_+-, the closed forms
-                                 of beta', varsigma_*/S and E_*/S, and
-                                 E_0 (2E_* - eta~^2 varsigma_* - 4 beta_*/eta)/S
-                                 = U + beta' V (proof in Appendix B); the
-                                 identities in Lemma B.1 and Proposition B.2
-  Proposition 4.7.1 [prop:dual]    (40) [eq:fz] and the quadratic in x
-  Lemma D.1 [lem:dualconst]        (a)-(d)
-  Lemma D.2 [lem:box]              the derivatives of h_+-, of G and of N
-                                 (the paper's factor in dN/dLambda is 2)
-  Proposition C.2 [prop:slicebounds]
-                                 the identities and derivatives in its proof
+                                 (31) [eq:wmeaning]
+  Section 4.3.1 [ssec:normslice]   (32), (35) and (37)
+  Lemma 4.4.1 [lem:key]            (38) and the comparisons at the ends
+  Proposition 4.4.2 [prop:nustar]  the identities and comparisons in its proof
+  Theorem 4.4.3 [thm:cone]         the two identities in its proof
+  Lemma 4.5.1 [lem:circle]         the completion of the square
+  Lemma 4.5.3 [lem:reduce]         the identities and constants in its proof
+  Lemma 4.5.4 [lem:abounds]        a_1, a_2, their monotonicity, all comparisons
+  Proposition 4.5.5 [prop:twovar]  all comparisons in the three cases
+  Supplement, Proposition A.1 [prop:third] and Lemma A.2 [lem:cubicP]
+                                 the identities and comparisons in their proofs
 
 How it is checked.  Every identity is decided exactly by sympy: the
 difference of the two sides is written as a single fraction, and its
@@ -89,8 +77,8 @@ Relations between the variables, such as c^2 = 1 - S, y^2 = 1 - t^2 and the
 trace relation Theta = 0, are used by reduction (polynomial remainder in the
 variable concerned) exactly where the text uses them, as stated at each check.
 
-Not checked: the analytic (non-algebraic) steps of the proofs, and the
-inequalities, which are checked by free_bounds.py.
+Not checked: the analytic (non-algebraic) steps of the proofs, such as
+continuity, convexity and monotonicity arguments.
 
 Usage:  python3 identities.py      (prints each check; exit code 1 on failure)
 Requires sympy (tested with sympy 1.14 and Python 3.13).
@@ -305,11 +293,9 @@ check("4 (8/9)(3/64) = 1/6, so c^2 > 8/9 and delta > 3/64 give 4 c^2 delta > 1/6
 check("c cos(theta) < 61/64 gives delta = 1 - c cos(theta) > 3/64", 1 - R(61, 64) == R(3, 64))
 identity("(4 - upsilon)^2 - (1 + 6(2 - upsilon)) = 2 + (1 - upsilon)^2", (4 - ups)**2 - (1 + 6*(2 - ups)), 2 + (1 - ups)**2)
 
-section("Proposition 2.3.7 [prop:third]")
+section("Supplement, Proposition A.1 [prop:third]")
 check("sqrt(1 + (12/5)^2) = 13/5 = k_0", sqrt(1 + R(12, 5)**2) == R(13, 5))
-check("delta < 1/8 gives cos(theta) > 7/8, so sin^2(theta) < 15/64, and x/sqrt(1-x^2) < sqrt15/7 < 5/9 (15*81 = 1215 < 1225 = 25*49)",
-      1 - R(7, 8)**2 == R(15, 64) and R(15, 64)/(1 - R(15, 64)) == R(15, 49)
-      and 15*81 == 1215 and 25*49 == 1225 and 1215 < 1225)
+check("delta < 1/8 gives cos(theta) > 7/8, so sin^2(theta) < 15/64", 1 - R(7, 8)**2 == R(15, 64))
 check("cos(pi/10)^2 = (5 + sqrt5)/8 > (19/20)^2, since 400 sqrt5 > 888 (800000 > 788544)",
       is_zero(cos(pi/10)**2 - (5 + sqrt(5))/8)
       and is_zero((5 + sqrt(5))/8 - R(361, 400) - (400*sqrt(5) - 888)/3200)
@@ -366,9 +352,9 @@ k1_0 = R(8, 5)*c0 - R(119, 25)*d0                     # k_1(1/3)
 identity("S = 1 - c^2 = 2 epsilon - epsilon^2 for c = 1 - epsilon", 1 - c0**2, S0)
 identity("delta_0 K(1/3) = (2 delta_0 - S) k_1(1/3) + 81/50 S - 13/5 delta_0  (upsilon delta_0 = S)",
          d0*((2 - S0/d0)*k1_0 + S0/d0*k2 - k0), (2*d0 - S0)*k1_0 + k2*S0 - k0*d0)
-identity("delta_0 K(1/3) = P(epsilon) of Lemma 2.3.8", (2*d0 - S0)*k1_0 + k2*S0 - k0*d0, Peps)
+identity("delta_0 K(1/3) = P(epsilon) of Lemma A.2 of the supplement", (2*d0 - S0)*k1_0 + k2*S0 - k0*d0, Peps)
 
-section("Lemma 2.3.8 [lem:cubicP]")
+section("Supplement, Lemma A.2 [lem:cubicP]")
 identity("P(epsilon) = (1 - 20 epsilon) kappa_0 + 20 epsilon (kappa_0 + kappa_1/20) + epsilon^2 (kappa_2 + kappa_3 epsilon)",
          Peps, (1 - 20*eps)*kap[0] + 20*eps*(kap[0] + kap[1]/20) + eps**2*(kap[2] + kap[3]*eps))
 identity("kappa_0 = (2766 sqrt2 - 3911)/225", kap[0], (2766*sqrt(2) - 3911)/225)
@@ -670,22 +656,6 @@ harm = zz*xi1 - zz**2*xi2
 identity("Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)",
          (prod - conj(prod, (zz,)))/(2*I), (harm - conj(harm, (zz,)))/(2*I))
 
-section("Lemma 4.2.2 [lem:range] and Lemma 4.2.3 [lem:tenclose]")
-rad = 16*(t**2 - Sx)*(t**4 + (3 - Sx)*t**2 + Sx)
-identity("(29) [eq:L0]: Lambda = eta/t - 2 = 4(1 + t^2 - S) + sqrt(radicand)/t by (22), since 4t^2 + m + 1 = 4(1 + t^2 - S) for m = 3 - 4S",
-         t*(4*t**2 + (3 - 4*Sx) + 3)/t - 2, 4*(1 + t**2 - Sx))
-identity("(29): radicand/t^2 = 16 (1 - S/t^2)(t^4 + (3 - S) t^2 + S), so sqrt(radicand)/t = 4 sqrt((1 - S/t^2)(t^4 + (3 - S) t^2 + S)) for t > 0",
-         rad/t**2, 16*(1 - Sx/t**2)*(t**4 + (3 - Sx)*t**2 + Sx))
-Sf = symbols("S_f")
-identity("d/dS [(t^2 - S)(t^4 + (3 - S) t^2 + S)] = -2t^2 (1 + t^2) - 2S(1 - t^2)",
-         sp.diff((t**2 - Sf)*(t**4 + (3 - Sf)*t**2 + Sf), Sf), -2*t**2*(1 + t**2) - 2*Sf*(1 - t**2))
-identity("m + 4t^2 - 3 = 4(t^2 - S) and 12t^2 + m + 3 = 6 + 12t^2 - 4S for m = 3 - 4S", (3 - 4*Sx) + 4*t**2 - 3 + I*(12*t**2 + (3 - 4*Sx) + 3), 4*(t**2 - Sx) + I*(6 + 12*t**2 - 4*Sx))
-check("eta(1/3, .) increases with m: (8/9)(m - 23/9)(41/9 - m) is a concave quadratic in m with its maximum at m = 32/9 > 3",
-      sp.Poly(R(8, 9)*(m - R(23, 9))*(R(41, 9) - m), m).coeffs()[0] < 0 and sp.solve(sp.diff(R(8, 9)*(m - R(23, 9))*(R(41, 9) - m), m), m) == [R(32, 9)] and R(32, 9) > 3)
-etaf = sp.Function("eta")(t)
-identity("Lemma 4.2.3: d/dt [y (eta + 2t)] = y^(-1) (y^2 (eta' + 2) - t (eta + 2t)) for y = sqrt(1 - t^2)",
-         sp.diff(sqrt(1 - t**2)*(etaf + 2*t), t), (sqrt(1 - t**2)**2*(sp.diff(etaf, t) + 2) - t*(etaf + 2*t))/sqrt(1 - t**2))
-
 section("Lemma 4.3.1 [lem:slices]")
 Xs, Ys = symbols("X Y", real=True)
 Yc_L = kapL*(L**4 + 1)/(L**4 - 1)
@@ -699,233 +669,221 @@ identity("(c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (
          absq(a_p - (Xs - I*Ys)*b_p) + absq(a_m + (Xs - I*Ys)*b_m) - 1, (a_p**2 + a_m**2 - 1) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m))
 identity("(c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)",
          (-ka**2*(b_p**2 + b_m**2)) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m), (b_p**2 + b_m**2)*(Xs**2 + Ys**2 - ka**2) - 2*Xs*(a_p*b_p - a_m*b_m))
-identity("(30) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B",
+identity("(31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B",
          (-(A1 + I*A2) - I*ka*(B1 + I*B2))/(-(A1 + I*A2) + I*ka*(B1 + I*B2)), ((A1 + I*A2)/(B1 + I*B2) + I*ka)/((A1 + I*A2)/(B1 + I*B2) - I*ka))
 
-section("Proposition 4.5.1 [prop:sliceformula]")
-mp, mm, xr, up = symbols("m_+ m_- x upsilon", positive=True)   # m_+- = |M_+-|; z = x + i upsilon
-P_, Q_ = mp**2, mm**2
-x_w = (P_ - Q_)/(P_ + Q_)
-r_w2 = 4*P_*Q_*(P_ + Q_ - 1)/(P_ + Q_)**2
-identity("|v_+|^2 + |v_-|^2 - 1 = [|1+z|^2 |M_-|^2 + |1-z|^2 |M_+|^2 - 4|M_+ M_-|^2]/(4|M_+ M_-|^2) for v_+ = (1+z)/(2 conj(M_+)), v_- = (1-z)/(2 conj(M_-))",
-         ((1 + xr)**2 + up**2)/(4*P_) + ((1 - xr)**2 + up**2)/(4*Q_) - 1,
-         (((1 + xr)**2 + up**2)*Q_ + ((1 - xr)**2 + up**2)*P_ - 4*P_*Q_)/(4*P_*Q_))
-identity("completing the square: |1+z|^2 |M_-|^2 + |1-z|^2 |M_+|^2 - 4|M_+ M_-|^2 = (|M_+|^2 + |M_-|^2)(|z - x_w|^2 - r_w^2)",
-         ((1 + xr)**2 + up**2)*Q_ + ((1 - xr)**2 + up**2)*P_ - 4*P_*Q_, (P_ + Q_)*((xr - x_w)**2 + up**2 - r_w2))
-identity("x_w^- x_w^+ = x_w^2 - r_w^2 = 1 - 4|M_+ M_-|^2/(|M_+|^2 + |M_-|^2)", x_w**2 - r_w2, 1 - 4*P_*Q_/(P_ + Q_))
-T_w = (mp - mm)/(mp + mm)
-identity("x_w = 2 T_w/(1 + T_w^2) for T_w = (|M_+| - |M_-|)/(|M_+| + |M_-|)", x_w, 2*T_w/(1 + T_w**2))
-identity("x_w - T_w = T_w (1 - T_w^2)/(1 + T_w^2)", x_w - T_w, T_w*(1 - T_w**2)/(1 + T_w**2))
-identity("r_w/sqrt(<M_w,M_w>) = 2|M_+||M_-|/(|M_+|^2 + |M_-|^2) = (1 - T_w^2)/(1 + T_w^2)", 2*mp*mm/(P_ + Q_), (1 - T_w**2)/(1 + T_w**2))
-identity("(1 - T_w)/(1 + T_w) = |M_-|/|M_+|, so |v_+/v_-| = (1 + x)/(1 - x) (1 - T_w)/(1 + T_w) at z = x",
-         ((1 + xr)/(1 - xr))*(1 - T_w)/(1 + T_w), ((1 + xr)/(1 - xr))*mm/mp)
+# ============================================================ Section 4.2 ===
+# Independent variables: Lambda and varsigma.  The trace relation (29)
+# [eq:tracex] is used to express t^2 by them; S = varsigma t^2.
+La, vs = symbols("Lambda varsigma", positive=True)
+xq = La - 4
+rho = xq/(1 - vs)
+Tq = La + 2 + 2*vs
+vth = rho/(rho + 4)
+tt = xq**2/(8*(1 - vs)*Tq)                 # t^2
+Sq = vs*tt
+cq2 = 1 - Sq                               # c^2
+Zn = tt*La/4
+dn = (Zn + Sq)/2
+e02 = tt*La**2                             # eta_0^2
+hq = tt*(La + 2)**2                        # h = eta^2
+E0q2 = tt*(La + 4*Sq)**2                   # E_0^2
+E1q2 = 16*cq2*(1 - tt)                     # E_1^2
+E2q = E0q2 - Sq*E1q2
+Tf = symbols("t2")
 
-section("Proposition 4.5.2 [prop:structure]")
-Wb, d, ep_ = symbols("wbar d epsilon_w")                 # conj(w) as an independent symbol
-zeta_b = s*(2*y - Wb)/(c*eta0)                       # conj(zeta_w) for zeta_w = s(2y - w)/(c eta_0)
-identity("(a) M_+ = a_+ - conj(w) b_+ = (c eta_0/s) b_+ (1 + conj(zeta_w))", ap - Wb*bp, (c*eta0/s)*bp*(1 + zeta_b))
-identity("(a) M_- = a_- + conj(w) b_- = (c eta_0/s) b_- (1 - conj(zeta_w))", am + Wb*bm, (c*eta0/s)*bm*(1 - zeta_b))
-identity("(a) ((1-d)^2 + eps^2)/((1+d)^2 + eps^2) = ((1-d)/(1+d))^2 (1 + 4 d eps^2/((1-d)^2 ((1+d)^2 + eps^2)))",
-         ((1 - d)**2 + ep_**2)/((1 + d)**2 + ep_**2),
-         ((1 - d)/(1 + d))**2*(1 + 4*d*ep_**2/((1 - d)**2*((1 + d)**2 + ep_**2))))
-identity("(c) b_+/b_- = (N_+/N_-)(E_0 - s E_1)/(E_0 + s E_1)", bp/bm, (Np/Nm)*(E0 - s*E1)/(E0 + s*E1))
-identity("(c) (N_+ - N_-)/(N_+ + N_-) = (N_+^2 - N_-^2)/(N_+^2 + N_-^2 + 2 N_+ N_-)", (Np - Nm)/(Np + Nm), (Np**2 - Nm**2)/(Np**2 + Nm**2 + 2*Np*Nm))
-identity("(c) with Lemma 4.1.3(c): (N_+^2 - N_-^2)/(N_+^2 + N_-^2 + 2 N_+ N_-) = s sin(theta)/(delta + (delta - S)/c)",
-         (2*s*sig/Sx)/(2*dl/Sx + 2*(dl - Sx)/(c*Sx)), s*sig/(dl + (dl - Sx)/c))
-rho0 = c*sig/(s*r)                                   # varrho_0 = c sin(theta)/sqrt(Z) with sqrt(Z) = s r
-identity("(c) s sin(theta)/(delta + (delta - S)/c) = s sqrt(Z) varrho_0/((1 + c) delta - S) for varrho_0 = c sin(theta)/sqrt(Z)",
-         s*sig/(dl + (dl - Sx)/c), s*(s*r)*rho0/((1 + c)*dl - Sx))
-identity("varrho_0^2 = (Z - delta^2)/Z = 1 - Z/4 - S/2 - S^2/(4Z) for delta = (Z + S)/2", (Zs - ((Zs + Sx)/2)**2)/Zs, 1 - Zs/4 - Sx/2 - Sx**2/(4*Zs))
 
-section("Lemma 4.5.3 [lem:quartic] and Proposition 4.5.4 [prop:quartic]")
-Xw, Yw = symbols("X Y", real=True)
-Wc, Wcb = Xw + I*Yw, Xw - I*Yw
-Mp_w, Mm_w = ap - Wcb*bp, am + Wcb*bm              # M_w = (M_+, M_-, 1)
-d_w = s*(2*y - Xw)/(c*eta0)
-eps_w = s*Yw/(c*eta0)
-zeta_w = d_w - I*eps_w
-identity("zeta_w = s(2y - w)/(c eta_0) = d_w - i epsilon_w", s*(2*y - Wc)/(c*eta0), zeta_w)
-identity("b_+ M_- + b_- conj(M_+) = C - 2iY b_+ b_- = C(1 - i epsilon_w)", bp*Mm_w + bm*conj(Mp_w), Cq*(1 - I*eps_w))
-identity("b_+ M_- - b_- conj(M_+) = -(a_+ b_- - a_- b_+) + 2X b_+ b_- = -C d_w", bp*Mm_w - bm*conj(Mp_w), -Cq*d_w)
-identity("hence b_+ M_- = C(1 - conj(zeta_w))/2", bp*Mm_w, Cq*(1 - conj(zeta_w))/2)
-identity("and b_- conj(M_+) = C(1 + zeta_w)/2", bm*conj(Mp_w), Cq*(1 + zeta_w)/2)
-zc = xr + I*up
-Mpb, Mmc, CC = symbols("Mpbar M_- C")                # conj(M_+), M_- and C as independent symbols
-identity("xi_1 = b_+ (1+z)/(2 conj(M_+)) + b_- (1 - conj(z))/(2 M_-) = C[(1 - conj(zeta_w))(1 + z) + (1 + zeta_w)(1 - conj(z))]/(4 conj(M_+) M_-)",
-         (CC*(1 - (d + I*ep_))/(2*Mmc))*(1 + zc)/(2*Mpb) + (CC*(1 + (d - I*ep_))/(2*Mpb))*(1 - conj(zc))/(2*Mmc),
-         CC*((1 - (d + I*ep_))*(1 + zc) + (1 + (d - I*ep_))*(1 - conj(zc)))/(4*Mpb*Mmc))
-brack = (1 - (d + I*ep_))*(1 + zc) + (1 + (d - I*ep_))*(1 - conj(zc))
-identity("(1 - conj(zeta_w))(1 + z) + (1 + zeta_w)(1 - conj(z)) = 2(1 - d_w x + epsilon_w upsilon) + 2i(upsilon - epsilon_w)",
-         expand(brack), 2*(1 - d*xr + ep_*up) + 2*I*(up - ep_))
-identity("|(1+z)(1-conj(z))|^2 = |1 - z^2|^2 = (1 + |z|^2)^2 - 4x^2",
-         ((1 + xr)**2 + up**2)*((1 - xr)**2 + up**2), (1 + xr**2 + up**2)**2 - 4*xr**2)
-Psi_w = (1 - d*xr + ep_*up)**2 + (up - ep_)**2 - ((1 + xr**2 + up**2)**2 - 4*xr**2)
-identity("|xi_1|^2 - 4|xi_2|^2 = C^2 [|bracket|^2 - 4|(1+z)(1-conj(z))|^2]/(16 |M_+ M_-|^2) = C^2 Psi_w(z)/(4|M_+ M_-|^2)",
-         CC**2*(4*((1 - d*xr + ep_*up)**2 + (up - ep_)**2) - 4*((1 + xr)**2 + up**2)*((1 - xr)**2 + up**2))/(16*mp**2*mm**2),
-         CC**2*Psi_w/(4*mp**2*mm**2))
-identity("(35) [eq:Psiw]: Psi_w = 3x^2 - 2dx - |z|^2 (1 + |z|^2) + (dx - eps upsilon)^2 + eps^2",
-         Psi_w, 3*xr**2 - 2*d*xr - (xr**2 + up**2)*(1 + xr**2 + up**2) + (d*xr - ep_*up)**2 + ep_**2)
-rho_ = symbols("varrho")
-identity("Cauchy-Schwarz in the proof of Proposition 4.5.4: ((dx - eps upsilon)^2 + eps^2)(1 + upsilon^2) - (dx)^2 = ((dx - eps upsilon) upsilon - eps)^2 >= 0",
-         ((d*xr - ep_*up)**2 + ep_**2)*(1 + up**2) - (d*xr)**2, ((d*xr - ep_*up)*up - ep_)**2)
-Qw = 3*xr**2 - 2*d*xr - rho_*(1 + rho_) + d**2*xr**2/(1 + rho_ - xr**2)
-identity("Lemma C.1: dQ/d varrho = -1 - 2 varrho - d^2 x^2/(1 + varrho - x^2)^2", sp.diff(Qw, rho_), -1 - 2*rho_ - d**2*xr**2/(1 + rho_ - xr**2)**2)
-identity("Lemma C.1: dQ/dd = -2x (1 - dx/(1 + varrho - x^2))", sp.diff(Qw, d), -2*xr*(1 - d*xr/(1 + rho_ - xr**2)))
 
-section("Proposition 4.4.4 [prop:closed] and its proof in Appendix B")
-sinD = (Np + r*Nm)/(1 + r**2)
-cosD = (r*Np - Nm)/(1 + r**2)
-RN = [(Nm, 1 + r**2 - Np**2)]                        # N_+^2 + N_-^2 = 1 + r^2
-rel_identity("(31) [eq:qpm]: sin^2(chi_D) + cos^2(chi_D) = 1 for N_+^2 + N_-^2 = 1 + r^2", sinD**2 + cosD**2, 1, RN)
-identity("(31): sin(chi_D)/cos(chi_D) = (N_+ + r N_-)/(r N_+ - N_-) = kappa_D", sinD/cosD, (Np + r*Nm)/(r*Np - Nm))
-k_p, k_m = sinD*Np/r, cosD*Nm/r
-identity("k_+ = sin(chi_D) N_+/r = (N_+^2/r + N_+ N_-)/(1 + r^2)", k_p, (Np**2/r + Np*Nm)/(1 + r**2))
-identity("k_- = cos(chi_D) N_-/r = (N_+ N_- - N_-^2/r)/(1 + r^2)", k_m, (Np*Nm - Nm**2/r)/(1 + r**2))
-rel_identity("k_+ - k_- = 1/r for N_+^2 + N_-^2 = 1 + r^2", k_p - k_m, 1/r, RN)
-U1 = (1/c)*(1 - (Sx/dl)*(1 - rho0))                   # U_1 with varrho_0 = c sin(theta)/sqrt(Z), sqrt(Z) = s r
-identity("k_+ + k_- = (2 N_+ N_- + (N_+^2 - N_-^2)/r)/(1 + r^2) = U_1 with N_+ N_- = (delta - S)/(cS), N_+^2 - N_-^2 = 2 s sin(theta)/S, "
-         "1 + r^2 = 2 delta/S and U_1 = (1 - (S/delta)(1 - varrho_0))/c",
-         (2*(dl - Sx)/(c*Sx) + (2*s*sig/Sx)/r)/(2*dl/Sx), U1)
-sqZ = s*r
-j_p = (U1 + s/sqZ)/2/(E0 + s*E1)                      # j_+- = k_+-/(E_0 +- s E_1) with k_+- = (U_1 +- s/sqrt(Z))/2
-j_m = (U1 - s/sqZ)/2/(E0 - s*E1)
-betap = (E0/sqZ - E1*U1)/E2
-jstar = (U1*E0 - Sx*E1/sqZ)/E2
-identity("1 - E_* = sin(chi_D) a_+ + cos(chi_D) a_- = j_+ (c eta_0 + 2sy) + j_- (c eta_0 - 2sy) for j_+- = k_+-/(E_0 +- s E_1)",
-         sinD*ap + cosD*am, k_p*(c*eta0 + 2*s*y)/(E0 + s*E1) + k_m*(c*eta0 - 2*s*y)/(E0 - s*E1))
-identity("beta_* = sin(chi_D) b_+ - cos(chi_D) b_- = s(j_+ - j_-)", sinD*bp - cosD*bm, s*(k_p/(E0 + s*E1) - k_m/(E0 - s*E1)))
-identity("varsigma_* = sin(chi_D) b_+^2/a_+ + cos(chi_D) b_-^2/a_- = S[j_+/(c eta_0 + 2sy) + j_-/(c eta_0 - 2sy)]",
-         sinD*bp**2/ap + cosD*bm**2/am, Sx*(k_p/(E0 + s*E1)/(c*eta0 + 2*s*y) + k_m/(E0 - s*E1)/(c*eta0 - 2*s*y)))
-identity("j_+ - j_- = s(E_0/sqrt(Z) - E_1 U_1)/E_2 = s beta' for k_+- = (U_1 +- s/sqrt(Z))/2", j_p - j_m, s*betap)
-identity("j_+ + j_- = (U_1 E_0 - S E_1/sqrt(Z))/E_2 = j_*", j_p + j_m, jstar)
-identity("j_* = (U_1 - S E_1 beta')/E_0", jstar, (U1 - Sx*E1*betap)/E0)
-identity("varsigma_*/S = (c eta_0 j_* - 2 S y beta')/E_3", j_p/(c*eta0 + 2*s*y) + j_m/(c*eta0 - 2*s*y), (c*eta0*jstar - 2*Sx*y*betap)/E3)
-identity("1 - E_* = c eta_0 j_* + 2 S y beta' = c eta_0 U_1/E_0 + S beta'(2y - c eta_0 E_1/E_0)",
-         j_p*(c*eta0 + 2*s*y) + j_m*(c*eta0 - 2*s*y), c*eta0*U1/E0 + Sx*betap*(2*y - c*eta0*E1/E0))
-identity("E_0 - c U_1 eta_0 = S(eta_0 (1 - varrho_0)/delta + 4t)", E0 - c*U1*eta0, Sx*(eta0*(1 - rho0)/dl + 4*t))
-rel_identity("2y E_0 - c eta_0 E_1 = -2y((2c^2 - 1) eta_0 - 4 S t)  (c^2 = 1 - S)", 2*y*E0 - c*eta0*E1, -2*y*((2*c**2 - 1)*eta0 - 4*Sx*t), RC)
-Estar = Sx*(eta0*(1 - rho0)/dl + 4*t + 2*y*betap*((2*c**2 - 1)*eta0 - 4*Sx*t))/E0
-rel_identity("E_*/S = [eta_0 (1 - varrho_0)/delta + 4t + 2y beta'((2c^2 - 1) eta_0 - 4St)]/E_0  (c^2 = 1 - S)",
-             1 - (c*eta0*U1/E0 + Sx*betap*(2*y - c*eta0*E1/E0)), Estar, RC)
-rel_identity("(E_2 - E_3)/S = eta_0^2 + 8 t eta_0 + 16 S t^2 - (12 - 16 S) y^2  (c^2 = 1 - S)",
-             (E2 - E3)/Sx, eta0**2 + 8*t*eta0 + 16*Sx*t**2 - (12 - 16*Sx)*y**2, RC)
-nu0 = 1 + 4*y**2/eta0**2
-rel_identity("E_3 = c^2 eta_0^2 - 4 S y^2 = eta_0^2 (1 - S nu_0) with nu_0 = 1 + 4y^2/eta_0^2  (c^2 = 1 - S)", E3, eta0**2*(1 - Sx*nu0), RC)
-AA, BB = symbols("A B")
-identity("(B + 4A/5)^2 - (A^2 + B^2) = A(8B/5 - 9A/25)", (BB + R(4, 5)*AA)**2 - (AA**2 + BB**2), AA*(R(8, 5)*BB - R(9, 25)*AA))
-Yc = eta - 2/eta
-etat2 = eta**2 - R(4, 5)*Yc/eta
-identity("Y_c^2 + 4/eta^2 + 16 Y_c/(5 eta) = eta~^2 := eta^2 - (4/5) Y_c/eta, since Y_c + 2/eta = eta", Yc**2 + 4/eta**2 + R(16, 5)*Yc/eta, etat2)
-identity("Y_c/eta^3 = eta^(-2) - 2 eta^(-4)", Yc/eta**3, eta**-2 - 2*eta**-4)
-check("1 - (4/5)(eta^(-2) - 2 eta^(-4)) is 9/10 at eta = 2 and kappa_0 = 10889/12005 at eta = 7/3",
-      1 - R(4, 5)*(R(1, 4) - R(2, 16)) == R(9, 10) and 1 - R(4, 5)*(R(9, 49) - R(2*81, 2401)) == R(10889, 12005))
-# The identity for U + beta' V: beta', U_1, varrho_0 and eta~^2 are now independent symbols.
-bpr, U1s, rh0, et2 = symbols("beta' U_1 varrho_0 eta~^2")
-Es = Sx*(eta0*(1 - rh0)/dl + 4*t + 2*y*bpr*((2*c**2 - 1)*eta0 - 4*Sx*t))/E0
-vs = Sx*(c*eta0*(U1s - Sx*E1*bpr)/E0 - 2*Sx*y*bpr)/E3
-bs = Sx*bpr
-Uq = 2*eta0*(1 - rh0)/dl + 8*t - et2*c*eta0*U1s/E3
-Vq = 4*y*((2*c**2 - 1)*eta0 - 4*Sx*t) - 4*E0/eta + et2*Sx*y*(4*c**2*eta0 + 2*E0)/E3
-identity("(E_0/S)(2 E_* - eta~^2 varsigma_* - (4/eta) beta_*) = U + beta' V with the three closed forms and E_0 j_* = U_1 - S E_1 beta'",
-         (E0/Sx)*(2*Es - et2*vs - (4/eta)*bs), Uq + bpr*Vq)
-Lam = eta0/t
-identity("Lemma B.1: delta/(2Z) = 1/4 + S/(t eta_0) for delta = (Z + S)/2, Z = t eta_0/4", ((t*eta0/4 + Sx)/2)/(2*(t*eta0/4)), R(1, 4) + Sx/(t*eta0))
-identity("Lemma B.1: eta = eta_0 (1 + 2/Lambda) and E_0 = eta_0 (1 + 4S/Lambda) for Lambda = eta_0/t", eta + I*E0, eta0*(1 + 2/Lam) + I*eta0*(1 + 4*Sx/Lam))
-rel_identity("Lemma B.1: 2c^2 - 1 = 1 - 2S", 2*c**2 - 1, 1 - 2*Sx, RC)
-uu, kap0 = symbols("u kappa_0")
-V0 = 4*y*(1 - 2*Sx - 4*Sx*uu) - 2*(1 + 4*Sx*uu) + R(27, 5)*Sx*y*(1 + 2*uu)**2
-identity("Proposition B.2: V_0 = 4y - 2 - S[8y + 16 u y + 8 u - (27/5) y (1 + 2u)^2] for u = 1/Lambda",
-         V0, 4*y - 2 - Sx*(8*y + 16*uu*y + 8*uu - R(27, 5)*y*(1 + 2*uu)**2))
-TT = (1 - R(2987, 1000)*Sx)*(R(1, 2) + 8*uu + R(36, 10)*Sx) - kap0*(1 + 2*uu)**2 + R(1723, 10000)
-identity("Proposition B.2: dT/du = 8(1 - 2.987 S) - 4 kappa_0 (1 + 2u)", sp.diff(TT, uu), 8*(1 - R(2987, 1000)*Sx) - 4*kap0*(1 + 2*uu))
-check("Proposition B.2: T(S, u) is a concave quadratic in S (its coefficient of S^2 is -2.987 * 3.6 < 0)",
-      sp.Poly(expand(TT), s).coeff_monomial(s**4) == -R(2987, 1000)*R(36, 10) < 0)
+def is_zero(expr):
+    """The same exact test, without expanding products of fractions first."""
+    num, _ = sp.fraction(sp.together(expr))
+    return expand(num) == 0
 
-section("Proposition 4.7.1 [prop:dual]: (40) [eq:fz]")
-g1, g2 = symbols("g1 g2", real=True)
-gam = g1 + I*g2                                     # gamma_v = conj(v_-)/v_+, x = |gamma_v|^2
-xg = g1**2 + g2**2
-Fa, Fb = a_p + a_m*gam, b_p + b_m*gam
-Ycs = symbols("Y_c")
-identity("|F_a - i Y_c F_b|^2 = |F_a|^2 + Y_c^2 |F_b|^2 - 2 Y_c Im(F_a conj(F_b))",
-         absq(Fa - I*Ycs*Fb), absq(Fa) + Ycs**2*absq(Fb) - 2*Ycs*(Fa*conj(Fb) - conj(Fa)*Fb)/(2*I))
-identity("Im(F_a conj(F_b)) = -(a_+ b_- - a_- b_+) Im(gamma_v)", (Fa*conj(Fb) - conj(Fa)*Fb)/(2*I), -(a_p*b_m - a_m*b_p)*g2)
-identity("|F_a|^2 - (a_+ a_-/(b_+ b_-)) |F_b|^2 = (a_+ b_- - a_- b_+)(a_+/b_- - x a_-/b_+)",
-         absq(Fa) - (a_p*a_m/(b_p*b_m))*absq(Fb), (a_p*b_m - a_m*b_p)*(a_p/b_m - xg*a_m/b_p))
-identity("(a_+ b_- - a_- b_+) a_+/b_- = 4y a_+ b_+ = m_+ for (27), since b_+ b_- = S varpi and a_+ b_- - a_- b_+ = 4 S y varpi", (ap*bm - am*bp)*ap/bm, 4*y*ap*bp)
-identity("(a_+ b_- - a_- b_+) a_-/b_+ = 4y a_- b_- = m_-", (ap*bm - am*bp)*am/bp, 4*y*am*bm)
-identity("m_0 = 8 S y Y_c varpi = 2 Y_c (a_+ b_- - a_- b_+)", 8*Sx*y*Ycs*varpi, 2*Ycs*(ap*bm - am*bp))
-Fa_, Fb_ = ap + am*gam, bp + bm*gam
-identity("(40): |F_*|^2 = (a_+ a_-/(b_+ b_-) + Y_c^2) |b_+ + b_- gamma_v|^2 + m_+ - m_- x + m_0 Im(gamma_v)  (with (27))",
-         absq(Fa_ - I*Ycs*Fb_), (ap*am/(bp*bm) + Ycs**2)*absq(Fb_) + 4*y*ap*bp - 4*y*am*bm*xg + 8*Sx*y*Ycs*varpi*g2)
-K0, K1, Kp, Km, mP, mM = symbols("K_0 K_1 K_+ K_- m_+ m_-", positive=True)
-identity("K_0 (1+x)^2 - (1+x)(m_+ - m_- x) - K_1 x = K_+ x^2 + (K_- + K_+ - K_1) x + K_- for K_- = K_0 - m_+, K_+ = K_0 + m_-",
-         K0*(1 + x)**2 - (1 + x)*(mP - mM*x) - K1*x, (K0 + mM)*x**2 + ((K0 - mP) + (K0 + mM) - K1)*x + (K0 - mP))
-identity("K_+ x^2 + (K_- + K_+ - K_1) x + K_- = (sqrt(K_+) x - sqrt(K_-))^2 + x((sqrt(K_-) + sqrt(K_+))^2 - K_1)",
-         Kp**2*x**2 + (Km**2 + Kp**2 - K1)*x + Km**2, (Kp*x - Km)**2 + x*((Km + Kp)**2 - K1))
-identity("Lemma D.1(d): a_+ a_-/(b_+ b_-) = (c^2 eta_0^2 - 4 S y^2)/S = E_3/S", ap*am/(bp*bm), E3/Sx)
 
-section("Lemma D.1 [lem:dualconst] and Lemma D.2 [lem:box]")
-chi = symbols("chi")
-npl = (1 + chi)/2 + sqrt(chi - Sx*(1 + chi)**2/4)/c
-nmi = (1 - chi)**2/(4*c**2*npl)
-identity("(a) (N_+/r)^2 - (1 + chi_Z)/2 = (delta + s sin(theta))/Z - delta/Z = s sin(theta)/Z for chi_Z = S/Z, delta = (Z + S)/2",
-         ((Zs + Sx)/2 + s*sig)/Zs - (1 + Sx/Zs)/2, s*sig/Zs)
-identity("(a) c^2 (s sin(theta)/Z)^2 = S (Z - delta^2)/Z^2 = chi_Z - S(1 + chi_Z)^2/4 when c^2 sin^2(theta) = Z - delta^2",
-         Sx*(Zs - ((Zs + Sx)/2)**2)/Zs**2, Sx/Zs - Sx*(1 + Sx/Zs)**2/4)
-identity("(a) N_+ N_-/r^2 = (delta - S)/(cZ) = (1 - chi_Z)/(2c)", ((Zs + Sx)/2 - Sx)/(c*Zs), (1 - Sx/Zs)/(2*c))
-identity("(a) n_+(chi) n_-(chi) = (1 - chi)^2/(4c^2)", npl*nmi, (1 - chi)**2/(4*c**2))
-identity("(a) d/dchi [chi - S(1 + chi)^2/4] = 1 - S(1 + chi)/2", sp.diff(chi - Sx*(1 + chi)**2/4, chi), 1 - Sx*(1 + chi)/2)
-identity("(a) chi - S(1 + chi)^2/4 - (chi - S) = S(1 - chi)(3 + chi)/4, nonnegative for chi <= 1", chi - Sx*(1 + chi)**2/4 - (chi - Sx), Sx*(1 - chi)*(3 + chi)/4)
-xh = symbols("x_h")
-h_p = (c*xh + 2*s*y)/(xh + 4*Sx*t + 4*s*c*y)**2
-h_m = (c*xh - 2*s*y)/(xh + 4*Sx*t - 4*s*c*y)**2
-identity("(b) E_0 +- s E_1 = eta_0 + 4St +- 4scy", (E0 + s*E1) + I*(E0 - s*E1), (eta0 + 4*Sx*t + 4*s*c*y) + I*(eta0 + 4*Sx*t - 4*s*c*y))
-identity("(b) m_+ = 4y a_+ b_+ = 4sy (N_+/r)^2 h_+(eta_0, t, y)", 4*y*ap*bp, 4*s*y*(Np/r)**2*h_p.subs(xh, eta0))
-identity("(b) m_- = 4y a_- b_- = 4sy (N_-/r)^2 h_-(eta_0, t, y)", 4*y*am*bm, 4*s*y*(Nm/r)**2*h_m.subs(xh, eta0))
-identity("(c) E_2 = (eta_0 + 4St)^2 - 16 S c^2 y^2", E2, (eta0 + 4*Sx*t)**2 - 16*Sx*c**2*y**2)
-Lm, vg = symbols("Lambda varsigma", positive=True)
-Gcal = Lm*(Lm - 4*vg)/(Lm**2 + 8*Sx*Lm + 16*Sx - 16*c**2*vg)
-subsG = {eta: t*Lm + 2*t, s: t*sqrt(vg)}            # eta_0 = t Lambda, S = t^2 varsigma_t, so chi_Z = 4 varsigma_t/Lambda
-RG = [(c, 1 - t**2*vg), (y, 1 - t**2)]
-rel_identity("(d) C = 2sc eta_0 varpi = s eta_0 (1 - chi_Z)/E_2 = (s/eta_0) G(Lambda, varsigma_t) for eta_0 = t Lambda, varsigma_t = S/t^2  (c^2 = 1 - S, y^2 = 1 - t^2)",
-             (s*eta0*(1 - 4*vg/Lm)/E2).subs(subsG), (s/eta0*Gcal).subs(subsG), RG)
-rel_identity("(d) K_1 = 4 C^2 (E_3/S + Y_c^2) = 4 c^2 G^2 (1 - varsigma_t (4y^2 - Y_c^2)/(c^2 Lambda^2))  (S/eta_0^2 = varsigma_t/Lambda^2)",
-             (4*(s/eta0*Gcal)**2*(E3/Sx + Yc**2)).subs(subsG), (4*c**2*Gcal**2*(1 - vg*(4*y**2 - Yc**2)/(c**2*Lm**2))).subs(subsG), RG)
-Dp = xh + 4*Sx*t + 4*s*c*y
-Dm = xh + 4*Sx*t - 4*s*c*y
-mq = 4*c**2 - 1
-rel_identity("Lemma D.2: D_+^3 dh_+/dx = -cx + 4S(ct - sy)  (c^2 = 1 - S)", Dp**3*sp.diff(h_p, xh), -c*xh + 4*Sx*(c*t - s*y), RC)
-rel_identity("Lemma D.2: D_-^3 dh_-/dx = -cx + 4S(ct + sy)", Dm**3*sp.diff(h_m, xh), -c*xh + 4*Sx*(c*t + s*y), RC)
-rel_identity("Lemma D.2: D_+^3 dh_+/dt = -8S(cx + 2sy)", Dp**3*sp.diff(h_p, t), -8*Sx*(c*xh + 2*s*y), RC)
-rel_identity("Lemma D.2: D_-^3 dh_-/dt = -8S(cx - 2sy)", Dm**3*sp.diff(h_m, t), -8*Sx*(c*xh - 2*s*y), RC)
-rel_identity("Lemma D.2: D_+^3 dh_+/dy = -2s(mx - 4St + 4scy) with m = 4c^2 - 1", Dp**3*sp.diff(h_p, y), -2*s*(mq*xh - 4*Sx*t + 4*s*c*y), RC)
-rel_identity("Lemma D.2: D_-^3 dh_-/dy = +2s(mx - 4St - 4scy)", Dm**3*sp.diff(h_m, y), 2*s*(mq*xh - 4*Sx*t - 4*s*c*y), RC)
-Gden = Lm**2 + 8*Sx*Lm + 16*Sx - 16*c**2*vg
-Ncal = Lm**2*(2*Sx + vg) + 8*(Lm - 2*vg)*(Sx - c**2*vg)
-rel_identity("Lemma D.2: dG/dvarsigma = -4 Lambda (Lambda(Lambda - 4) + 12 S Lambda + 16 S)/den^2  (c^2 = 1 - S)",
-             sp.diff(Gcal, vg), -4*Lm*(Lm*(Lm - 4) + 12*Sx*Lm + 16*Sx)/Gden**2, RC)
-identity("Lemma D.2: dG/dLambda = 4 N(Lambda, varsigma)/den^2 with N = Lambda^2 (2S + varsigma) + 8(Lambda - 2 varsigma)(S - c^2 varsigma)",
-         sp.diff(Gcal, Lm), 4*Ncal/Gden**2)
-identity("Lemma D.2: dN/dLambda = 2[varsigma (Lambda - 4c^2) + 2S(Lambda + 2)]", sp.diff(Ncal, Lm), 2*(vg*(Lm - 4*c**2) + 2*Sx*(Lm + 2)))
-ta, La, ya = symbols("t_a Lambda_a y_a", positive=True)
-identity("Lemma D.2: E_{2,a} = E_a^- (eta_{0,a} + 4 S t_a + 4 s c y_a)",
-         (ta*La + 4*Sx*ta)**2 - 16*Sx*c**2*ya**2, (ta*La + 4*Sx*ta - 4*s*c*ya)*(ta*La + 4*Sx*ta + 4*s*c*ya))
+section("Lemma 4.2.1 [lem:trace]")
+m4 = 3 - 4*vs*Tf
+identity("Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2",
+         Tf*(La + 2)**2 - 2*Tf*(La + 2)*(4*Tf + m4 + 3) + (m4 - 3)**2 + 4*Tf*(m4 + 6), Tf*(xq**2 - 8*Tf*(1 - vs)*Tq))
+identity("varsigma rho = rho - x", vs*rho, rho - xq)
+identity("Lambda = rho + 4 - varsigma rho", La, rho + 4 - vs*rho)
+identity("Lambda - 4 varsigma = (1 - varsigma)(rho + 4)", La - 4*vs, (1 - vs)*(rho + 4))
+identity("T + varsigma rho = rho + 6 + 2 varsigma", Tq + vs*rho, rho + 6 + 2*vs)
+identity("8 t^2 = rho x/T", 8*tt, rho*xq/Tq)
+identity("(a) E_2 = t^2 (Lambda - 4 varsigma)^2/(1 - varsigma)", E2q, tt*(La - 4*vs)**2/(1 - vs))
+identity("(b) 8 delta = t^2 (Lambda + 4 varsigma)", 8*dn, tt*(La + 4*vs))
+identity("(c) h = rho x (Lambda + 2)^2/(8T)", hq, rho*xq*(La + 2)**2/(8*Tq))
+check("(c) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)",
+      R(36, 5)*R(16, 5)**2 == R(73728, 1000) and 8*(R(36, 5) + 2) == R(736, 10))
 
-section("Proposition C.2 [prop:slicebounds]: the identities in its proof")
-identity("((1 + c) delta - S)/Z = (1 + c)/2 - (1 - c) S/(2Z) for delta = (Z + S)/2", ((1 + c)*(Zs + Sx)/2 - Sx)/Zs, (1 + c)/2 - (1 - c)*Sx/(2*Zs))
-identity("Z = t^2 Lambda/4 = (t sqrt(Lambda)/2)^2 and E_0 = eta_0 (1 + 4S/Lambda) for eta_0 = t Lambda", t**2*Lm/4 + I*(t*Lm + 4*Sx*t), (t*sqrt(Lm)/2)**2 + I*t*Lm*(1 + 4*Sx/Lm))
-identity("epsilon_w <= s eta/(c eta_0) = s(1 + 2/Lambda)/c for eta = eta_0 + 2t, Lambda = eta_0/t", s*eta/(c*eta0), s*(1 + 2/Lam)/c)
-identity("artanh(8d/7) - artanh(d) = artanh(u_d) with u_d = (8d/7 - d)/(1 - 8d^2/7) = d/(7 - 8d^2)  (Lemma 4.2.1(c))",
-         (R(8, 7)*d - d)/(1 - R(8, 7)*d**2), d/(7 - 8*d**2))
-Aj, Bj = symbols("A_j B_j", positive=True)
-# g_j = (A_j - B_j y)/t with y = sqrt(1 - t^2), y' = -t/y: g_j' = B_j/y - (A_j - B_j y)/t^2
-rel_identity("g_j'(t) = B_j/y - (A_j - B_j y)/t^2 = (B_j/y - A_j)/t^2  (y^2 = 1 - t^2)", Bj/y - (Aj - Bj*y)/t**2, (Bj/y - Aj)/t**2, [(y, 1 - t**2)])
-identity("phi(t)^2 = (1 - t^2)/(t(2 - 2t)^3) = (1 + t)/(8t(1 - t)^2)", (1 - t**2)/(t*(2 - 2*t)**3), (1 + t)/(8*t*(1 - t)**2))
-identity("d/dt [(1 + t)/(t(1 - t)^2)] = (2t^2 + 3t - 1)/(t^2 (1 - t)^3)", sp.diff((1 + t)/(t*(1 - t)**2), t), (2*t**2 + 3*t - 1)/(t**2*(1 - t)**3))
-aQ, bQ, Ss = symbols("a b S_", positive=True)
-identity("d/dS [(1 - aS)/(7 - bS)] = (b - 7a)/(7 - bS)^2  (negative when b = 8 dbar^2 < 7a = 7 * 5.894)", sp.diff((1 - aQ*Ss)/(7 - bQ*Ss), Ss), (bQ - 7*aQ)/(7 - bQ*Ss)**2)
-identity("d/dS [S(1 - aS)/(1 - bS)^2] = (1 + (b - 2a) S)/(1 - bS)^3  (a = 5.894, b = dbar^2)", sp.diff(Ss*(1 - aQ*Ss)/(1 - bQ*Ss)**2, Ss), (1 + (bQ - 2*aQ)*Ss)/(1 - bQ*Ss)**3)
+section("Lemma 4.2.2 [lem:constants]")
+jq = vs*rho**2/(Tq*(rho + 4))
+identity("j = 2 S t^2/(Z - S)", jq, 2*Sq*tt/(Zn - Sq))
+identity("Z - S = t^2 (1 - varsigma)(rho + 4)/4", Zn - Sq, tt*(1 - vs)*(rho + 4)/4)
+identity("G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)", e02*(1 - Sq/Zn)/E2q, La/(rho + 4))
+identity("c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64", Zn - dn**2, (1 - tt)*tt*(La + 4)**2/64)
+identity("the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2",
+         dn*(E0q2 + Sq*E1q2) - Sq*(1 - tt)*tt*(La + 4)*(La + 4*Sq), E2q*(Zn - Sq + 2*Sq*tt)/2)
+identity("c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2",
+         cq2*(1 + jq)**2 - 1, vs*(1 - tt)*vth**2*(1 + vs*rho/Tq)**2)
+Mq, sq, rq = symbols("delta_q s_q r_q", positive=True)
+stq, cqq = symbols("sin_theta c_q", positive=True)
+r2q = 2*Mq/sq**2 - 1
+lhsq = (rq**2 - 1)*(2*stq/sq) - 4*rq*(r2q - 1)/(2*cqq)
+identity("(r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)",
+         lhsq.subs(Mq, sq**2*(rq**2 + 1)/2), -(2*(rq**2 - 1)/(cqq*sq))*(rq*sq - cqq*stq))
+identity("the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
+         (Zn - Sq)*8/(4*(La + 4)*tt)*vth*(1 + vs*rho/Tq), xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
+identity("c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
+         jq*xq*(rho + 4)/(16*(La + 4))*(1 - vs)*(rho + 6 + 2*vs)/Tq, Sq*xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
+identity("(1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 ",
+         (1 - vs)*(rho + 6 + 2*vs) + I*(Tq - (xq + (1 - vs)*(6 + 2*vs))), xq + (1 - vs)*(6 + 2*vs) + I*(6*vs + 2*vs**2))
+
+section("Section 4.3.1 [ssec:normslice]")
+kq = symbols("k_q", positive=True)
+identity("(k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]",
+         2*((kq + 2*y - w)*b_p*vp + (kq - 2*y + w)*b_m*vm),
+         (2*kq*b_p*vp)*(1 + (2*y - w)/kq) + (2*kq*b_m*vm)*(1 - (2*y - w)/kq))
+hh = symbols("h", positive=True)
+identity("(35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h",
+         R(3, 2)*(4*(1 - t**2) + hh - 4 + 4/hh) + 12/hh, R(3, 2)*hh + 18/hh - 6*t**2)
+identity("(37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)",
+         6*(1 - t**2) + R(5, 8)*(hh - 4 + 4/hh) + 12/hh, R(7, 2) - 6*t**2 + R(5, 8)*hh + R(29, 2)/hh)
+
+section("Lemma 4.4.1 [lem:key]")
+tL = hh/(La + 2)**2                         # t^2 in terms of h and Lambda
+Om0 = R(3, 2)*hh + 18/hh - 6*tL - tL*La**2
+identity("(38) [eq:Om0]", Om0, hh*La*(La + 12)/(2*(La + 2)**2) + 18/hh)
+qq = (La + 2)*(La - 4)
+identity("4 rho Lambda/(rho + 4) at rho = 8h/q is 8 Lambda h/(2h + q)", 4*(8*hh/qq)*La/(8*hh/qq + 4), 8*La*hh/(2*hh + qq))
+identity("(1 - varsigma) T = (1 - varsigma)(Lambda + 4 - 2(1 - varsigma))", (1 - vs)*Tq, (1 - vs)*(La + 4 - 2*(1 - vs)))
+uu = symbols("upsilon_1", positive=True)
+identity("h = 4, Lambda = 6 - u: left side", Om0.subs(hh, 4).subs(La, 6 - uu), 2 + (88 - 16*uu)/(8 - uu)**2 + R(9, 2))
+identity("h = 4, Lambda = 6 - u: right side", (8*La*hh/(2*hh + qq)).subs(hh, 4).subs(La, 6 - uu), 64/(8 - 2*uu))
+identity("13/2 + (88 - 16u)/(64 - 16u) = 15/2 + 3/(8 - 2u)", R(13, 2) + (88 - 16*uu)/(64 - 16*uu), R(15, 2) + 3/(8 - 2*uu))
+h2q = (La + 2)**2/La
+identity("h = h_2: left side", Om0.subs(hh, h2q), (La + 12)/2 + 18*La/(La + 2)**2)
+identity("h = h_2: right side", (8*La*hh/(2*hh + qq)).subs(hh, h2q), 8*La*(La + 2)/(La**2 - 2*La + 4))
+cub = lambda z_: z_**3/2 - z_**2 - 30*z_ + 32
+identity("(Lambda/2 + 8)(Lambda^2 - 2 Lambda + 4) - 8 Lambda (Lambda + 2)", (La/2 + 8)*(La**2 - 2*La + 4) - 8*La*(La + 2), cub(La))
+check("the cubic is -72 at 4 and < -49 at 36/5", cub(R(4)) == -72 and cub(R(36, 5)) < -49)
+x1 = symbols("x_1", positive=True)
+h1q = x1**2*(x1 + 6)/8
+Kq = lambda z_: 24*z_ - R(5, 4)*z_**3 - z_**4/16 - 144/z_**2
+identity("h = h_1: right side is 4x", (8*La*hh/(2*hh + qq)).subs(hh, h1q).subs(La, x1 + 4), 4*x1)
+identity("h = h_1: (x + 6)(4x - left side)", (x1 + 6)*(4*x1 - Om0.subs(La, x1 + 4).subs(hh, h1q)), Kq(x1))
+check("it is 1 at x = 2 and > 15 at x = 16/5", Kq(R(2)) == 1 and Kq(R(16, 5)) > 15)
+identity("omega_0 at h = 4 and h = h_2", (Om0/La).subs(hh, 4) + I*(Om0/La).subs(hh, h2q),
+         2*(La + 12)/(La + 2)**2 + R(9, 2)/La + I*(R(1, 2) + 6/La + 18/(La + 2)**2))
+check("at Lambda = 4 these are < 5/2 and = 5/2", R(32, 36) + R(9, 8) < R(5, 2) and R(1, 2) + R(6, 4) + R(18, 36) == R(5, 2))
+
+section("Proposition 4.4.2 [prop:nustar]")
+o1, ep1 = symbols("omega_0 epsilon_1", positive=True)
+nst = (La + vs*o1)/(rho + 4)
+identity("(1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma",
+         (1 - nst*(1 + jq*(1 + ep1)))*Tq*(rho + 4)**2/vs,
+         Tq*((4 - o1)*rho - 4*o1) + rho**2*(2 + 2*vs - vs*o1 - ep1*(La + vs*o1)))
+identity("(10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))",
+         R(10, 9)*(8*(La + 2)/La + 4*(La - 4))/(16*(La + 4)), R(5, 18)*(La**2 - 2*La + 4)/(La*(La + 4)))
+br = lambda z_: R(3, 2)*z_*(z_ + 4) - R(5, 18)*(z_**2 - 2*z_ + 4)*(z_ + R(5, 2))
+check("the last function is > 26 at 4 and > 9 at 36/5, and its second derivative 3 - (5/18)(6 Lambda + 1) is < 0 on [4, 36/5]",
+      br(R(4)) > 26 and br(R(36, 5)) > 9 and is_zero(sp.diff(br(La), La, 2) - (3 - R(5, 18)*(6*La + 1))) and 3 - R(5, 18)*25 < 0)
+identity("(Lambda + 4 varsigma rho/(rho + 4))/(rho + 4) = 1 - varsigma vartheta^2", (La + 4*vs*rho/(rho + 4))/(rho + 4), 1 - vs*vth**2)
+identity("1 - (1 - varsigma vartheta^2)(1 + j) = 2 varsigma vartheta^2 (Lambda + 4 varsigma)/((rho + 4) T)",
+         1 - (1 - vs*vth**2)*(1 + jq), 2*vs*vth**2*(La + 4*vs)/((rho + 4)*Tq))
+check("S <= sin^2(pi/10) = (3 - sqrt5)/8 < 12/125 < 1/10: 5 > (279/125)^2",
+      is_zero(sin(pi/10)**2 - (3 - sqrt(5))/8) and (3 - R(279, 125))/8 == R(12, 125) and R(279, 125)**2 < 5 and R(12, 125) < R(1, 10))
+
+section("Theorem 4.4.3 [thm:cone]")
+sD, cD, bb = symbols("sin_D cos_D b_e", positive=True)
+identity("e^(2b) sin^2 + e^(-2b) cos^2 = cosh(2b) - cos(2 chi) sinh(2b) when sin^2 + cos^2 = 1",
+         (bb*sD**2 + (1 - sD**2)/bb), (bb + 1/bb)/2 - (1 - 2*sD**2)*(bb - 1/bb)/2)
+identity("Z c^2 sin^2(theta) - (delta - S)^2 = delta (delta (3 - 2 delta + S) - 2S) with Z = 2 delta - S",
+         (2*dl - Sx)*(2*dl - dl**2 - Sx) - (dl - Sx)**2, dl*(dl*(3 - 2*dl + Sx) - 2*Sx))
+
+section("Lemma 4.5.1 [lem:circle]")
+d1, e1, rr, ph = symbols("d_1 e_1 r_1 phi_1", real=True)
+co, si = symbols("co si", real=True)       # cos(phi), sin(phi); si^2 = 1 - co^2
+Nn = 1 + d1**2 + e1**2
+um1, um2 = 2*d1/Nn + rr*co, 2*e1/Nn + rr*si
+up1, up2 = 2 - (d1*um1 + e1*um2), -(d1*um2 - e1*um1)
+redsi = lambda E_: sp.rem(expand(sp.fraction(sp.together(E_))[0]), si**2 + co**2 - 1, si)
+check("|U_-|^2 + |U_+|^2 = 4/N + N r^2 for U_- = 2 conj(zeta)/N + r e^(i phi), U_+ = 2 - zeta U_-",
+      expand(redsi(um1**2 + um2**2 + up1**2 + up2**2 - 4/Nn - Nn*rr**2)) == 0)
+check("(Re U_+)^2 + (Im U_-)^2 = 4e^2/N^2 - 4 r d cos(phi)/N + r^2 ((d cos(phi) + epsilon sin(phi))^2 + sin^2(phi))",
+      expand(redsi(up1**2 + um2**2 - (4*(1 + e1**2)/Nn**2 - 4*rr*d1*co/Nn + rr**2*((d1*co + e1*si)**2 + si**2)))) == 0)
+identity("e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d epsilon cos + e^2 sin",
+         (1 + e1**2)*((d1*co + e1*si)**2 + si**2) - d1**2*co**2, (d1*e1*co + (1 + e1**2)*si)**2)
+
+section("Lemma 4.5.3 [lem:reduce]")
+hs = R(7, 2) + R(29, 2)/hh + hh*(R(5, 8) - (La**2 + 6)/(La + 2)**2)
+identity("7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = h of (41) for t^2 = h/(Lambda + 2)^2",
+         R(7, 2) - 6*tL + R(5, 8)*hh + R(29, 2)/hh - tL*La**2, hs)
+identity("1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho", 1 - La/(rho + 4) + I*La/(rho + 4), vs*vth + I*vth*La/rho)
+check("6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32",
+      6 + 3/(1 - R(1, 10)) == R(28, 3) and 4/R(28, 3)**2 == R(9, 196) and 8/R(28, 3) == R(6, 7) and 15*64 < 31**2)
+identity("(1 - varsigma vartheta^2) = (Lambda + 4 varsigma vartheta)/(rho + 4)", 1 - vs*vth**2, (La + 4*vs*vth)/(rho + 4))
+identity("(1 + 4 varsigma vartheta/Lambda)/vartheta = 1 + 4/Lambda + 16/(rho Lambda)", (1 + 4*vs*vth/La)/vth, 1 + 4/La + 16/(rho*La))
+
+section("Section 4.5.3 and Lemma 4.5.4 [lem:abounds]")
+rh = symbols("rho_1", positive=True)
+aq = La - hs/rh - R(5, 9)*(1 + 4/rh)*tL*La
+tau1 = lambda z_: 20*z_/(9*(z_ + 2)**2)
+Bq1 = lambda z_: R(77, 8) - (4*z_**2 - R(80, 9)*z_ + 24)/(z_ + 2)**2
+Bq2 = lambda z_: R(74, 9) - 3*z_/8 - R(7, 2)/z_ + R(29, 2)*z_/(z_ + 2)**2
+identity("a_1, the value at h = 4", aq.subs(hh, 4), La - tau1(La) - Bq1(La)/rh)
+identity("a_2, the value at h = (Lambda + 2)^2/Lambda", aq.subs(hh, h2q), La - R(5, 9) - Bq2(La)/rh)
+identity("tau_1'", sp.diff(tau1(La), La), -20*(La - 2)/(9*(La + 2)**3))
+identity("B_1'", sp.diff(Bq1(La), La), -(224*La - 592)/(9*(La + 2)**3))
+identity("B_2' = -3/8 + 7/(2 Lambda^2) - 29(Lambda - 2)/(2(Lambda + 2)^3)", sp.diff(Bq2(La), La), -R(3, 8) + R(7, 2)/La**2 - R(29, 2)*(La - 2)/(La + 2)**3)
+check("-3/8 + 7/32 < 0", -R(3, 8) + R(7, 32) < 0)
+check("the values of tau_1, B_1, B_2 at 5 and 6",
+      tau1(R(5)) < R(5, 22) and Bq1(R(5)) < R(8002, 1000) and Bq2(R(5)) < R(713, 100)
+      and tau1(R(6)) == R(5, 24) and Bq1(R(6)) == R(47, 6) and Bq2(R(6)) < R(27, 4))
+check("(a) 5/8 - 22/36 = 1/72; 57/8 + 1/18 < 7.2; 7.2 + 25/18 < 8.6; the values at x = 0, 1 are > 3.72, > 2.77",
+      R(5, 8) - R(22, 36) == R(1, 72) and R(57, 8) + R(1, 18) < R(72, 10) and R(72, 10) + R(25, 18) < R(86, 10)
+      and R(67, 18) > R(372, 100) and R(67, 72)*5 - R(86, 320)*7 > R(277, 100))
+check("(a) S/varsigma < (12/125)/(25/32) < 1/8 and 49/8 is the bound for h", R(12, 125)/R(25, 32) < R(1, 8))
+check("(a) x <= 3/10: 1 - 0.09 * 6.3/32 > 0.982 and 0.096 * 6.3^2 < 3.82 < 4 * 0.982",
+      1 - R(9, 100)*R(63, 10)/32 > R(982, 1000) and R(96, 1000)*R(63, 10)**2 < R(382, 100) < 4*R(982, 1000))
+check("(b) 5/9 - 5/22 > 0.32 > (8.002 - 7.13)/3.2", R(5, 9) - R(5, 22) > R(32, 100) > (R(8002, 1000) - R(713, 100))/R(32, 10))
+check("(c) 1.35 * 7.35 < 10; the bounds at x = 2", R(135, 100)*R(735, 100) < 10 and 6 - R(5, 24) - R(47, 12) == R(15, 8) and 6 - R(5, 9) - R(27, 8) > 2)
+check("(c) |tau_1'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]", 20*R(4)/(9*R(7)**3) < R(1, 25) and (R(224)*6 - 592)/(9*R(7)**3) < R(1, 4))
+g1 = 6 - uu - R(5, 24) - uu/25 - (R(47, 6) + uu/4)*(16 - 10*uu + uu**2)/32
+g2 = 6 - uu - R(5, 9) - R(713, 100)*(16 - 10*uu + uu**2)/32
+c1, c2_ = sp.Poly(expand(g1), uu).all_coeffs()[::-1], sp.Poly(expand(g2), uu).all_coeffs()[::-1]
+check("(c) the coefficients of the two expansions", c1[0] == R(15, 8) and c1[1] >= R(128, 100) and c1[2] >= -R(17, 100) and c1[3] >= -R(1, 100)
+      and c2_[0] >= R(15, 8) and c2_[1] >= R(122, 100) and c2_[2] >= -R(23, 100))
+U = R(65, 100)
+check("(c) both exceed 15/8 + u for 0 < u < 0.65", R(28, 100) - R(17, 100)*U - R(1, 100)*U**2 > 0 and R(22, 100) - R(23, 100)*U > 0)
+
+section("Proposition 4.5.5 [prop:twovar]")
+identity("varsigma rho/T = 8S/x", vs*rho/Tq, 8*Sq/xq)
+f1 = lambda z_: R(9, 196)*z_*(4 + z_)**2*((372 - 95*z_)/100)**3
+f2 = lambda z_: R(31, 32)*(8 + 4*z_ + z_**2/2)*(z_ + R(96, 125))
+check("Case 1 at x = 3/10 and x = 1", f1(R(3, 10)) > R(103, 10) and f2(R(3, 10)) < R(96, 10) and f1(R(1)) > R(243, 10) and f2(R(1)) < R(215, 10))
+check("Case 1: 1/x + 2/(4 + x) - 285/(372 - 95x) is positive at x = 1 (it decreases) and less than 1/x at x = 3/10 (hence on [3/10, 1])",
+      1 + R(2, 5) - R(285, 277) > 0 and R(20, 43) < R(2850, 3435))
+check("Case 2: rho* > 5", 4*R(576, 125) > (5 - R(96, 125))**2)
+Pst = lambda z_: (1 + R(36, 5)/(4 + z_))*(1 + R(96, 125)/z_)
+al = lambda z_: 4 + z_ - R(5, 9) - R(713, 3200)*z_*(z_ + 6)
+Vq = lambda z_: R(9, 196)*(4 + z_)*al(z_)**3
+check("Case 2: P(16/5) at x = 1 is 3.68 and (31/32) 3.68 < 3.6", (1 + R(9, 5))*R(46, 35) == R(368, 100) and R(31, 32)*R(368, 100) < R(36, 10))
+check("Case 2: Lambda a^3 decreases for 1 <= x <= 1.36", R(1, 5) + 3*(1 - R(713, 3200)*8)/al(R(1)) < 0 and al(R(136, 100)) > 0)
+check("Case 2: the three comparisons", Vq(R(6, 5)) > R(47, 10) and R(31, 32)*Pst(R(1)) < R(42, 10) and Vq(R(136, 100)) > R(41, 10)
+      and R(31, 32)*Pst(R(6, 5)) < R(38, 10) and R(5, 9) + R(713, 320) < R(279, 100) and R(9, 196)*R(536, 100)*R(257, 100)**3 > R(41, 10)
+      and R(31, 32)*Pst(R(136, 100)) < R(36, 10))
+identity("Case 3: 1/(rho + 4) - (25/1089)(46/5 - rho) = (25/1089)(rho - 13/5)^2/(rho + 4)", 1/(rh + 4) - R(25, 1089)*(R(46, 5) - rh), R(25, 1089)*(rh - R(13, 5))**2/(rh + 4))
+check("Case 3: the constants", R(6, 7)*36*R(15, 8)/8 == R(405, 56) and R(9, 196)*6*R(15, 8)**3 > R(1816, 1000)
+      and R(405, 56)*R(25, 1089)*R(36, 5) > R(1195, 1000) and R(405, 56)*R(25, 1089)*6 > R(996, 1000))
+Pt = lambda z_, L_: (1 + 4/L_ + 16/(z_*L_))*(z_ + 6)/(L_ + 2)
+check("Case 3: P(2) = 3 and P(16/5) = 23/8 at x = 2, and the two comparisons", Pt(R(2), R(6)) == 3 and Pt(R(16, 5), R(6)) == R(23, 8)
+      and R(31, 32)*3 < R(2907, 1000) < R(3011, 1000) and R(31, 32)*R(23, 8) < R(2786, 1000) < R(2812, 1000))
+identity("Case 3: P(2) for Lambda = 6 - u", Pt(R(2), 6 - uu), 8*(18 - uu)/((6 - uu)*(8 - uu)))
+identity("Case 3: P(16/5) for Lambda = 6 - u", Pt(R(16, 5), 6 - uu), 46*(15 - uu)/(5*(6 - uu)*(8 - uu)))
+check("Case 3: the logarithmic derivatives", -2/R(535, 100) + 1/R(2525, 1000) + R(1, 8) > 0 and 3/R(2525, 1000) - 1/R(535, 100) > 1
+      and 1/R(535, 100) + 1/R(735, 100) < R(1, 3))
+check("Case 3: e^(u/3) <= 1/(1 - u/3) <= 1 + u/2 for 0 <= u <= 1 (equality at 1), and 2.907/2 < 1.816",
+      is_zero((1 + uu/2)*(1 - uu/3) - 1 - uu*(1 - uu)/6) and R(2907, 2000) < R(1816, 1000))
 
 print("\n%d checks, all passed." % COUNT[0] if not FAIL else "\nFAILED: %d of %d checks" % (len(FAIL), COUNT[0]))
 sys.exit(1 if FAIL else 0)

@@ -84,9 +84,9 @@ Proposition 2.3.6 [prop:second]
   ok   c cos(theta) < 61/64 gives delta = 1 - c cos(theta) > 3/64
   ok   (4 - upsilon)^2 - (1 + 6(2 - upsilon)) = 2 + (1 - upsilon)^2
 
-Proposition 2.3.7 [prop:third]
+Supplement, Proposition A.1 [prop:third]
   ok   sqrt(1 + (12/5)^2) = 13/5 = k_0
-  ok   delta < 1/8 gives cos(theta) > 7/8, so sin^2(theta) < 15/64, and x/sqrt(1-x^2) < sqrt15/7 < 5/9 (15*81 = 1215 < 1225 = 25*49)
+  ok   delta < 1/8 gives cos(theta) > 7/8, so sin^2(theta) < 15/64
   ok   cos(pi/10)^2 = (5 + sqrt5)/8 > (19/20)^2, since 400 sqrt5 > 888 (800000 > 788544)
   ok   c^2 (p(1-xi)^2 + q(1+xi)^2) = c^2 (1 + 144S/(25c^2) - 24Sx/(5c delta))  (xi = 12s/(5c), p + q = 1, p - q = sx/delta)
   ok   c^2 (p(1-xi)^2 + q(1+xi)^2) = 1 + 119/25 upsilon delta - 24/5 c upsilon x  (upsilon = S/delta, c^2 = 1 - S)
@@ -104,9 +104,9 @@ Proposition 2.3.7 [prop:third]
   ok   L(u) = -119/25 u^2 + 69/5 u - 379/100 is concave, L(19/60) = 9241/90000 > 0 and L(1/2) = 48/25 > 0
   ok   S = 1 - c^2 = 2 epsilon - epsilon^2 for c = 1 - epsilon
   ok   delta_0 K(1/3) = (2 delta_0 - S) k_1(1/3) + 81/50 S - 13/5 delta_0  (upsilon delta_0 = S)
-  ok   delta_0 K(1/3) = P(epsilon) of Lemma 2.3.8
+  ok   delta_0 K(1/3) = P(epsilon) of Lemma A.2 of the supplement
 
-Lemma 2.3.8 [lem:cubicP]
+Supplement, Lemma A.2 [lem:cubicP]
   ok   P(epsilon) = (1 - 20 epsilon) kappa_0 + 20 epsilon (kappa_0 + kappa_1/20) + epsilon^2 (kappa_2 + kappa_3 epsilon)
   ok   kappa_0 = (2766 sqrt2 - 3911)/225
   ok   2 * 2766^2 = 15301512 > 15295921 = 3911^2, so kappa_0 > 0
@@ -222,14 +222,6 @@ Lemma 4.1.3 [lem:ids]
 Lemma 4.1.4 [lem:xicoords]
   ok   Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)
 
-Lemma 4.2.2 [lem:range] and Lemma 4.2.3 [lem:tenclose]
-  ok   (29) [eq:L0]: Lambda = eta/t - 2 = 4(1 + t^2 - S) + sqrt(radicand)/t by (22), since 4t^2 + m + 1 = 4(1 + t^2 - S) for m = 3 - 4S
-  ok   (29): radicand/t^2 = 16 (1 - S/t^2)(t^4 + (3 - S) t^2 + S), so sqrt(radicand)/t = 4 sqrt((1 - S/t^2)(t^4 + (3 - S) t^2 + S)) for t > 0
-  ok   d/dS [(t^2 - S)(t^4 + (3 - S) t^2 + S)] = -2t^2 (1 + t^2) - 2S(1 - t^2)
-  ok   m + 4t^2 - 3 = 4(t^2 - S) and 12t^2 + m + 3 = 6 + 12t^2 - 4S for m = 3 - 4S
-  ok   eta(1/3, .) increases with m: (8/9)(m - 23/9)(41/9 - m) is a concave quadratic in m with its maximum at m = 32/9 > 3
-  ok   Lemma 4.2.3: d/dt [y (eta + 2t)] = y^(-1) (y^2 (eta' + 2) - t (eta + 2t)) for y = sqrt(1 - t^2)
-
 Lemma 4.3.1 [lem:slices]
   ok   (b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho
   ok   (b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)
@@ -237,119 +229,109 @@ Lemma 4.3.1 [lem:slices]
   ok   (b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta
   ok   (c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)
   ok   (c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)
-  ok   (30) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B
+  ok   (31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B
 
-Proposition 4.5.1 [prop:sliceformula]
-  ok   |v_+|^2 + |v_-|^2 - 1 = [|1+z|^2 |M_-|^2 + |1-z|^2 |M_+|^2 - 4|M_+ M_-|^2]/(4|M_+ M_-|^2) for v_+ = (1+z)/(2 conj(M_+)), v_- = (1-z)/(2 conj(M_-))
-  ok   completing the square: |1+z|^2 |M_-|^2 + |1-z|^2 |M_+|^2 - 4|M_+ M_-|^2 = (|M_+|^2 + |M_-|^2)(|z - x_w|^2 - r_w^2)
-  ok   x_w^- x_w^+ = x_w^2 - r_w^2 = 1 - 4|M_+ M_-|^2/(|M_+|^2 + |M_-|^2)
-  ok   x_w = 2 T_w/(1 + T_w^2) for T_w = (|M_+| - |M_-|)/(|M_+| + |M_-|)
-  ok   x_w - T_w = T_w (1 - T_w^2)/(1 + T_w^2)
-  ok   r_w/sqrt(<M_w,M_w>) = 2|M_+||M_-|/(|M_+|^2 + |M_-|^2) = (1 - T_w^2)/(1 + T_w^2)
-  ok   (1 - T_w)/(1 + T_w) = |M_-|/|M_+|, so |v_+/v_-| = (1 + x)/(1 - x) (1 - T_w)/(1 + T_w) at z = x
+Lemma 4.2.1 [lem:trace]
+  ok   Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2
+  ok   varsigma rho = rho - x
+  ok   Lambda = rho + 4 - varsigma rho
+  ok   Lambda - 4 varsigma = (1 - varsigma)(rho + 4)
+  ok   T + varsigma rho = rho + 6 + 2 varsigma
+  ok   8 t^2 = rho x/T
+  ok   (a) E_2 = t^2 (Lambda - 4 varsigma)^2/(1 - varsigma)
+  ok   (b) 8 delta = t^2 (Lambda + 4 varsigma)
+  ok   (c) h = rho x (Lambda + 2)^2/(8T)
+  ok   (c) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)
 
-Proposition 4.5.2 [prop:structure]
-  ok   (a) M_+ = a_+ - conj(w) b_+ = (c eta_0/s) b_+ (1 + conj(zeta_w))
-  ok   (a) M_- = a_- + conj(w) b_- = (c eta_0/s) b_- (1 - conj(zeta_w))
-  ok   (a) ((1-d)^2 + eps^2)/((1+d)^2 + eps^2) = ((1-d)/(1+d))^2 (1 + 4 d eps^2/((1-d)^2 ((1+d)^2 + eps^2)))
-  ok   (c) b_+/b_- = (N_+/N_-)(E_0 - s E_1)/(E_0 + s E_1)
-  ok   (c) (N_+ - N_-)/(N_+ + N_-) = (N_+^2 - N_-^2)/(N_+^2 + N_-^2 + 2 N_+ N_-)
-  ok   (c) with Lemma 4.1.3(c): (N_+^2 - N_-^2)/(N_+^2 + N_-^2 + 2 N_+ N_-) = s sin(theta)/(delta + (delta - S)/c)
-  ok   (c) s sin(theta)/(delta + (delta - S)/c) = s sqrt(Z) varrho_0/((1 + c) delta - S) for varrho_0 = c sin(theta)/sqrt(Z)
-  ok   varrho_0^2 = (Z - delta^2)/Z = 1 - Z/4 - S/2 - S^2/(4Z) for delta = (Z + S)/2
+Lemma 4.2.2 [lem:constants]
+  ok   j = 2 S t^2/(Z - S)
+  ok   Z - S = t^2 (1 - varsigma)(rho + 4)/4
+  ok   G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)
+  ok   c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64
+  ok   the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2
+  ok   c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2
+  ok   (r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)
+  ok   the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
+  ok   c^2 j epsilon_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
+  ok   (1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 
 
-Lemma 4.5.3 [lem:quartic] and Proposition 4.5.4 [prop:quartic]
-  ok   zeta_w = s(2y - w)/(c eta_0) = d_w - i epsilon_w
-  ok   b_+ M_- + b_- conj(M_+) = C - 2iY b_+ b_- = C(1 - i epsilon_w)
-  ok   b_+ M_- - b_- conj(M_+) = -(a_+ b_- - a_- b_+) + 2X b_+ b_- = -C d_w
-  ok   hence b_+ M_- = C(1 - conj(zeta_w))/2
-  ok   and b_- conj(M_+) = C(1 + zeta_w)/2
-  ok   xi_1 = b_+ (1+z)/(2 conj(M_+)) + b_- (1 - conj(z))/(2 M_-) = C[(1 - conj(zeta_w))(1 + z) + (1 + zeta_w)(1 - conj(z))]/(4 conj(M_+) M_-)
-  ok   (1 - conj(zeta_w))(1 + z) + (1 + zeta_w)(1 - conj(z)) = 2(1 - d_w x + epsilon_w upsilon) + 2i(upsilon - epsilon_w)
-  ok   |(1+z)(1-conj(z))|^2 = |1 - z^2|^2 = (1 + |z|^2)^2 - 4x^2
-  ok   |xi_1|^2 - 4|xi_2|^2 = C^2 [|bracket|^2 - 4|(1+z)(1-conj(z))|^2]/(16 |M_+ M_-|^2) = C^2 Psi_w(z)/(4|M_+ M_-|^2)
-  ok   (35) [eq:Psiw]: Psi_w = 3x^2 - 2dx - |z|^2 (1 + |z|^2) + (dx - eps upsilon)^2 + eps^2
-  ok   Cauchy-Schwarz in the proof of Proposition 4.5.4: ((dx - eps upsilon)^2 + eps^2)(1 + upsilon^2) - (dx)^2 = ((dx - eps upsilon) upsilon - eps)^2 >= 0
-  ok   Lemma C.1: dQ/d varrho = -1 - 2 varrho - d^2 x^2/(1 + varrho - x^2)^2
-  ok   Lemma C.1: dQ/dd = -2x (1 - dx/(1 + varrho - x^2))
+Section 4.3.1 [ssec:normslice]
+  ok   (k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]
+  ok   (35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h
+  ok   (37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)
 
-Proposition 4.4.4 [prop:closed] and its proof in Appendix B
-  ok   (31) [eq:qpm]: sin^2(chi_D) + cos^2(chi_D) = 1 for N_+^2 + N_-^2 = 1 + r^2
-  ok   (31): sin(chi_D)/cos(chi_D) = (N_+ + r N_-)/(r N_+ - N_-) = kappa_D
-  ok   k_+ = sin(chi_D) N_+/r = (N_+^2/r + N_+ N_-)/(1 + r^2)
-  ok   k_- = cos(chi_D) N_-/r = (N_+ N_- - N_-^2/r)/(1 + r^2)
-  ok   k_+ - k_- = 1/r for N_+^2 + N_-^2 = 1 + r^2
-  ok   k_+ + k_- = (2 N_+ N_- + (N_+^2 - N_-^2)/r)/(1 + r^2) = U_1 with N_+ N_- = (delta - S)/(cS), N_+^2 - N_-^2 = 2 s sin(theta)/S, 1 + r^2 = 2 delta/S and U_1 = (1 - (S/delta)(1 - varrho_0))/c
-  ok   1 - E_* = sin(chi_D) a_+ + cos(chi_D) a_- = j_+ (c eta_0 + 2sy) + j_- (c eta_0 - 2sy) for j_+- = k_+-/(E_0 +- s E_1)
-  ok   beta_* = sin(chi_D) b_+ - cos(chi_D) b_- = s(j_+ - j_-)
-  ok   varsigma_* = sin(chi_D) b_+^2/a_+ + cos(chi_D) b_-^2/a_- = S[j_+/(c eta_0 + 2sy) + j_-/(c eta_0 - 2sy)]
-  ok   j_+ - j_- = s(E_0/sqrt(Z) - E_1 U_1)/E_2 = s beta' for k_+- = (U_1 +- s/sqrt(Z))/2
-  ok   j_+ + j_- = (U_1 E_0 - S E_1/sqrt(Z))/E_2 = j_*
-  ok   j_* = (U_1 - S E_1 beta')/E_0
-  ok   varsigma_*/S = (c eta_0 j_* - 2 S y beta')/E_3
-  ok   1 - E_* = c eta_0 j_* + 2 S y beta' = c eta_0 U_1/E_0 + S beta'(2y - c eta_0 E_1/E_0)
-  ok   E_0 - c U_1 eta_0 = S(eta_0 (1 - varrho_0)/delta + 4t)
-  ok   2y E_0 - c eta_0 E_1 = -2y((2c^2 - 1) eta_0 - 4 S t)  (c^2 = 1 - S)
-  ok   E_*/S = [eta_0 (1 - varrho_0)/delta + 4t + 2y beta'((2c^2 - 1) eta_0 - 4St)]/E_0  (c^2 = 1 - S)
-  ok   (E_2 - E_3)/S = eta_0^2 + 8 t eta_0 + 16 S t^2 - (12 - 16 S) y^2  (c^2 = 1 - S)
-  ok   E_3 = c^2 eta_0^2 - 4 S y^2 = eta_0^2 (1 - S nu_0) with nu_0 = 1 + 4y^2/eta_0^2  (c^2 = 1 - S)
-  ok   (B + 4A/5)^2 - (A^2 + B^2) = A(8B/5 - 9A/25)
-  ok   Y_c^2 + 4/eta^2 + 16 Y_c/(5 eta) = eta~^2 := eta^2 - (4/5) Y_c/eta, since Y_c + 2/eta = eta
-  ok   Y_c/eta^3 = eta^(-2) - 2 eta^(-4)
-  ok   1 - (4/5)(eta^(-2) - 2 eta^(-4)) is 9/10 at eta = 2 and kappa_0 = 10889/12005 at eta = 7/3
-  ok   (E_0/S)(2 E_* - eta~^2 varsigma_* - (4/eta) beta_*) = U + beta' V with the three closed forms and E_0 j_* = U_1 - S E_1 beta'
-  ok   Lemma B.1: delta/(2Z) = 1/4 + S/(t eta_0) for delta = (Z + S)/2, Z = t eta_0/4
-  ok   Lemma B.1: eta = eta_0 (1 + 2/Lambda) and E_0 = eta_0 (1 + 4S/Lambda) for Lambda = eta_0/t
-  ok   Lemma B.1: 2c^2 - 1 = 1 - 2S
-  ok   Proposition B.2: V_0 = 4y - 2 - S[8y + 16 u y + 8 u - (27/5) y (1 + 2u)^2] for u = 1/Lambda
-  ok   Proposition B.2: dT/du = 8(1 - 2.987 S) - 4 kappa_0 (1 + 2u)
-  ok   Proposition B.2: T(S, u) is a concave quadratic in S (its coefficient of S^2 is -2.987 * 3.6 < 0)
+Lemma 4.4.1 [lem:key]
+  ok   (38) [eq:Om0]
+  ok   4 rho Lambda/(rho + 4) at rho = 8h/q is 8 Lambda h/(2h + q)
+  ok   (1 - varsigma) T = (1 - varsigma)(Lambda + 4 - 2(1 - varsigma))
+  ok   h = 4, Lambda = 6 - u: left side
+  ok   h = 4, Lambda = 6 - u: right side
+  ok   13/2 + (88 - 16u)/(64 - 16u) = 15/2 + 3/(8 - 2u)
+  ok   h = h_2: left side
+  ok   h = h_2: right side
+  ok   (Lambda/2 + 8)(Lambda^2 - 2 Lambda + 4) - 8 Lambda (Lambda + 2)
+  ok   the cubic is -72 at 4 and < -49 at 36/5
+  ok   h = h_1: right side is 4x
+  ok   h = h_1: (x + 6)(4x - left side)
+  ok   it is 1 at x = 2 and > 15 at x = 16/5
+  ok   omega_0 at h = 4 and h = h_2
+  ok   at Lambda = 4 these are < 5/2 and = 5/2
 
-Proposition 4.7.1 [prop:dual]: (40) [eq:fz]
-  ok   |F_a - i Y_c F_b|^2 = |F_a|^2 + Y_c^2 |F_b|^2 - 2 Y_c Im(F_a conj(F_b))
-  ok   Im(F_a conj(F_b)) = -(a_+ b_- - a_- b_+) Im(gamma_v)
-  ok   |F_a|^2 - (a_+ a_-/(b_+ b_-)) |F_b|^2 = (a_+ b_- - a_- b_+)(a_+/b_- - x a_-/b_+)
-  ok   (a_+ b_- - a_- b_+) a_+/b_- = 4y a_+ b_+ = m_+ for (27), since b_+ b_- = S varpi and a_+ b_- - a_- b_+ = 4 S y varpi
-  ok   (a_+ b_- - a_- b_+) a_-/b_+ = 4y a_- b_- = m_-
-  ok   m_0 = 8 S y Y_c varpi = 2 Y_c (a_+ b_- - a_- b_+)
-  ok   (40): |F_*|^2 = (a_+ a_-/(b_+ b_-) + Y_c^2) |b_+ + b_- gamma_v|^2 + m_+ - m_- x + m_0 Im(gamma_v)  (with (27))
-  ok   K_0 (1+x)^2 - (1+x)(m_+ - m_- x) - K_1 x = K_+ x^2 + (K_- + K_+ - K_1) x + K_- for K_- = K_0 - m_+, K_+ = K_0 + m_-
-  ok   K_+ x^2 + (K_- + K_+ - K_1) x + K_- = (sqrt(K_+) x - sqrt(K_-))^2 + x((sqrt(K_-) + sqrt(K_+))^2 - K_1)
-  ok   Lemma D.1(d): a_+ a_-/(b_+ b_-) = (c^2 eta_0^2 - 4 S y^2)/S = E_3/S
+Proposition 4.4.2 [prop:nustar]
+  ok   (1 - kappa*(1 + j(1 + epsilon_1))) T (rho + 4)^2/varsigma
+  ok   (10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))
+  ok   the last function is > 26 at 4 and > 9 at 36/5, and its second derivative 3 - (5/18)(6 Lambda + 1) is < 0 on [4, 36/5]
+  ok   (Lambda + 4 varsigma rho/(rho + 4))/(rho + 4) = 1 - varsigma vartheta^2
+  ok   1 - (1 - varsigma vartheta^2)(1 + j) = 2 varsigma vartheta^2 (Lambda + 4 varsigma)/((rho + 4) T)
+  ok   S <= sin^2(pi/10) = (3 - sqrt5)/8 < 12/125 < 1/10: 5 > (279/125)^2
 
-Lemma D.1 [lem:dualconst] and Lemma D.2 [lem:box]
-  ok   (a) (N_+/r)^2 - (1 + chi_Z)/2 = (delta + s sin(theta))/Z - delta/Z = s sin(theta)/Z for chi_Z = S/Z, delta = (Z + S)/2
-  ok   (a) c^2 (s sin(theta)/Z)^2 = S (Z - delta^2)/Z^2 = chi_Z - S(1 + chi_Z)^2/4 when c^2 sin^2(theta) = Z - delta^2
-  ok   (a) N_+ N_-/r^2 = (delta - S)/(cZ) = (1 - chi_Z)/(2c)
-  ok   (a) n_+(chi) n_-(chi) = (1 - chi)^2/(4c^2)
-  ok   (a) d/dchi [chi - S(1 + chi)^2/4] = 1 - S(1 + chi)/2
-  ok   (a) chi - S(1 + chi)^2/4 - (chi - S) = S(1 - chi)(3 + chi)/4, nonnegative for chi <= 1
-  ok   (b) E_0 +- s E_1 = eta_0 + 4St +- 4scy
-  ok   (b) m_+ = 4y a_+ b_+ = 4sy (N_+/r)^2 h_+(eta_0, t, y)
-  ok   (b) m_- = 4y a_- b_- = 4sy (N_-/r)^2 h_-(eta_0, t, y)
-  ok   (c) E_2 = (eta_0 + 4St)^2 - 16 S c^2 y^2
-  ok   (d) C = 2sc eta_0 varpi = s eta_0 (1 - chi_Z)/E_2 = (s/eta_0) G(Lambda, varsigma_t) for eta_0 = t Lambda, varsigma_t = S/t^2  (c^2 = 1 - S, y^2 = 1 - t^2)
-  ok   (d) K_1 = 4 C^2 (E_3/S + Y_c^2) = 4 c^2 G^2 (1 - varsigma_t (4y^2 - Y_c^2)/(c^2 Lambda^2))  (S/eta_0^2 = varsigma_t/Lambda^2)
-  ok   Lemma D.2: D_+^3 dh_+/dx = -cx + 4S(ct - sy)  (c^2 = 1 - S)
-  ok   Lemma D.2: D_-^3 dh_-/dx = -cx + 4S(ct + sy)
-  ok   Lemma D.2: D_+^3 dh_+/dt = -8S(cx + 2sy)
-  ok   Lemma D.2: D_-^3 dh_-/dt = -8S(cx - 2sy)
-  ok   Lemma D.2: D_+^3 dh_+/dy = -2s(mx - 4St + 4scy) with m = 4c^2 - 1
-  ok   Lemma D.2: D_-^3 dh_-/dy = +2s(mx - 4St - 4scy)
-  ok   Lemma D.2: dG/dvarsigma = -4 Lambda (Lambda(Lambda - 4) + 12 S Lambda + 16 S)/den^2  (c^2 = 1 - S)
-  ok   Lemma D.2: dG/dLambda = 4 N(Lambda, varsigma)/den^2 with N = Lambda^2 (2S + varsigma) + 8(Lambda - 2 varsigma)(S - c^2 varsigma)
-  ok   Lemma D.2: dN/dLambda = 2[varsigma (Lambda - 4c^2) + 2S(Lambda + 2)]
-  ok   Lemma D.2: E_{2,a} = E_a^- (eta_{0,a} + 4 S t_a + 4 s c y_a)
+Theorem 4.4.3 [thm:cone]
+  ok   e^(2b) sin^2 + e^(-2b) cos^2 = cosh(2b) - cos(2 chi) sinh(2b) when sin^2 + cos^2 = 1
+  ok   Z c^2 sin^2(theta) - (delta - S)^2 = delta (delta (3 - 2 delta + S) - 2S) with Z = 2 delta - S
 
-Proposition C.2 [prop:slicebounds]: the identities in its proof
-  ok   ((1 + c) delta - S)/Z = (1 + c)/2 - (1 - c) S/(2Z) for delta = (Z + S)/2
-  ok   Z = t^2 Lambda/4 = (t sqrt(Lambda)/2)^2 and E_0 = eta_0 (1 + 4S/Lambda) for eta_0 = t Lambda
-  ok   epsilon_w <= s eta/(c eta_0) = s(1 + 2/Lambda)/c for eta = eta_0 + 2t, Lambda = eta_0/t
-  ok   artanh(8d/7) - artanh(d) = artanh(u_d) with u_d = (8d/7 - d)/(1 - 8d^2/7) = d/(7 - 8d^2)  (Lemma 4.2.1(c))
-  ok   g_j'(t) = B_j/y - (A_j - B_j y)/t^2 = (B_j/y - A_j)/t^2  (y^2 = 1 - t^2)
-  ok   phi(t)^2 = (1 - t^2)/(t(2 - 2t)^3) = (1 + t)/(8t(1 - t)^2)
-  ok   d/dt [(1 + t)/(t(1 - t)^2)] = (2t^2 + 3t - 1)/(t^2 (1 - t)^3)
-  ok   d/dS [(1 - aS)/(7 - bS)] = (b - 7a)/(7 - bS)^2  (negative when b = 8 dbar^2 < 7a = 7 * 5.894)
-  ok   d/dS [S(1 - aS)/(1 - bS)^2] = (1 + (b - 2a) S)/(1 - bS)^3  (a = 5.894, b = dbar^2)
+Lemma 4.5.1 [lem:circle]
+  ok   |U_-|^2 + |U_+|^2 = 4/N + N r^2 for U_- = 2 conj(zeta)/N + r e^(i phi), U_+ = 2 - zeta U_-
+  ok   (Re U_+)^2 + (Im U_-)^2 = 4e^2/N^2 - 4 r d cos(phi)/N + r^2 ((d cos(phi) + epsilon sin(phi))^2 + sin^2(phi))
+  ok   e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d epsilon cos + e^2 sin
 
-291 checks, all passed.
+Lemma 4.5.3 [lem:reduce]
+  ok   7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = h of (41) for t^2 = h/(Lambda + 2)^2
+  ok   1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho
+  ok   6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32
+  ok   (1 - varsigma vartheta^2) = (Lambda + 4 varsigma vartheta)/(rho + 4)
+  ok   (1 + 4 varsigma vartheta/Lambda)/vartheta = 1 + 4/Lambda + 16/(rho Lambda)
+
+Section 4.5.3 and Lemma 4.5.4 [lem:abounds]
+  ok   a_1, the value at h = 4
+  ok   a_2, the value at h = (Lambda + 2)^2/Lambda
+  ok   tau_1'
+  ok   B_1'
+  ok   B_2' = -3/8 + 7/(2 Lambda^2) - 29(Lambda - 2)/(2(Lambda + 2)^3)
+  ok   -3/8 + 7/32 < 0
+  ok   the values of tau_1, B_1, B_2 at 5 and 6
+  ok   (a) 5/8 - 22/36 = 1/72; 57/8 + 1/18 < 7.2; 7.2 + 25/18 < 8.6; the values at x = 0, 1 are > 3.72, > 2.77
+  ok   (a) S/varsigma < (12/125)/(25/32) < 1/8 and 49/8 is the bound for h
+  ok   (a) x <= 3/10: 1 - 0.09 * 6.3/32 > 0.982 and 0.096 * 6.3^2 < 3.82 < 4 * 0.982
+  ok   (b) 5/9 - 5/22 > 0.32 > (8.002 - 7.13)/3.2
+  ok   (c) 1.35 * 7.35 < 10; the bounds at x = 2
+  ok   (c) |tau_1'| <= 1/25 and |B_1'| <= 1/4 on [5, 6]
+  ok   (c) the coefficients of the two expansions
+  ok   (c) both exceed 15/8 + u for 0 < u < 0.65
+
+Proposition 4.5.5 [prop:twovar]
+  ok   varsigma rho/T = 8S/x
+  ok   Case 1 at x = 3/10 and x = 1
+  ok   Case 1: 1/x + 2/(4 + x) - 285/(372 - 95x) is positive at x = 1 (it decreases) and less than 1/x at x = 3/10 (hence on [3/10, 1])
+  ok   Case 2: rho* > 5
+  ok   Case 2: P(16/5) at x = 1 is 3.68 and (31/32) 3.68 < 3.6
+  ok   Case 2: Lambda a^3 decreases for 1 <= x <= 1.36
+  ok   Case 2: the three comparisons
+  ok   Case 3: 1/(rho + 4) - (25/1089)(46/5 - rho) = (25/1089)(rho - 13/5)^2/(rho + 4)
+  ok   Case 3: the constants
+  ok   Case 3: P(2) = 3 and P(16/5) = 23/8 at x = 2, and the two comparisons
+  ok   Case 3: P(2) for Lambda = 6 - u
+  ok   Case 3: P(16/5) for Lambda = 6 - u
+  ok   Case 3: the logarithmic derivatives
+  ok   Case 3: e^(u/3) <= 1/(1 - u/3) <= 1 + u/2 for 0 <= u <= 1 (equality at 1), and 2.907/2 < 1.816
+
+269 checks, all passed.

@@ -113,8 +113,12 @@ $\theta_V(n)$ above which the single cap still works
 (Proposition~\ref{prop:capthreshold}) and lists its numerical values
 (Table~\ref{tab:thresholds}).
 
+Appendix~\ref{app:line} contains the estimate behind the bound
+$\theta_V(n)\le\arcsin\frac13$ (Corollary~\ref{cor:thetaV}).
+
 \emph{Use of computers.} The program \texttt{identities.py}
-in~\cite{Code} checks the comparisons in Section~\ref{ssec:critical}. The
+in~\cite{Code} checks the comparisons in Section~\ref{ssec:critical} and
+the identities and comparisons in Appendix~\ref{app:line}. The
 values in Table~\ref{tab:thresholds} are numerical observations and are not
 used in any proof.
 
@@ -133,7 +137,7 @@ for $\theta$ near $\pi/n$. Second, $D$ meets~$RD$
 (Proposition~\ref{prop:endpoint} below). \cite[Corollary~2.3.5(b)]{P}
 still gives discrete embeddings for $\theta\ge\arccos(7/(8c))$; this
 bound is $0.4026\ldots$ for $n=10$ and tends to $\arccos(7/8)=0.5053\ldots$
-as $n\to\infty$, and \cite[Corollary~2.3.9]{P} improves it to
+as $n\to\infty$, and Corollary~\ref{cor:thetaV} improves it to
 $\arcsin\frac13$.
 
 \subsection{The parameter
@@ -438,7 +442,12 @@ $\theta_V(n)\le\arcsin\frac13$.
 \end{cor}
 
 \begin{proof}
-This is \cite[Corollary~2.3.9]{P}.
+By \cite[Lemma~2.2.6]{P}, $\sin\alpha<\frac13$, so
+$\alpha<\arcsin\frac13\le\theta$. If $\delta\ge\frac18$, use
+\cite[Corollary~2.3.5(b)]{P}. Otherwise
+Proposition~\ref{prop:third} in Appendix~\ref{app:line} gives
+$H_\alpha(\xi)<a$ for $\xi=\frac{12}5\tan\alpha$, and
+\cite[Corollary~2.3.3]{P} gives $D\cap RD=\varnothing$.
 \end{proof}
 
 We have not shown that $\mathcal T_n$ is an interval, that is, that
@@ -732,6 +741,147 @@ wedge of \cite[Section~3]{P}, or some other idea, would still be needed
 near $\theta_B(n)$.
 \end{remark}
 
+
+\appendix
+\section{A second separating line}\label{app:line}
+We prove the estimate used in Corollary~\ref{cor:thetaV}. The notation is
+that of \cite[Section~2.3]{P}: $\delta=1-c\cos\theta$, $S=s^2$, and
+$a$, $b$, $p$, $q$ and $H_\alpha$ are as there. By \cite[Lemma~2.3.2]{P},
+$H_\alpha(\xi)<a$ for one value of $\xi$ implies
+$\overline D\cap R\overline D=\varnothing$. The line with
+$\xi=p-q$ used in~\cite{P} works for $\delta\ge\frac18$. Here we take
+$\xi=\frac{12}5\tan\alpha$, which makes $\xi\cot\alpha$ constant.
+
+\begin{prop}[the separating line with the Pythagorean parameter
+$\xi=\frac{12}{5}\tan\alpha$]%
+\label{prop:third}
+Let $n\ge10$ and $\arcsin(1/3)\le\theta\le\pi$ with $\delta<\frac18$.
+Then $H_\alpha\bigl(\frac{12}{5}\tan\alpha\bigr)<a$.
+\end{prop}
+
+The choice $12/5$ makes the first term of $H_\alpha$ equal to $13/5$.
+It is close to the optimal value of $\mu=\xi\cot\alpha$ at $n=10$,
+$\theta=\arcsin(1/3)$, where the optimum is about $2.39$. Both choices
+give there a margin $a-H_\alpha(\xi)$ of about $0.030$. We shall reduce
+the desired inequality
+to $K>0$ for a function $K$ of $\theta$, prove that $\delta K$
+increases with $\theta$, and evaluate it at $\theta=\arcsin(1/3)$. The
+following cubic determines the sign there. Its values at $\epsilon=0$
+and $\epsilon=1/20$ are about $3.18\cdot10^{-3}$ and
+$4.5\cdot10^{-4}$; the latter is its minimum on $[0,\frac1{20}]$.
+
+\begin{lemma}[a cubic estimate]\label{lem:cubicP}
+Let
+\[
+ \mathcal P(\epsilon)=\varkappa_0+\varkappa_1\epsilon+\varkappa_2\epsilon^2+\varkappa_3\epsilon^3,
+\]
+with
+\[
+ \varkappa_0=\frac{922\sqrt2}{75}-\frac{3911}{225},\quad
+ \varkappa_1=\frac{5239}{225}-\frac{1238\sqrt2}{75},\quad
+ \varkappa_2=\frac{554\sqrt2}{75}-\frac{4519}{450},\quad
+ \varkappa_3=-\frac85-\frac{238\sqrt2}{75} .
+\]
+Then $\mathcal P(\epsilon)>0$ for $0\le\epsilon\le\frac1{20}$.
+\end{lemma}
+
+\begin{proof}
+We have $\varkappa_3<0$ and
+\[
+ \mathcal P(\epsilon)=(1-20\epsilon)\,\varkappa_0
+ +20\epsilon\,\bigl(\varkappa_0+\tfrac1{20}\varkappa_1\bigr)
+ +\epsilon^2\,(\varkappa_2+\varkappa_3\epsilon).
+\]
+For $0\le\epsilon\le\frac1{20}$ the factors $1-20\epsilon$, $20\epsilon$
+and $\epsilon^2$ are nonnegative, and the first two do not vanish
+simultaneously. So it suffices to show that the three coefficients are
+positive. Now
+\[
+ \varkappa_0=\frac{2766\sqrt2-3911}{225},\qquad
+ \varkappa_0+\tfrac1{20}\varkappa_1=\frac{5734\sqrt2-8109}{500},
+\]
+\[
+ \varkappa_2+\varkappa_3\epsilon\ge\varkappa_2+\tfrac1{20}\varkappa_3
+ =\frac{1807\sqrt2}{250}-\frac{911}{90},
+\]
+and $2\cdot2766^2=15{,}301{,}512>15{,}295{,}921=3911^2$,
+$2\cdot5734^2=65{,}757{,}512>65{,}755{,}881=8109^2$ and
+$2\cdot(9\cdot1807)^2=528{,}970{,}338>518{,}700{,}625=(25\cdot911)^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:third}]
+Choosing the slope $\mu=\xi\cot\alpha=\frac{12}{5}$ from the Pythagorean
+triple $(5,12,13)$ gives the separating line
+$5\Re\zeta-12\Im\zeta=5a-13$ of \cite[Lemma~2.3.2]{P}, whose first
+term in $H_\alpha$ is the rational constant $\frac{13}{5}$, independent
+of both $\theta$ and~$n$.
+
+Since $\delta<1/8$ we have $\cos\theta>7/(8c)>7/8$, so $\theta<\pi/2$, and
+$x=\sin\theta$ satisfies
+$\tfrac13\le x<\tfrac{\sqrt{15}}8$. Since
+$s\le\sin(\pi/10)<1/3\le x$ we have $\theta>\alpha$, so
+$\delta>S$, $c\ge\cos(\pi/10)>19/20$ and $\upsilon_0:=S/\delta\in(0,1)$.
+
+\emph{Reduction to one inequality.} Take $\xi=\frac{12}{5}\tan\alpha
+=\frac{12s}{5c}$. Then $\frac{13}{5}<3\le a$,
+and by \cite[(8)]{P}, $p-q=sx/\delta$, so
+\[
+ c^2\bigl(p(1-\xi)^2+q(1+\xi)^2\bigr)
+ =c^2\Bigl(1+\frac{144S}{25c^2}-\frac{24Sx}{5c\delta}\Bigr)
+ =1+\frac{119}{25}\upsilon_0\delta-\frac{24}{5}c\upsilon_0 x .
+\]
+By \cite[(4)]{P}, $a=4/\upsilon_0-1$ and $b^2=a^2-1=8(2-\upsilon_0)/\upsilon_0^2$.
+Multiplying $(a-13/5)^2-b^2c^2\bigl(p(1-\xi)^2+q(1+\xi)^2\bigr)$ by
+$\upsilon_0/8$ gives the identity
+\[
+  K(x)=(2-\upsilon_0)k_1+\frac{81}{50}\upsilon_0-\frac{13}{5},
+ \qquad k_1=\frac{24}{5}cx-\frac{119}{25}\delta .
+\]
+Thus $H_\alpha\bigl(\frac{12}{5}\tan\alpha\bigr)<a$ if and only if
+$K(x)>0$.
+
+\emph{Monotonicity.} Fix $n$ and put $u=cx=c\sin\theta$, so that
+$k_1=\frac{24}{5}u-\frac{119}{25}\delta$ and, by \cite[(4)]{P},
+$u^2=2\delta-\delta^2-S$. As $\theta$ increases on
+$[\arcsin\frac13,\frac\pi2)$, so does $\delta=1-c\cos\theta$, and
+$u=\sqrt{2\delta-\delta^2-S}$ is a function of $\delta$ with
+$u'=(1-\delta)/u$. Since $\upsilon_0\delta=S$, multiplying $K$ by
+$\delta>0$ gives
+\[
+ F(\delta):=\delta K=(2\delta-S)\,k_1+\tfrac{81}{50}\,S-\tfrac{13}{5}\,\delta .
+\]
+Differentiating with respect to $\delta$ and then eliminating
+$S=2\delta-\delta^2-u^2$, we obtain
+\[
+ F'(\delta)=\tfrac{24}{5}(3-\delta)\,u+\tfrac{24}{5}\,\frac{\delta^2(1-\delta)}{u}
+ -\tfrac{119}{25}\bigl(u^2+2\delta+\delta^2\bigr)-\tfrac{13}{5} .
+\]
+On our range $\delta<\frac18$ and $\frac{19}{60}\le u<\frac12$, because
+$c>\frac{19}{20}$, $x\ge\frac13$ and $u<x<\frac12$. Hence
+$1-\delta>\frac78$ and $1/u>2$, so the two terms containing $\delta^2$
+contribute at least
+$(\frac{24}{5}\cdot2\cdot\frac78-\frac{119}{25})\delta^2=\frac{91}{25}\delta^2>0$.
+Dropping them and using $\delta<\frac18$ in the remaining terms, we get
+\[
+ F'(\delta)>-\tfrac{119}{25}\,u^2+\tfrac{69}{5}\,u-\tfrac{379}{100}=:L(u).
+\]
+The quadratic $L$ is concave, with $L(\frac{19}{60})=\frac{9241}{90{,}000}>0$
+and $L(\frac12)=\frac{48}{25}>0$. So $L>0$ on $[\frac{19}{60},\frac12]$,
+$F$ increases with $\delta$, and it remains to show $F>0$, that is
+$K>0$, at $x=1/3$.
+
+\emph{The value at $x=1/3$.} Put $\epsilon=1-c\in(0,\frac{1}{20})$, so
+$S=2\epsilon-\epsilon^2$ and $\delta_0=1-\frac{2\sqrt2}{3}(1-\epsilon)>0$
+is the value of $\delta$ at $x=1/3$. Since $\upsilon_0\delta_0=S$ there,
+\[
+ F(\delta_0)=\delta_0\,K(1/3)=(2\delta_0-S)\,k_1(1/3)+\tfrac{81}{50}\,S-\tfrac{13}{5}\,\delta_0,
+ \qquad k_1(1/3)=\tfrac85(1-\epsilon)-\tfrac{119}{25}\,\delta_0 ,
+\]
+and expanding shows that this is the cubic $\mathcal P(\epsilon)$
+of Lemma~\ref{lem:cubicP}, which is positive. Therefore
+$F>0$ on the whole range, so $K>0$ and
+$H_\alpha\bigl(\frac{12}{5}\tan\alpha\bigr)<a$.
+\end{proof}
 
 \section*{AI use declaration}
 The development of this supplement benefited substantially from the
