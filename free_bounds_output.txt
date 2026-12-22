@@ -160,35 +160,41 @@ Lemma D.2 [lem:box]: the general bounds in its proof (n >= 10)
   ok   dN/dLambda = 2 [varsigma (Lambda - 4c^2) + 2S(Lambda + 2)] (identity), positive for Lambda >= 4
 
 Proposition 4.7.2 [prop:middlebounds]: the interval of t (Table 6 [tab:tranges])
-  ok   s <= sin(pi/10) < 0.31 < 0.312 for n = 10, s < 0.29 < 0.296 for n = 11, s < 0.26 < t- for 12 <= n <= 15
-  ok   n=10: s < t- < t+ <= 1/3; eta(t-) <= 1.9816 < 2; Ups(t+) - 8c/3 >= 0.0055 > 0   [1.9815104, 1.9815105] [0.0055437, 0.0055437]
-  ok   n=11: s < t- < t+ <= 1/3; eta(t-) <= 1.9985 < 2; Ups(t+) - 8c/3 >= 0.0049 > 0   [1.9984302, 1.9984302] [0.0049657, 0.0049657]
-  ok   n=12: s < t- < t+ <= 1/3; eta(t-) <= 1.9928 < 2; Ups(t+) - 8c/3 >= 0.0124 > 0   [1.9927517, 1.9927517] [0.0124646, 0.0124646]
-  ok   n=13: s < t- < t+ <= 1/3; eta(t-) <= 1.9954 < 2; Ups(t+) - 8c/3 >= 0.0110 > 0   [1.9953279, 1.9953279] [0.0110421, 0.0110422]
-  ok   n=14: s < t- < t+ <= 1/3; eta(t-) <= 1.9971 < 2; Ups(t+) - 8c/3 >= 0.0036 > 0   [1.9970462, 1.9970462] [0.0036505, 0.0036505]
-  ok   n=15: s < t- < t+ <= 1/3; eta(t-) <= 1.9951 < 2; Ups(t+) - 8c/3 >= 0.0091 > 0   [1.9950958, 1.9950958] [0.0091683, 0.0091683]
+  ok   s <= sin(pi/10) < 0.31 < 0.311 for n = 10, s < 0.29 < 0.295 for n = 11, s < 0.26 < t- for 12 <= n <= 15
+  ok   n=10: s < t- < t+ <= 1/3; eta(t-) <= 1.9547 < 2; Ups(t+) - 8c/3 >= 0.0252 > 0   [1.9546439, 1.9546439] [0.0252183, 0.0252183]
+  ok   n=11: s < t- < t+ <= 1/3; eta(t-) <= 1.9834 < 2; Ups(t+) - 8c/3 >= 0.0193 > 0   [1.9833866, 1.9833866] [0.0193795, 0.0193795]
+  ok   n=12: s < t- < t+ <= 1/3; eta(t-) <= 1.9800 < 2; Ups(t+) - 8c/3 >= 0.0254 > 0   [1.9799300, 1.9799300] [0.0254367, 0.0254367]
+  ok   n=13: s < t- < t+ <= 1/3; eta(t-) <= 1.9835 < 2; Ups(t+) - 8c/3 >= 0.0234 > 0   [1.9834821, 1.9834821] [0.0234147, 0.0234147]
+  ok   n=14: s < t- < t+ <= 1/3; eta(t-) <= 1.9858 < 2; Ups(t+) - 8c/3 >= 0.0157 > 0   [1.9857102, 1.9857102] [0.0157080, 0.0157080]
+  ok   n=15: s < t- < t+ <= 1/3; eta(t-) <= 1.9841 < 2; Ups(t+) - 8c/3 >= 0.0210 > 0   [1.9840642, 1.9840642] [0.0210404, 0.0210404]
 
 Proposition 4.7.2 [prop:middlebounds]: Table 7 [tab:dual] and Lemma D.2 [lem:box]
-  ok   n=10 [0.312,0.315]   beta<=0.17122 m0<=0.03174 m+<=0.62355 m->=0.00701 K1<=0.46108 N(La)>=6.792 | K*^-K1^=0.5293 >= 0.5293
-  ok   n=11 [0.296,0.302]   beta<=0.16317 m0<=0.04360 m+<=0.55594 m->=0.02776 K1<=0.81684 N(La)>=5.845 | K*^-K1^=0.3272 >= 0.3272
-  ok   n=12 [0.285,0.295]   beta<=0.15722 m0<=0.04772 m+<=0.50543 m->=0.04285 K1<=1.05701 N(La)>=4.535 | K*^-K1^=0.1785 >= 0.1785
-  ok   n=13 [0.278,0.290]   beta<=0.14894 m0<=0.04587 m+<=0.45937 m->=0.05635 K1<=1.22196 N(La)>=3.477 | K*^-K1^=0.1029 >= 0.1029
-  ok   n=14 [0.273,0.286]   beta<=0.14061 m0<=0.04229 m+<=0.42006 m->=0.06701 K1<=1.34253 N(La)>=2.632 | K*^-K1^=0.0561 >= 0.0561
-  ok   n=15 [0.269,0.284]   beta<=0.13353 m0<=0.03951 m+<=0.38721 m->=0.07334 K1<=1.44056 N(La)>=1.941 | K*^-K1^=0.0139 >= 0.0139
-  ok   the largest eta_b = t_b(Lambda_b + 2) occurs in the last row and is <= 2.1698 < 7/3   2.1619784
-  ok   chi_a < 1 and E_a^- > 0 are closest to failing in the first row, where chi_a <= 0.9019 and E_a^- >= 0.3597   chi_a <= 0.90185, E_a^- >= 0.35977
-  ok   N(Lambda_a, varsigma_b) > 0 in every row; the smallest value, in the last row, exceeds 1.9   1.9407
-  ok   n=10: the single row covers [t-, t+] = [39/125, 63/200]
-  ok   n=11: the single row covers [t-, t+] = [37/125, 151/500]
-  ok   n=12: the single row covers [t-, t+] = [57/200, 59/200]
-  ok   n=13: the single row covers [t-, t+] = [139/500, 29/100]
-  ok   n=14: the single row covers [t-, t+] = [273/1000, 143/500]
-  ok   n=15: the single row covers [t-, t+] = [269/1000, 71/250]
+  ok   n=10 [0.311,0.314]   beta<=0.17317 m0<=0.03025 m+<=0.63466 m->=0.00475 K1<=0.42592 N(La)>=6.628 | K*^-K1^=0.5211 >= 0.5211
+  ok   n=10 [0.314,0.316]   beta<=0.16475 m0<=0.03122 m+<=0.60511 m->=0.01188 K1<=0.49271 N(La)>=7.125 | K*^-K1^=0.5775 >= 0.5211
+  ok   n=11 [0.295,0.299]   beta<=0.16227 m0<=0.03892 m+<=0.56136 m->=0.02823 K1<=0.76932 N(La)>=5.946 | K*^-K1^=0.3800 >= 0.3722
+  ok   n=11 [0.299,0.303]   beta<=0.15524 m0<=0.04137 m+<=0.53985 m->=0.03402 K1<=0.83152 N(La)>=6.100 | K*^-K1^=0.3722 >= 0.3722
+  ok   n=12 [0.284,0.290]   beta<=0.15521 m0<=0.04163 m+<=0.50948 m->=0.04624 K1<=1.00680 N(La)>=4.722 | K*^-K1^=0.2433 >= 0.2408
+  ok   n=12 [0.290,0.296]   beta<=0.14602 m0<=0.04352 m+<=0.48432 m->=0.05217 K1<=1.06634 N(La)>=4.868 | K*^-K1^=0.2408 >= 0.2408
+  ok   n=13 [0.277,0.284]   beta<=0.14694 m0<=0.04015 m+<=0.46269 m->=0.06155 K1<=1.17819 N(La)>=3.643 | K*^-K1^=0.1612 >= 0.1612
+  ok   n=13 [0.284,0.291]   beta<=0.13689 m0<=0.04155 m+<=0.43801 m->=0.06620 K1<=1.22878 N(La)>=3.798 | K*^-K1^=0.1633 >= 0.1612
+  ok   n=14 [0.272,0.280]   beta<=0.13912 m0<=0.03772 m+<=0.42296 m->=0.07255 K1<=1.30853 N(La)>=2.737 | K*^-K1^=0.1013 >= 0.1013
+  ok   n=14 [0.280,0.287]   beta<=0.12790 m0<=0.03803 m+<=0.39834 m->=0.07724 K1<=1.34788 N(La)>=2.947 | K*^-K1^=0.1155 >= 0.1013
+  ok   n=15 [0.268,0.276]   beta<=0.13163 m0<=0.03426 m+<=0.38970 m->=0.08137 K1<=1.40390 N(La)>=2.028 | K*^-K1^=0.0652 >= 0.0650
+  ok   n=15 [0.276,0.285]   beta<=0.12194 m0<=0.03579 m+<=0.36771 m->=0.08223 K1<=1.44485 N(La)>=2.208 | K*^-K1^=0.0650 >= 0.0650
+  ok   the largest eta_b = t_b(Lambda_b + 2) occurs in the last row and is <= 2.1733 < 7/3   2.1732105
+  ok   chi_a < 1 and E_a^- > 0 are closest to failing in the first row, where chi_a <= 0.9217 and E_a^- >= 0.3341   chi_a <= 0.92162, E_a^- >= 0.33415
+  ok   N(Lambda_a, varsigma_b) > 0 in every row; the smallest value, in the first row for n = 15, exceeds 2.02   2.0278
+  ok   n=10: the two rows [311/1000, 157/500] and [157/500, 79/250] cover [t-, t+] = [311/1000, 79/250]
+  ok   n=11: the two rows [59/200, 299/1000] and [299/1000, 303/1000] cover [t-, t+] = [59/200, 303/1000]
+  ok   n=12: the two rows [71/250, 29/100] and [29/100, 37/125] cover [t-, t+] = [71/250, 37/125]
+  ok   n=13: the two rows [277/1000, 71/250] and [71/250, 291/1000] cover [t-, t+] = [277/1000, 291/1000]
+  ok   n=14: the two rows [34/125, 7/25] and [7/25, 287/1000] cover [t-, t+] = [34/125, 287/1000]
+  ok   n=15: the two rows [67/250, 69/250] and [69/250, 57/200] cover [t-, t+] = [67/250, 57/200]
 
 Section 4, 'Bounds and arithmetic': the margins quoted there
-  ok   the largest eta(t-) bound in Table 6 is 1.9985 < 2, for n = 11
-  ok   the smallest Upsilon(t+) - 8c/3 bound in Table 6 is 0.0036, for n = 14
-  ok   the smallest K0^ - m+^ in Table 7 is 0.0313, for n = 10
-  ok   the smallest K*^ - K1^ in Table 7 is for n = 15, where K1^ <= 1.4406 < 1.4545 <= K*^
+  ok   every eta(t-) bound in Table 6 is at most 1.986 < 2 (the largest, 1.9858, for n = 14)
+  ok   every Upsilon(t+) - 8c/3 bound in Table 6 is at least 0.0157 (for n = 14)
+  ok   the smallest K0^ - m+^ in Table 7 is 0.0185, in the first row for n = 10
+  ok   the smallest K*^ - K1^ in Table 7 is 0.0650, in the second row for n = 15 (K1^ <= 1.4449 < 1.5099 <= K*^)
 
-156 checks, all passed.
+162 checks, all passed.

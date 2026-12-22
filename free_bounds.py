@@ -707,11 +707,11 @@ check("dN/dLambda = 2 [varsigma (Lambda - 4c^2) + 2S(Lambda + 2)] (identity), po
           for ll in LLs for vg in VGs for S_ in SSs))
 
 section("Proposition 4.7.2 [prop:middlebounds]: the interval of t (Table 6 [tab:tranges])")
-TAB6 = {10: ("0.312", "0.315", "1.9816", "0.0055"), 11: ("0.296", "0.302", "1.9985", "0.0049"),
-        12: ("0.285", "0.295", "1.9928", "0.0124"), 13: ("0.278", "0.290", "1.9954", "0.0110"),
-        14: ("0.273", "0.286", "1.9971", "0.0036"), 15: ("0.269", "0.284", "1.9951", "0.0091")}
-check("s <= sin(pi/10) < 0.31 < 0.312 for n = 10, s < 0.29 < 0.296 for n = 11, s < 0.26 < t- for 12 <= n <= 15",
-      s10.hi < Q("0.31") < Q("0.312") and s11.hi < Q("0.29") < Q("0.296")
+TAB6 = {10: ("0.311", "0.316", "1.9547", "0.0252"), 11: ("0.295", "0.303", "1.9834", "0.0193"),
+        12: ("0.284", "0.296", "1.9800", "0.0254"), 13: ("0.277", "0.291", "1.9835", "0.0234"),
+        14: ("0.272", "0.287", "1.9858", "0.0157"), 15: ("0.268", "0.285", "1.9841", "0.0210")}
+check("s <= sin(pi/10) < 0.31 < 0.311 for n = 10, s < 0.29 < 0.295 for n = 11, s < 0.26 < t- for 12 <= n <= 15",
+      s10.hi < Q("0.31") < Q("0.311") and s11.hi < Q("0.29") < Q("0.295")
       and s12.hi < Q("0.26") < min(Q(TAB6[n][0]) for n in range(12, 16)))
 for n, row in TAB6.items():
     tm, tp, e1, u1 = map(Q, row)
@@ -761,14 +761,20 @@ section("Proposition 4.7.2 [prop:middlebounds]: Table 7 [tab:dual] and Lemma D.2
 # n, t_a, t_b, Lambda_a (lower), Lambda_b (upper), beta^, m0^, m+^ (upper), m-^ (lower), K0^ (lower),
 # K1^ (upper), K*^ (lower); then the difference K*^ - K1^ listed in the proof
 TAB7 = [
-    (10, "0.312", "0.315", "4.3509", "4.5017", "0.1713", "0.0318", "0.6236", "0.0070", "0.6549", "0.4611", "0.9904", "0.5293"),
-    (11, "0.296", "0.302", "4.7514", "4.9046", "0.1632", "0.0437", "0.5560", "0.0277", "0.6565", "0.8169", "1.1441", "0.3272"),
-    (12, "0.285", "0.295", "4.9921", "5.1825", "0.1573", "0.0478", "0.5055", "0.0428", "0.6623", "1.0571", "1.2356", "0.1785"),
-    (13, "0.278", "0.290", "5.1774", "5.3689", "0.1490", "0.0459", "0.4594", "0.0563", "0.6783", "1.2220", "1.3249", "0.1029"),
-    (14, "0.273", "0.286", "5.3151", "5.4999", "0.1407", "0.0423", "0.4201", "0.0670", "0.6960", "1.3426", "1.3987", "0.0561"),
-    (15, "0.269", "0.284", "5.4167", "5.6126", "0.1336", "0.0396", "0.3873", "0.0733", "0.7110", "1.4406", "1.4545", "0.0139"),
+    (10, "0.311", "0.314", "4.2850", "4.4566", "0.1732", "0.0303", "0.6347", "0.0047", "0.6532", "0.4260", "0.9471", "0.5211"),
+    (10, "0.314", "0.316", "4.4565", "4.5434", "0.1648", "0.0313", "0.6052", "0.0118", "0.6662", "0.4928", "1.0703", "0.5775"),
+    (11, "0.295", "0.299", "4.7233", "4.8310", "0.1623", "0.0390", "0.5614", "0.0282", "0.6627", "0.7694", "1.1494", "0.3800"),
+    (11, "0.299", "0.303", "4.8309", "4.9281", "0.1553", "0.0414", "0.5399", "0.0340", "0.6721", "0.8316", "1.2038", "0.3722"),
+    (12, "0.284", "0.290", "4.9715", "5.0904", "0.1553", "0.0417", "0.5095", "0.0462", "0.6718", "1.0069", "1.2502", "0.2433"),
+    (12, "0.290", "0.296", "5.0903", "5.2003", "0.1461", "0.0436", "0.4844", "0.0521", "0.6855", "1.0664", "1.3072", "0.2408"),
+    (13, "0.277", "0.284", "5.1605", "5.2755", "0.1470", "0.0402", "0.4627", "0.0615", "0.6874", "1.1782", "1.3394", "0.1612"),
+    (13, "0.284", "0.291", "5.2754", "5.3841", "0.1369", "0.0416", "0.4381", "0.0661", "0.7033", "1.2288", "1.3921", "0.1633"),
+    (14, "0.272", "0.280", "5.3004", "5.4162", "0.1392", "0.0378", "0.4230", "0.0725", "0.7031", "1.3086", "1.4099", "0.1013"),
+    (14, "0.280", "0.287", "5.4161", "5.5136", "0.1279", "0.0381", "0.3984", "0.0772", "0.7224", "1.3479", "1.4634", "0.1155"),
+    (15, "0.268", "0.276", "5.4032", "5.5095", "0.1317", "0.0343", "0.3897", "0.0813", "0.7196", "1.4040", "1.4692", "0.0652"),
+    (15, "0.276", "0.285", "5.5094", "5.6253", "0.1220", "0.0358", "0.3678", "0.0822", "0.7350", "1.4449", "1.5099", "0.0650"),
 ]
-MARGIN = {10: "0.5293", 11: "0.3272", 12: "0.1785", 13: "0.1029", 14: "0.0561", 15: "0.0139"}   # Proposition 4.7.2
+MARGIN = {10: "0.5211", 11: "0.3722", 12: "0.2408", 13: "0.1612", 14: "0.1013", 15: "0.0650"}   # Proposition 4.7.2
 BOXES = []
 for row in TAB7:
     n = row[0]
@@ -778,7 +784,7 @@ for row in TAB7:
     BOXES.append(v)
     hyps = [ta > s.hi, Q(1, 4) <= ta < tb <= Q(1, 3), 4 < La < Lb,
             La <= L0(ta, S).lo, Lb >= L0(tb, S).hi,
-            v["chia"].hi < 1, v["etab"].hi <= Q("2.1698") < Q(7, 3), v["Eam"].lo > 0,
+            v["chia"].hi < 1, v["etab"].hi <= Q("2.1733") < Q(7, 3), v["Eam"].lo > 0,
             v["fourYb2"].lo > 0, v["tb2Lb"].hi < 1, v["NLa"].lo > 0]
     vals = [v["beta"].hi <= bt, v["m0"].hi <= m0t, v["mp"].hi <= mpt, v["mm"].lo >= mmt, v["c1"].hi <= c1t]
     r_low = (sqrt(I(c0t - mpt)) + sqrt(I(c0t + mmt))).lo if c0t > mpt else None
@@ -790,35 +796,39 @@ for row in TAB7:
               float(v["beta"].hi), float(v["m0"].hi), float(v["mp"].hi), float(v["mm"].lo), float(v["c1"].hi),
               float(v["NLa"].lo), row[12], MARGIN[n]) + ("" if ok else "  hyps=%s vals=%s derived=%s" % (hyps, vals, derived)))
 etab_hi = [b["etab"].hi for b in BOXES]
-check("the largest eta_b = t_b(Lambda_b + 2) occurs in the last row and is <= 2.1698 < 7/3",
-      etab_hi.index(max(etab_hi)) == len(TAB7) - 1 and max(etab_hi) <= Q("2.1698"), "%.7f" % float(max(etab_hi)))
+check("the largest eta_b = t_b(Lambda_b + 2) occurs in the last row and is <= 2.1733 < 7/3",
+      etab_hi.index(max(etab_hi)) == len(TAB7) - 1 and max(etab_hi) <= Q("2.1733"), "%.7f" % float(max(etab_hi)))
 chia_hi, eam_lo = [b["chia"].hi for b in BOXES], [b["Eam"].lo for b in BOXES]
-check("chi_a < 1 and E_a^- > 0 are closest to failing in the first row, where chi_a <= 0.9019 and E_a^- >= 0.3597",
+check("chi_a < 1 and E_a^- > 0 are closest to failing in the first row, where chi_a <= 0.9217 and E_a^- >= 0.3341",
       chia_hi.index(max(chia_hi)) == 0 and eam_lo.index(min(eam_lo)) == 0
-      and chia_hi[0] <= Q("0.9019") and eam_lo[0] >= Q("0.3597"),
+      and chia_hi[0] <= Q("0.9217") and eam_lo[0] >= Q("0.3341"),
       "chi_a <= %.5f, E_a^- >= %.5f" % (float(chia_hi[0]), float(eam_lo[0])))
 nla_lo = [b["NLa"].lo for b in BOXES]
-check("N(Lambda_a, varsigma_b) > 0 in every row; the smallest value, in the last row, exceeds 1.9",
-      min(nla_lo) > Q("1.9") and nla_lo.index(min(nla_lo)) == len(TAB7) - 1, "%.4f" % float(min(nla_lo)))
+check("N(Lambda_a, varsigma_b) > 0 in every row; the smallest value, in the first row for n = 15, exceeds 2.02",
+      min(nla_lo) > Q("2.02") and nla_lo.index(min(nla_lo)) == len(TAB7) - 2, "%.4f" % float(min(nla_lo)))
 for n in range(10, 16):
     pieces = sorted((Q(r[1]), Q(r[2])) for r in TAB7 if r[0] == n)
-    cov = len(pieces) == 1 and pieces[0] == T_RANGE[n]
-    check("n=%d: the single row covers [t-, t+] = [%s, %s]" % (n, T_RANGE[n][0], T_RANGE[n][1]), cov)
+    cov = (len(pieces) == 2 and pieces[0][0] == T_RANGE[n][0] and pieces[0][1] == pieces[1][0]
+           and pieces[1][1] == T_RANGE[n][1])
+    check("n=%d: the two rows [%s, %s] and [%s, %s] cover [t-, t+] = [%s, %s]" % (
+        n, pieces[0][0], pieces[0][1], pieces[1][0], pieces[1][1], T_RANGE[n][0], T_RANGE[n][1]), cov)
 
 # ======================================================= Section 4, margins ===
 section("Section 4, 'Bounds and arithmetic': the margins quoted there")
 etas = {n: Q(r[2]) for n, r in TAB6.items()}
 upss = {n: Q(r[3]) for n, r in TAB6.items()}
-check("the largest eta(t-) bound in Table 6 is 1.9985 < 2, for n = 11",
-      max(etas.values()) == Q("1.9985") and max(etas, key=etas.get) == 11)
-check("the smallest Upsilon(t+) - 8c/3 bound in Table 6 is 0.0036, for n = 14",
-      min(upss.values()) == Q("0.0036") and min(upss, key=upss.get) == 14)
+check("every eta(t-) bound in Table 6 is at most 1.986 < 2 (the largest, 1.9858, for n = 14)",
+      max(etas.values()) == Q("1.9858") and max(etas, key=etas.get) == 14)
+check("every Upsilon(t+) - 8c/3 bound in Table 6 is at least 0.0157 (for n = 14)",
+      min(upss.values()) == Q("0.0157") and min(upss, key=upss.get) == 14)
 gaps = [Q(r[9]) - Q(r[7]) for r in TAB7]
-check("the smallest K0^ - m+^ in Table 7 is 0.0313, for n = 10", min(gaps) == Q("0.0313") and TAB7[gaps.index(min(gaps))][0] == 10)
+check("the smallest K0^ - m+^ in Table 7 is 0.0185, in the first row for n = 10",
+      min(gaps) == Q("0.0185") and gaps.index(min(gaps)) == 0)
 diffs = [Q(r[11]) - Q(r[10]) for r in TAB7]
 k = diffs.index(min(diffs))
-check("the smallest K*^ - K1^ in Table 7 is for n = 15, where K1^ <= 1.4406 < 1.4545 <= K*^",
-      TAB7[k][0] == 15 and TAB7[k][10] == "1.4406" and TAB7[k][11] == "1.4545")
+check("the smallest K*^ - K1^ in Table 7 is 0.0650, in the second row for n = 15 (K1^ <= 1.4449 < 1.5099 <= K*^)",
+      TAB7[k][0] == 15 and TAB7[k][1] == "0.276" and TAB7[k][10] == "1.4449" and TAB7[k][11] == "1.5099"
+      and min(diffs) == Q("0.0650"))
 
 print("\n%d checks, all passed." % COUNT[0] if not FAIL else "\nFAILED: %d of %d checks" % (len(FAIL), COUNT[0]))
 sys.exit(1 if FAIL else 0)

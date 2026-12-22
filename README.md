@@ -12,7 +12,7 @@ itself.
 |---|---|
 | `identities.py` | Symbolic check of the polynomial and trigonometric identities used in the proofs (291 checks) |
 | `identities_output.txt` | Output of `identities.py` |
-| `free_bounds.py` | Exact check of the numerical inequalities in Section 4 and Appendices B–D, including every entry of Tables 6 and 7 (156 checks) |
+| `free_bounds.py` | Exact check of the numerical inequalities in Section 4 and Appendices B–D, including every entry of Tables 6 and 7 (162 checks) |
 | `free_bounds_output.txt` | Output of `free_bounds.py` |
 | `schwartz-triangle-group-supplement.tex`, `.pdf` | The supplement: why one bisector is not enough for n ≥ 10, and the obstruction at θ_B(n) |
 
@@ -47,9 +47,9 @@ proofs (continuity, monotonicity arguments, limits) are not checked.
 and Appendices B–D in exact rational arithmetic. The trigonometric inputs
 are rational enclosures of s = sin(π/n) and c = cos(π/n) (Lemma 4.2.1(a)).
 Each square root is enclosed between two rationals using integer square
-roots. No floating-point number decides any comparison. Several of the
-comparisons hold only narrowly; the paper lists them in Section 4,
-"Bounds and arithmetic".
+roots. No floating-point number decides any comparison. The smallest
+margins are listed in Section 4, "Bounds and arithmetic"; those that
+involve sin(π/n) and cos(π/n) are all at least 0.0157.
 
 The proof uses no computer search and no computer-generated
 certificates. Every constant appears in the paper, and the programs
@@ -60,7 +60,7 @@ recompute and verify them.
 The paper quotes the SHA-256 checksum of `free_bounds.py`:
 
 ```
-b0765f0ac1b222a1878ee469beee0ed9a9a19981c98d0d35bb7ffe2302421614
+1da2ad1f276bdeb33beaaca4c89ba8b0ad866de514a648f29c3f95c60d5b7ae3
 ```
 
 ## Numbering
