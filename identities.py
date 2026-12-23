@@ -14,10 +14,10 @@ What is checked:
   Lemma 2.2.5 [lem:discWB]         Goldman's discriminant of tr W_B is
                                  256 G_c(cos theta); G_c(c) and G_c(+-1)
   Lemma 2.2.6 [lem:numbers]        the comparisons in its proof
-  Proposition 2.2.7 [prop:WB]      the expansion of G_c(c - y) and the bounds
+  Proposition 2.2.7 [prop:WB]      the expansion of G_c(c - eps_c) and the bounds
                                  for its coefficients
-  Lemma 2.2.9 [lem:6164]           G_c(61/(64c)) = -(1 - c^2) U(c^2)/512 and the
-                                 values of U and U'
+  Lemma 2.2.9 [lem:6164]           G_c(61/(64c)) = -(1 - c^2) G_aux(c^2)/512 and
+                                 the values of G_aux and G_aux'
   Proposition 2.2.10 [prop:limit]  G_1(x) = (1 - x)^2 (61 - 64x); the value
                                  125/3; the arithmetic of the remark on
                                  Liao and Parker's theorem after it
@@ -29,35 +29,25 @@ What is checked:
   Lemma 2.3.7 [lem:cone]           kappa_D > 1
   Supplement, Lemma 2.1 [lem:C0] and
   Proposition 2.2 [prop:endpoint]   the comparisons at theta = pi/n
-  Proposition 3.2.2 [prop:W1meaning]  the parallelogram identity (21)
-  Lemma 3.2.3 [lem:qq]             det(zeta + R) and the formula for
-                                 <e+perp, e-perp>
-  Lemma 3.2.4 [lem:Tpsi]           (a) the trace relation Theta = 0; (b) the
-                                 identity for cosh^2(l) |Pi_0|^2 - |Pi_1|^2,
-                                 with the expansions of |Pi_0|^2 and |Pi_1|^2
-                                 displayed in its proof
-  Lemma 3.2.5 [lem:spectral]       Theta_2, the discriminant, (22) and (23)
-                                 [eq:eta, eq:delta]
-  Theorem 3.2.1 [thm:W1]           Psi + 2t(1+t^2) Theta = Psi_1 (eta - eta_mid)
-                                 - 16 t Psi_2, with the intermediate forms
-                                 displayed in its proof, and the signs of the
-                                 coefficients of Psi_1 and Psi_2
-  Lemma 4.1.1 [lem:Npm]            N_+-^2, N_+ N_- and the two forms of kappa_D
-  Lemma 4.1.2 [lem:formsclosed]    the eigenvectors e_+- in rotation coordinates,
-                                 (28) [eq:eab]: <v, e_+> = -A + i kappa_L B and
-                                 Phi = 4 kappa_L Im(A conj(B))
-  Lemma 4.1.3 [lem:ids]            (a) reduced to y(eta + 2t) = 8c sin(theta), the
-                                 imaginary part of the trace relation (Lemma
-                                 3.2.5), whose square is checked modulo
-                                 Theta = 0; (b) and (c)
+  Lemma 3.2.2 [lem:spectral]       the identities (21) and (22) [eq:delta,
+                                 eq:tracerel] and the identities behind the
+                                 inequalities Z > t^2 > S and t > 1/4
+  Proposition 3.2.3 [prop:W1meaning]  the parallelogram identity (24)
+  Lemma 3.2.4 [lem:qq]             det(z - g) and the products of the
+                                 eigenvectors of g
+  Theorem 3.2.1 [thm:W1]           the steps of the proof of (20) [eq:dperp],
+                                 with (25) [eq:square]
+  Lemma 4.1.1 [lem:Npm]            N_+-^2, N_+ N_-, (29) and the two forms of kappa_D
+  Lemma 4.1.2 [lem:polar]          (30) and the coordinates of the vector E
+  Lemma 4.1.3 [lem:formsclosed]    the numbers zeta_+-, and (34) [eq:Phinormal]
   Lemma 4.1.4 [lem:xicoords]       xi_1 and xi_2
   Section 4 [eq:range]             theta_B < arccos(7/(8c))
-  Lemma 4.2.1 [lem:trace]          the trace relation (29) and (a)-(c)
-  Lemma 4.2.2 [lem:constants]      the closed forms
-  Lemma 4.3.1 [lem:slices]         (b) the Apollonius disc D_g; (c) <M_w, M_w>;
-                                 (31) [eq:wmeaning]
-  Section 4.3.1 [ssec:normslice]   a_+- = (k +- 2y) b_+-, (32), (35)-(37)
-  Lemma 4.4.1 [lem:key]            (38) and the comparisons at the ends
+  Lemma 4.2.1 [lem:trace]          (35), the trace relation (36), (a) and (b)
+  Lemma 4.2.2 [lem:constants]      (38) and the closed forms; Remark 4.2.3
+  Lemma 4.3.1 [lem:slices]         (a) with (41) [eq:wmeaning]; (b) the
+                                 Apollonius disc D_g; (c) the polar vector
+  Section 4.3.1 [ssec:normslice]   (44)-(46)
+  Lemma 4.4.1 [lem:key]            (47) and the comparisons at the ends
   Proposition 4.4.2 [prop:nustar]  the identities and comparisons in its proof
   Theorem 4.4.3 [thm:cone]         the two identities in its proof
   Lemma 4.5.1 [lem:circle]         the completion of the square
@@ -71,7 +61,7 @@ How it is checked.  Every identity is decided exactly by sympy: the
 difference of the two sides is written as a single fraction, and its
 numerator is expanded and must be 0.  The coefficients are rational numbers
 and square roots of positive integers.  Relations between the variables,
-such as c^2 = 1 - S, y^2 = 1 - t^2 or the trace relation Theta = 0, are used
+such as c^2 = 1 - S, y^2 = 1 - t^2 or the trace relation (22), are used
 by substitution or by polynomial remainder, exactly where the text uses them,
 as stated at each check.  Every numerical comparison is reduced, as in the paper, to
 a comparison of integers or rational numbers, which is decided exactly.  No
@@ -198,7 +188,7 @@ check("(3 sqrt5)^2 = 45 < 49, so 3 sqrt5 < 7 and (sqrt5 - 1)/4 < 1/3",
 
 section("Proposition 2.2.7 [prop:WB]")
 s2 = 1 - c**2                                                   # s^2
-identity("G_c(c-y) = s^6(9s^2-1) + 2cs^2(12c^4-33c^2+20) y + c^2(16c^4-104c^2+85) y^2 + 64c^3 y^3",
+identity("G_c(c - eps_c) = s^6(9s^2-1) + 2cs^2(12c^4-33c^2+20) eps_c + c^2(16c^4-104c^2+85) eps_c^2 + 64c^3 eps_c^3",
          G(c, c - y),
          s2**3*(9*s2 - 1) + 2*c*s2*(12*c**4 - 33*c**2 + 20)*y
          + c**2*(16*c**4 - 104*c**2 + 85)*y**2 + 64*c**3*y**3)
@@ -212,12 +202,12 @@ identity("9s^2 - 1 = 8 - 9c^2, so 9s^2 > 1 iff c^2 < 8/9  (s^2 = 1 - c^2)", 9*(1
 
 section("Lemma 2.2.9 [lem:6164]")
 U = 512*X**3 + 4288*X**2 - 9022*X + 4261
-identity("G_c(61/(64c)) = -(1-c^2) U(c^2)/512", G(c, R(61, 64)/c), -(1 - c**2)*U.subs(X, c**2)/512)
-check("U(61/64) = 333/512", U.subs(X, R(61, 64)) == R(333, 512))
-check("U'(x) = 1536x^2 + 8576x - 9022, and U''(x) = 3072x + 8576 > 0 for x > 0",
+identity("G_c(61/(64c)) = -(1-c^2) G_aux(c^2)/512", G(c, R(61, 64)/c), -(1 - c**2)*U.subs(X, c**2)/512)
+check("G_aux(61/64) = 333/512", U.subs(X, R(61, 64)) == R(333, 512))
+check("G_aux'(x) = 1536x^2 + 8576x - 9022, and G_aux''(x) = 3072x + 8576 > 0 for x > 0",
       is_zero(sp.diff(U, X) - (1536*X**2 + 8576*X - 9022))
       and is_zero(sp.diff(U, X, 2) - (3072*X + 8576)))
-check("U'(61/64) = 4379/8 > 0", sp.diff(U, X).subs(X, R(61, 64)) == R(4379, 8))
+check("G_aux'(61/64) = 4379/8 > 0", sp.diff(U, X).subs(X, R(61, 64)) == R(4379, 8))
 
 section("Proposition 2.2.10 [prop:limit] and the remark after it")
 identity("G_1(x) = (1-x)^2 (61-64x)", G(1, x), (1 - x)**2*(61 - 64*x))
@@ -387,148 +377,102 @@ identity("(sqrt p + sqrt q)^2 - r^2 (sqrt p - sqrt q)^2 = (1 + r^2) 2 sqrt(pq) -
          (sP + sQ)**2 - r**2*(sP - sQ)**2 - (1 - r**2)*(sP**2 + sQ**2 - 1), (1 + r**2)*2*sP*sQ - (r**2 - 1))
 
 # ============================================================ Section 3.2 ===
-section("Proposition 3.2.2 [prop:W1meaning]")
+section("Lemma 3.2.2 [lem:spectral]")
+lam, lamb = L*w, L/w                                   # lambda = L e^(i psi), w = e^(i psi), |w| = 1
+etaL = L + 1/L
+Kt = t**2
+identity("tau = lambda + 1/conj(lambda) + conj(lambda)/lambda = eta e^(i psi) + e^(-2 i psi)",
+         lam + 1/lamb + lamb/lam, etaL*w + w**-2)
+trig_identity("cos(2 psi) = 2t^2 - 1 for t = -cos(psi)", cos(2*th), (2*t**2 - 1).subs(t, -cos(th)), th)
+trig_identity("Im tau = eta sin(psi) - sin(2 psi) = sin(psi)(eta - 2 cos(psi)) for tau = eta e^(i psi) + e^(-2 i psi)",
+              eta*sin(th) - sin(2*th), sin(th)*(eta - 2*cos(th)), th)
+identity("Re tau: -5 - 4c^2 + 8c cos(theta) = -1 + 4S - 8 delta = -1 - 4Z (c^2 = 1 - S, c cos(theta) = 1 - delta, Z = 2 delta - S)",
+         -5 - 4*(1 - S) + 8*(1 - dl) + I*(-1 + 4*S - 8*dl), (-1 - 4*(2*dl - S))*(1 + I))
+Zf = symbols("Z", positive=True)
+etaZ = (4*Zf + 2*Kt)/t                                 # eta by the first identity of (21)
+identity("-eta t + 2t^2 - 1 = -1 - 4Z is 4Z = t(eta - 2t), that is, eta = (4Z + 2t^2)/t", t*(etaZ - 2*t), 4*Zf)
+identity("t(eta + 2t)/4 = Z + t^2", t*(etaZ + 2*t)/4, Zf + Kt)
+identity("c^2 sin^2(theta) = c^2 - (c cos(theta))^2 = 2 delta - delta^2 - S = Z - delta^2 (c^2 = 1 - S, c cos(theta) = 1 - delta)",
+         (1 - S) - (1 - dl)**2 + I*(2*dl - dl**2 - S), ((2*dl - S) - dl**2)*(1 + I))
+identity("4t^2 (Z - delta^2) = t^2 (4Z - (Z + S)^2) for 2 delta = Z + S", 4*Kt*(Zf - ((Zf + S)/2)**2), Kt*(4*Zf - (Zf + S)**2))
+identity("t^2 (4Z - (Z+S)^2) = (1 - t^2)(Z + t^2)^2 is (Z + t^2)^2 - 4t^2 Z = t^2 [(Z + t^2)^2 - (Z + S)^2]",
+         Kt*(4*Zf - (Zf + S)**2) - (1 - Kt)*(Zf + Kt)**2, Kt*((Zf + Kt)**2 - (Zf + S)**2) - ((Zf + Kt)**2 - 4*Kt*Zf))
+Rel = (Zf - Kt)**2 - Kt*(Kt - S)*(2*Zf + Kt + S)
+identity("the two sides of this are (Z - t^2)^2 and t^2 (t^2 - S)(2Z + t^2 + S), which is (22) [eq:tracerel]",
+         ((Zf + Kt)**2 - 4*Kt*Zf) - Kt*((Zf + Kt)**2 - (Zf + S)**2), Rel)
+zr, vr = symbols("z_r varsigma_r", positive=True)
+identity("(22) with Z = z t^2, S = varsigma t^2, divided by t^4: (z - 1)^2 = (1 - varsigma)(2z + 1 + varsigma) t^2",
+         Rel.subs({Zf: zr*Kt, S: vr*Kt}, simultaneous=True)/t**4, (zr - 1)**2 - (1 - vr)*(2*zr + 1 + vr)*Kt)
+identity("eta = 2t(2z + 1) for Z = z t^2", etaZ.subs(Zf, zr*Kt), 2*t*(2*zr + 1))
+identity("(1 - varsigma)(2z + 1 + varsigma) = (1 - z)(1 + 3z) + (z - varsigma)(3z + varsigma)",
+         (1 - vr)*(2*zr + 1 + vr), (1 - zr)*(1 + 3*zr) + (zr - vr)*(3*zr + vr))
+identity("(1 - z)(2z + 1)^2 = 1 + 3z - 4z^3", (1 - zr)*(2*zr + 1)**2, 1 + 3*zr - 4*zr**3)
+identity("2z + 1 - (1 - varsigma)(2z + 1 + varsigma) = varsigma (2z + varsigma) > 0",
+         2*zr + 1 - (1 - vr)*(2*zr + 1 + vr), vr*(2*zr + vr))
+check("(2z + 1)^(-2) = 1/16 and (z - 1)^2/(2z + 1) = 1/16 at z = 3/2",
+      1/(2*R(3, 2) + 1)**2 == R(1, 16) and (R(3, 2) - 1)**2/(2*R(3, 2) + 1) == R(1, 16))
+identity("the derivative of (z - 1)^2/(2z + 1) is 2(z - 1)(z + 2)/(2z + 1)^2, positive for z > 1",
+         sp.diff((zr - 1)**2/(2*zr + 1), zr), 2*(zr - 1)*(zr + 2)/(2*zr + 1)**2)
+
+section("Proposition 3.2.3 [prop:W1meaning]")
 f00, f01r, f11, cNr, cNi, m01 = symbols("f00 f01 f11 cN1 cN2 f01i", real=True)
 def herm(a1, a2, b1, b2):
     """A Hermitian form on span(v_0, N) at (a1 + i a2) v_0 + (b1 + i b2) N."""
     return f00*(a1**2 + a2**2) + f11*(b1**2 + b2**2) + 2*(f01r*(a1*b1 + a2*b2) - m01*(a2*b1 - a1*b2))
-identity("(21) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)",
+identity("(24) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)",
          herm(1, 0, cNr, cNi) + herm(-1, 0, cNr, cNi), 2*f00 + 2*(cNr**2 + cNi**2)*f11)
 
-section("Lemma 3.2.3 [lem:qq]")
-identity("(zeta + 1)(zeta + v)(zeta + 1/v) = zeta^3 + m zeta^2 + m zeta + 1 with m = 1 + v + 1/v, v = e^(2 i alpha)",
-         (z + 1)*(z + v)*(z + 1/v), z**3 + (1 + v + 1/v)*z**2 + (1 + v + 1/v)*z + 1)
-lam, lamb = L*w, L/w                                   # lambda = L e^(i psi), w = e^(i psi), |w| = 1
-identity("2 lambda (lambda - 1/conj(lambda)) (lambda - conj(lambda)/lambda) = 2(lambda^3 + 1 - |lambda|^2 - lambda^2/conj(lambda))",
-         2*lam*(lam - 1/lamb)*(lam - lamb/lam), 2*(lam**3 + 1 - lam*lamb - lam**2/lamb))
-Pi0 = lam**3 + m*lam**2 + m*lam + 1
-Pi1 = lam**3 - m*lam**2 - m*lam + 1 - 2*L**2 - 2*L*w**3
-identity("2(lambda^3 + 1 - e^(2l) - e^(l + 3 i psi)) - Pi_0 = Pi_1", 2*(lam**3 + 1 - L**2 - L*w**3) - Pi0, Pi1)
-identity("Pi_0 has the coefficient list (1, mL, mL^2, L^3) in powers of e^(i psi)",
-         Pi0, 1 + m*L*w + m*L**2*w**2 + L**3*w**3)
-identity("Pi_1 has the coefficient list (1 - 2L^2, -mL, -mL^2, L^3 - 2L) in powers of e^(i psi)",
-         Pi1, (1 - 2*L**2) - m*L*w - m*L**2*w**2 + (L**3 - 2*L)*w**3)
-
-section("Lemma 3.2.4 [lem:Tpsi]")
-etaL = L + 1/L
-Theta = eta**2 - 2*t*eta*(4*t**2 + m + 3) + (m - 3)**2 + 4*t**2*(m + 6)
-Psi = (m*(eta*(t**2 - 1) - 2*t*(t**2 - 3)) - 2*t*(t**2 + 1)*eta**2
-       + (4*t**4 + 9*t**2 + 3)*eta - 18*t + 6*t**3)
-cpsi = {1: -t, 2: 2*t**2 - 1, 3: -4*t**3 + 3*t}       # cos(k psi) for t = -cos(psi)
-identity("tau = lambda + 1/conj(lambda) + conj(lambda)/lambda = eta e^(i psi) + e^(-2 i psi)",
-         lam + 1/lamb + lamb/lam, etaL*w + w**-2)
-trig_identity("cos(2 psi) = 2t^2 - 1 for t = -cos(psi)", cos(2*th), (2*t**2 - 1).subs(t, -cos(th)), th)
-trig_identity("cos(3 psi) = -4t^3 + 3t for t = -cos(psi)", cos(3*th), (-4*t**3 + 3*t).subs(t, -cos(th)), th)
-# tau = eta w + w^-2 with |w| = 1: Re tau = eta cos(psi) + cos(2 psi), |tau|^2 = eta^2 + 2 eta cos(3 psi) + 1
-re_t = -eta*t + 2*t**2 - 1
-abs2_t = eta**2 + 2*eta*cpsi[3] + 1
-identity("|tau|^2 = (eta w + w^-2)(eta/w + w^2) = eta^2 + eta (w^3 + w^-3) + 1",
-         (eta*w + w**-2)*(eta/w + w**2), eta**2 + eta*(w**3 + w**-3) + 1)
-identity("|tau|^2 + 2(m+6) Re tau + (m+6)^2 - 16(m+1) = Theta(eta, t)",
-         abs2_t + 2*(m + 6)*re_t + (m + 6)**2 - 16*(m + 1), Theta)
-identity("64c^2 = 16(m+1) for m = 4c^2 - 1", 64*c**2, 16*((4*c**2 - 1) + 1))
-bs = symbols("b0:4")
-identity("|sum b_j w^j|^2 = sum b_j^2 + sum_k (w^k + w^-k) sum_j b_j b_(j+k) for real b_j, |w| = 1",
-         sum(bs[j]*w**j for j in range(4))*sum(bs[j]*w**(-j) for j in range(4)),
-         sum(bj**2 for bj in bs) + sum((w**k + w**(-k))*sum(bs[j]*bs[j + k] for j in range(4 - k)) for k in (1, 2, 3)))
-
-
-def sqmod(lst):
-    return (sum(bj**2 for bj in lst)
-            + 2*sum(cpsi[k]*sum(lst[j]*lst[j + k] for j in range(4 - k)) for k in (1, 2, 3)))
-
-
-A0 = sqmod([1, m*L, m*L**2, L**3])
-A1 = sqmod([1 - 2*L**2, -m*L, -m*L**2, L**3 - 2*L])
-F = (eta - 2*t)*Theta - 4*Psi
-identity("(eta - 2t) Theta - 4 Psi = eta^3 - 2mt eta^2 + (m^2 + 4mt^2 - 2m - 3) eta - 2t(m^2 + 6m + 36t^2 - 27)",
-         F, eta**3 - 2*m*t*eta**2 + (m**2 + 4*m*t**2 - 2*m - 3)*eta - 2*t*(m**2 + 6*m + 36*t**2 - 27))
-FL = F.subs(eta, etaL)
-identity("L^3 ((eta - 2t) Theta - 4 Psi) = (L^6 + 1) - 2mt(L^5 + L) + (m^2 + 4mt^2 - 2m)(L^4 + L^2) - 2t(m^2 + 8m + 36t^2 - 27) L^3",
-         L**3*FL, (L**6 + 1) - 2*m*t*(L**5 + L) + (m**2 + 4*m*t**2 - 2*m)*(L**4 + L**2)
-         - 2*t*(m**2 + 8*m + 36*t**2 - 27)*L**3)
-identity("|Pi_0|^2 = L^3 ((eta - 2t) Theta - 4 Psi) + 16 t (m + 4t^2 - 3) L^3",
-         A0, L**3*FL + 16*t*(m + 4*t**2 - 3)*L**3)
-identity("|Pi_1|^2 = L^3 ((eta - 2t) Theta - 4 Psi) + 4 t (m + 4t^2 - 3) L (L^2 + 1)^2",
-         A1, L**3*FL + 4*t*(m + 4*t**2 - 3)*L*(L**2 + 1)**2)
-identity("cosh^2(l) = (L^2 + 1)^2/(4L^2), so cosh^2(l) 16 t (m+4t^2-3) L^3 = 4 t (m+4t^2-3) L (L^2+1)^2",
-         (etaL/2)**2*16*t*(m + 4*t**2 - 3)*L**3, 4*t*(m + 4*t**2 - 3)*L*(L**2 + 1)**2)
-identity("Lemma 3.2.4(b): cosh^2(l) |Pi_0|^2 - |Pi_1|^2 = e^(3l) sinh^2(l) ((eta - 2t) Theta - 4 Psi)",
-         (etaL/2)**2*A0 - A1, L**3*((L - 1/L)/2)**2*FL)
-
-section("Lemma 3.2.5 [lem:spectral]")
-Theta2 = m**2 + 4*m*t**2 - 4*m*t - 6*m - 16*t**3 + 24*t**2 - 12*t + 13
-identity("Theta = Theta_2 + (eta - 2)(eta + 2 - 2t(4t^2 + m + 3))", Theta,
-         Theta2 + (eta - 2)*(eta + 2 - 2*t*(4*t**2 + m + 3)))
-identity("d Theta_2/dm = 2(m - 3 - 2t(1 - t))", sp.diff(Theta2, m), 2*(m - 3 - 2*t*(1 - t)))
-identity("Theta_2 = 4(1 - t)^2 (1 - 4t) at m = 3", Theta2.subs(m, 3), 4*(1 - t)**2*(1 - 4*t))
-check("for t <= 1/4 and m < 3: 2t(4t^2 + m + 3) < (1/2)(1/4 + 6) = 25/8 < 4 < eta + 2",
-      R(1, 2)*(R(1, 4) + 6) == R(25, 8) and R(25, 8) < 4)
-trig_identity("Im tau = eta sin(psi) - sin(2 psi) = sin(psi)(eta - 2 cos(psi)) for tau = eta e^(i psi) + e^(-2 i psi)",
-              eta*sin(th) - sin(2*th), sin(th)*(eta - 2*cos(th)), th)
-identity("at psi = pi: tau = -eta + 1; with tau = -5 - 4c^2 - 8c this is eta = 6 + 8c + 4c^2 = 4(1+c)^2 + 2",
-         1 - (-5 - 4*c**2 - 8*c), 4*(1 + c)**2 + 2)
-identity("t^2 (4t^2 + m + 3)^2 - (m - 3)^2 - 4t^2 (m + 6) = (m + 4t^2 - 3)(m t^2 - m + 4t^4 + 9t^2 + 3)",
-         t**2*(4*t**2 + m + 3)**2 - (m - 3)**2 - 4*t**2*(m + 6),
-         (m + 4*t**2 - 3)*(m*t**2 - m + 4*t**4 + 9*t**2 + 3))
-identity("with m = 3 - 4S this is 16(t^2 - S)(t^4 + (3 - S)t^2 + S), the radicand of (22)",
-         ((m + 4*t**2 - 3)*(m*t**2 - m + 4*t**4 + 9*t**2 + 3)).subs(m, 3 - 4*S),
-         16*(t**2 - S)*(t**4 + (3 - S)*t**2 + S))
-identity("the roots of Theta(., t) are eta = t(4t^2 + m + 3) -+ sqrt(radicand)",
-         Theta.subs(eta, t*(4*t**2 + m + 3) + z), z**2 - (t**2*(4*t**2 + m + 3)**2 - (m - 3)**2 - 4*t**2*(m + 6)))
-check("t^2 = S, m = 3 - 4S: t(4t^2 + m + 3) = 6t", is_zero((t*(4*t**2 + m + 3)).subs(m, 3 - 4*t**2) - 6*t))
-identity("at theta = pi (t = 1, m = 4c^2 - 1): t(4t^2 + m + 3) = 6 + 4c^2", (t*(4*t**2 + m + 3)).subs({t: 1, m: 4*c**2 - 1}), 6 + 4*c**2)
-identity("at theta = pi (t = 1, S = 1 - c^2): the radicand is 64c^2 = (8c)^2",
-         (16*(t**2 - S)*(t**4 + (3 - S)*t**2 + S)).subs({t: 1, S: 1 - c**2}), 64*c**2)
-identity("Re tau: -6 - m + 8c cos(theta) = -1 + 4S - 8 delta (m = 3 - 4S, c cos(theta) = 1 - delta)",
-         -6 - (3 - 4*S) + 8*(1 - dl), -1 + 4*S - 8*dl)
-identity("-eta t + 2t^2 - 1 = -1 + 4S - 8 delta is 8 delta = 4S - 2t^2 + eta t",
-         (-eta*t + 2*t**2 - 1) - (-1 + 4*S - 8*dl), 8*dl - (4*S - 2*t**2 + eta*t))
-identity("c^2 sin^2(theta) = c^2 - (c cos(theta))^2 = 2 delta - delta^2 - S (c^2 = 1 - S, c cos(theta) = 1 - delta)",
-         (1 - S) - (1 - dl)**2, 2*dl - dl**2 - S)
+section("Lemma 3.2.4 [lem:qq]")
+# e(lambda_0) = (R + lambda_0)^(-1) R N with |N_+|^2 = n1, |N_-|^2 = n2, r^2 = n3, v = e^(2 i alpha)
+n1, n2, n3 = symbols("n_1 n_2 n_3", positive=True)
+Fz = 2*(n1*v/(v + z) + n2/(1 + v*z) - n3/(1 + z))      # F(z) = 2 <(R + z)^(-1) R N, N>
+Piz = (z + 1)*(z + v)*(z + 1/v)
+# det(z - g) for g = RJ, J = -1 + 2 N N^* H, by the full 3 x 3 determinant (phases of N removed by a diagonal conjugation)
+a1_, a2_, a3_ = symbols("a_1 a_2 a_3", positive=True)
+Nv = sp.Matrix([a1_, a2_, a3_])
+Hm_ = sp.diag(1, 1, -1)
+gM = sp.diag(v, 1/v, 1)*(-sp.eye(3) + 2*Nv*(Nv.T*Hm_))
+identity("det(z - g) = det(z + R)(1 - F(z)) as polynomials in z (full 3 x 3 determinant)",
+         (z*sp.eye(3) - gM).det(), (Piz*(1 - Fz)).subs({n1: a1_**2, n2: a2_**2, n3: a3_**2}))
+identity("<e(z), e(1/conj z)> = z <(R + z)^(-2) R N, N> = -z F'(z)/2, coordinate by coordinate",
+         z*(n1*v/(v + z)**2 + (n2/v)/(1/v + z)**2 - n3/(1 + z)**2), -z*sp.diff(Fz, z)/2)
+identity("the coordinates of e(z) and e(1/conj z): z_j d_j/(d_j + z) conj(d_j/(d_j + 1/conj z)) = z d_j/(d_j + z)^2 for |d_j| = 1",
+         v/(v + z)*(1/v)/(1/v + 1/z), z*v/(v + z)**2)
 
 section("Theorem 3.2.1 [thm:W1]")
-Psi1_tm = 3 - m - 3*(m + 1)*t**2 - 4*(m + 6)*t**4 - 16*t**6
-Psi0_tm = m**2 - 3*m + (m**2 - 3*m + 36)*t**2 + 4*(m + 6)*t**4
-identity("Psi + 2t(1 + t^2) Theta = Psi_1 eta + 2t Psi_0, Psi_1 = 3 - m - 3(m+1)t^2 - 4(m+6)t^4 - 16t^6, Psi_0 = m^2 - 3m + (m^2-3m+36)t^2 + 4(m+6)t^4",
-         Psi + 2*t*(1 + t**2)*Theta, Psi1_tm*eta + 2*t*Psi0_tm)
-
-
-def in_Sx(expr):
-    """Substitute m = 3 - 4S and t^2 = S + x into an expression that is even in t."""
-    e = expand(expr.subs(m, 3 - 4*S))
-    assert_even = is_zero(e - e.subs(t, -t))
-    return expand(e.subs(t, sqrt(S + x))), assert_even
-
-
-Psi1 = -(8*S*(3*S + 1) + 4*(4*S**2 + 15*S + 3)*x + 4*(8*S + 9)*x**2 + 16*x**3)
-Psi2 = 4*S**2 + S*(14*S + 17)*x + (4*S**2 + 29*S + 12)*x**2 + (8*S + 15)*x**3 + 4*x**4
-Psi1_Sx, even1 = in_Sx(Psi1_tm)
-Psi0_Sx, even2 = in_Sx(Psi0_tm)
-check("Psi_1 and Psi_0 are even in t", even1 and even2)
-identity("m = 3 - 4S, t^2 = S + x: Psi_1 = -[8S(3S+1) + 4(4S^2+15S+3)x + 4(8S+9)x^2 + 16x^3]", Psi1_Sx, Psi1)
-identity("m = 3 - 4S, t^2 = S + x: Psi_0 = 8S(5S+3) + 4(9+15S-4S^2)x + 4(9-4S)x^2", Psi0_Sx,
-         8*S*(5*S + 3) + 4*(9 + 15*S - 4*S**2)*x + 4*(9 - 4*S)*x**2)
-identity("eta_mid = t(4t^2 + m + 3) = 2t(2t^2 + 3 - 2S)  (m = 3 - 4S)",
-         (t*(4*t**2 + m + 3)).subs(m, 3 - 4*S), 2*t*(2*t**2 + 3 - 2*S))
-identity("2t(2t^2 + 3 - 2S) = 2t(2x + 3)  (S = t^2 - x)",
-         (2*t*(2*t**2 + 3 - 2*S)).subs(S, t**2 - x), 2*t*(2*x + 3))
-identity("Psi_0 + (2x + 3) Psi_1 = -8 Psi_2", Psi0_Sx + (2*x + 3)*Psi1, -8*Psi2)
-eta_mid = 2*t*(2*x + 3)
-both = (Psi + 2*t*(1 + t**2)*Theta).subs(m, 3 - 4*S)
-identity("Psi + 2t(1+t^2) Theta = Psi_1 (eta - eta_mid) - 16 t Psi_2  (m = 3 - 4S, S = t^2 - x)",
-         both.subs(S, t**2 - x), (Psi1*(eta - eta_mid) - 16*t*Psi2).subs(S, t**2 - x))
-check("all coefficients of -Psi_1 and of Psi_2, as polynomials in S and x, are positive",
-      coeffs_positive(-Psi1, (S, x)) and coeffs_positive(Psi2, (S, x)))
-identity("eta - eta_mid = sqrt(16 x (t^4 + (3 - S) t^2 + S)) by (22): the radicand with t^2 = S + x",
-         16*(t**2 - S)*(t**4 + (3 - S)*t**2 + S), (16*x*(t**4 + (3 - S)*t**2 + S)).subs(x, t**2 - S))
+q1, q2 = symbols("q_1 q_2", real=True)
+identity("|4q - 1|^2 - 1 = 8|q|^2 (2 - Re(1/q)) for q = q_1 + i q_2",
+         (4*q1 - 1)**2 + (4*q2)**2 - 1, 8*(q1**2 + q2**2)*(2 - q1/(q1**2 + q2**2)))
+nug = symbols("nu_g", positive=True)
+identity("<N, N> = 1: (1/2) Re(1/q) + 1/(4 nu) = 1 is Re(1/q) = 2 - 1/(2 nu), and then 8|q|^2 (2 - Re(1/q)) = 4|q|^2/nu",
+         (2 - 1/(2*nug))/2 + 1/(4*nug) + I*8*(2 - (2 - 1/(2*nug))), 1 + I*4/nug)
+mu_ = w**-2
+identity("|mu - 1/conj(lambda)|^2 = L^(-2) |lambda - mu|^2",
+         (mu_ - 1/lamb)*(1/mu_ - 1/lam), (lam - mu_)*(lamb - 1/mu_)/L**2)
+identity("|lambda - 1/conj(lambda)|^2 = (L - 1/L)^2", (lam - 1/lamb)*(lamb - 1/lam), (L - 1/L)**2)
+trig_identity("cos(psi + a) cos(psi - a) = cos^2(psi) - sin^2(a)", cos(th + al)*cos(th - al), cos(th)**2 - sin(al)**2, th)
+identity("|mu + e^(2 i phi)|^2 = 2 + 2 cos(2 phi + 2 psi) = 4 cos^2(phi + psi), with u = e^(i phi)",
+         (mu_ + u**2)*(1/mu_ + u**-2), (u*w + 1/(u*w))**2)
+identity("L^(-1) |1 + lambda|^2 = eta + 2 cos(psi)", (1 + lam)*(1 + lamb)/L, etaL + w + 1/w)
+identity("L^(-1) (lambda + v)(lambda + 1/v) = e^(i psi) (lambda + 1/lambda + v + 1/v)  (v = e^(2 i alpha))",
+         (lam + v)*(lam + 1/v)/L, w*(lam + 1/lam + v + 1/v))
+identity("lambda + 1/lambda = eta cos(psi) + i (L - 1/L) sin(psi)", lam + 1/lam, etaL*(w + 1/w)/2 + (L - 1/L)*(w - 1/w)/2)
+identity("(L - 1/L)^2 = eta^2 - 4", (L - 1/L)**2, etaL**2 - 4)
+Wsq = Zf**2 + S*Kt*(2*Zf + Kt + S - 1)
+identity("the left side of (25) is (16/t^2)[Z^2 + S t^2 (2Z + t^2 + S - 1)]",
+         (4*Zf + 2*Kt - 2 + 4*S)**2 + (1 - Kt)/Kt*((4*Zf + 2*Kt)**2 - 4*Kt), 16/Kt*Wsq)
+identity("t^2 (Z - S)^2 - (t^2 - S)[...] = S [(Z - t^2)^2 - t^2 (t^2 - S)(2Z + t^2 + S)], which is 0 by (22)",
+         Kt*(Zf - S)**2 - (Kt - S)*Wsq, S*Rel)
+identity("8 * 8t(t^2 - S) / (64 Z (Z - S)^2/(t (t^2 - S))) = t^2 (t^2 - S)^2/(Z (Z - S)^2), the square of the factor in (20)",
+         8*8*t*(Kt - S)*t*(Kt - S)/(64*Zf*(Zf - S)**2), Kt*(Kt - S)**2/(Zf*(Zf - S)**2))
+Xf = symbols("X_f", positive=True)
+identity("d/dX X(X - S)^2 = (X - S)(3X - S), positive for X > S", sp.diff(Xf*(Xf - S)**2, Xf), (Xf - S)*(3*Xf - S))
 
 # ============================================================== Section 4 ===
-# Rotation coordinates (Section 4.1).  The free symbols are s = sin(pi/n), t,
-# eta, the modulus r and the quantities N_+, N_- of Lemma 4.1.1; S = s^2 is
-# written out.  The relations c^2 = 1 - S and y^2 = 1 - t^2 are used by
-# reduction where stated (rel_identity); the trace relation Theta = 0 and
-# the relations of Lemma 4.1.1 are stated at each check.
+# Rotation coordinates (Section 4.1).  The free symbols are c, s, t, y, Z, r;
+# S = s^2 is written out.  The relations c^2 = 1 - S and y^2 = 1 - t^2 are used
+# by reduction where stated (rel_identity); the relations of Lemma 4.1.1 and
+# (21) are inserted where stated.
 
 
 def modrel(expr, rels):
@@ -556,120 +500,76 @@ def absq(expr):
     return expand(expr*conj(expr))
 
 
-Np, Nm, sig, zz, Zs = symbols("N_+ N_- sigma z Z")      # sigma = sin(theta)
+Np, Nm, sig, zz = symbols("N_+ N_- sigma z")            # sigma = sin(theta)
 Sx = s**2                                   # S = sin^2(pi/n)
 RC = [(c, 1 - Sx), (y, 1 - t**2)]           # c^2 = 1 - S, y^2 = 1 - t^2
-eta0 = eta - 2*t
-E0 = eta0 + 4*Sx*t
-E1 = 4*c*y
-E2 = E0**2 - Sx*E1**2
-delta = (4*Sx - 2*t**2 + eta*t)/8           # (23) [eq:delta]
-Zq = 2*delta - Sx
-etaL = L + 1/L                              # eta in terms of L = e^l
 kapL = L - 1/L                              # kappa_L = 2 sinh(l)
-ap = (Np/r)*(c*eta0 + 2*s*y)/(E0 + s*E1)   # (27) [eq:AB]
-am = (Nm/r)*(c*eta0 - 2*s*y)/(E0 - s*E1)
-bp = (Np/r)*s/(E0 + s*E1)
-bm = (Nm/r)*s/(E0 - s*E1)
-Cq = ap*bm + am*bp
-varpi = Np*Nm/(r**2*E2)
-Theta_S = Theta.subs(m, 3 - 4*Sx)           # the trace relation of Lemma 3.2.4(a) with m = 3 - 4S
 
 section("Lemma 4.1.1 [lem:Npm]")
 trig_identity("1 - cos(theta + alpha) = delta + s sin(theta) for delta = 1 - c cos(theta), c = cos(alpha), s = sin(alpha)",
               1 - cos(th + u), (1 - cos(u)*cos(th)) + sin(u)*sin(th), th)
 trig_identity("1 - cos(theta - alpha) = delta - s sin(theta)",
               1 - cos(th - u), (1 - cos(u)*cos(th)) - sin(u)*sin(th), th)
-identity("N_+^2 = (1 + r^2) p = (delta + s sin(theta))/S for 1 + r^2 = 2 delta/S and p = (delta + s sin(theta))/(2 delta)  [eq:dict, eq:pq]",
-         (2*dl/Sx)*(dl + s*sig)/(2*dl), (dl + s*sig)/Sx)
-identity("N_+ N_- = (1 + r^2) sqrt(pq) = (r^2 - 1)/(2c) by (8) [eq:product]",
-         (1 + r**2)*(r**2 - 1)/(2*c*(1 + r**2)), (r**2 - 1)/(2*c))
+identity("N_+^2 + N_-^2 = 2 delta/S = (Z + S)/S = 1 + r^2 for Z = 2 delta - S = S r^2",
+         (dl + s*sig)/Sx + (dl - s*sig)/Sx + I*(1 + (2*dl - Sx)/Sx), (((2*dl - Sx) + Sx)/Sx)*(1 + I))
+identity("N_+^2 - N_-^2 = 2 sin(theta)/s", (dl + s*sig)/Sx - (dl - s*sig)/Sx, 2*sig/s)
+identity("2c N_+ N_- = 2c (1 + r^2) sqrt(pq) = r^2 - 1 by (8) [eq:product]",
+         2*c*(1 + r**2)*(r**2 - 1)/(2*c*(1 + r**2)), r**2 - 1)
+rel_identity("consistency: N_+^2 N_-^2 = (N_+ N_-)^2, i.e. c^2 delta^2 - S (c^2 sin^2(theta)) = (delta - S)^2 with c^2 sin^2(theta) = Z - delta^2  (c^2 = 1 - S)",
+             c**2*dl**2 - Sx*((2*dl - Sx) - dl**2), (dl - Sx)**2, RC)
+identity("(29) [eq:cosine]: N_+^2 + N_-^2 - 2c N_+ N_- = (1 + r^2) - (r^2 - 1) = 2", (1 + r**2) - (r**2 - 1), 2)
 identity("(N_+ + r N_-)(r^2 - N_-^2) - (N_+ N_- + r)(r N_+ - N_-) = r N_-(r^2 + 1 - N_+^2 - N_-^2): "
          "the two forms of kappa_D in (16) [eq:kappa] agree when N_+^2 + N_-^2 = 1 + r^2",
          (Np + r*Nm)*(r**2 - Nm**2) - (Np*Nm + r)*(r*Np - Nm), r*Nm*(r**2 + 1 - Np**2 - Nm**2))
 
-section("Lemma 4.1.2 [lem:formsclosed]: the eigenvectors in rotation coordinates")
-# z = e^(i phi) and w = e^(i psi) are unimodular; lambda_0 = L^k w with k = +-1.
-for k in (1, -1):
-    lam0 = L**k*w
-    identity("k = %d: the first coordinate of -(1 + lambda_0)(R + lambda_0)^(-1) R N/r is -(N_+/r)(1 + lambda_0)/(e^(i alpha) + lambda_0 e^(-i alpha))" % k,
-             (1 + lam0)*zz*Np/((zz**2 + lam0)*r), (Np/r)*(1 + lam0)/(zz + lam0/zz))
-    identity("k = %d: |e^(i phi) + lambda_0 e^(-i phi)|^2 = L^k (eta + 2 cos(2 phi - psi))  (eta = L + 1/L)" % k,
-             (zz + lam0/zz)*conj(zz + lam0/zz, (zz, w)), L**k*(etaL + zz**2/w + w/zz**2))
-    identity("k = %d: (1 + lambda_0) conj(e^(i phi) + lambda_0 e^(-i phi)) = e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)" % k,
-             (1 + lam0)*conj(zz + lam0/zz, (zz, w)), 1/zz + L**(2*k)*zz + L**k*(w/zz + zz/w))
-    identity("k = %d: L^(-k)[e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)] = eta cos(phi) + 2 cos(phi - psi) + k i kappa_L sin(phi)" % k,
-             L**(-k)*(1/zz + L**(2*k)*zz + L**k*(w/zz + zz/w)),
-             etaL*(zz + 1/zz)/2 + (zz/w + w/zz) + k*I*kapL*(zz - 1/zz)/(2*I))
-# cos(alpha) = c, sin(alpha) = s, cos(psi) = -t, sin(psi) = y:
-rel_identity("eta + 2 cos(2 alpha - psi) = eta + 2((c^2 - s^2)(-t) + 2scy) = E_0 + s E_1  (c^2 = 1 - S)", eta + 2*((c**2 - s**2)*(-t) + 2*s*c*y), E0 + s*E1, RC)
-rel_identity("eta + 2 cos(-2 alpha - psi) = E_0 - s E_1", eta + 2*((c**2 - s**2)*(-t) - 2*s*c*y), E0 - s*E1, RC)
-identity("phi = alpha: eta c + 2(-ct + sy) + i kappa_L s = c eta_0 + 2sy + i kappa_L s, so the first coordinate of e_+ is -(a_+ + i kappa_L b_+)",
-         eta*c + 2*(-c*t + s*y) + I*kapL*s, c*eta0 + 2*s*y + I*kapL*s)
-identity("phi = -alpha: eta c + 2(-ct - sy) - i kappa_L s = c eta_0 - 2sy - i kappa_L s, so the second coordinate of e_+ is -(a_- - i kappa_L b_-)",
-         eta*c + 2*(-c*t - s*y) - I*kapL*s, c*eta0 - 2*s*y - I*kapL*s)
-# The same, as two single identities with w = -t + iy, e^(i alpha) = c + is, lambda = L w, eta = L + 1/L:
-wpsi = -t + I*y
-rel_identity("(e^(i alpha) + lambda e^(-i alpha))(c eta_0 + 2sy + i kappa_L s) = (1 + lambda)(E_0 + s E_1)  (c^2 = 1 - S, y^2 = 1 - t^2)",
-             ((c + I*s) + L*wpsi*(c - I*s))*(c*eta0 + 2*s*y + I*kapL*s).subs(eta, etaL),
-             (1 + L*wpsi)*(E0 + s*E1).subs(eta, etaL), RC)
-rel_identity("(e^(-i alpha) + lambda e^(i alpha))(c eta_0 - 2sy - i kappa_L s) = (1 + lambda)(E_0 - s E_1)",
-             ((c - I*s) + L*wpsi*(c + I*s))*(c*eta0 - 2*s*y - I*kapL*s).subs(eta, etaL),
-             (1 + L*wpsi)*(E0 - s*E1).subs(eta, etaL), RC)
-vp, vm, v3 = symbols("v_+ v_- v_3")
-a_p, a_m, b_p, b_m, ka = symbols("a_+ a_- b_+ b_- kappa")
-e_plus = [-(a_p + I*ka*b_p), -(a_m - I*ka*b_m), -1]
-identity("<v, e_+> = v_+ conj(e_1) + v_- conj(e_2) - v_3 conj(e_3) = -A(v) + i kappa_L B(v) for e_+ = -(a_+ + i kappa_L b_+, a_- - i kappa_L b_-, 1)",
-         vp*conj(e_plus[0]) + vm*conj(e_plus[1]) - v3*conj(e_plus[2]), -(a_p*vp + a_m*vm - v3) + I*ka*(b_p*vp - b_m*vm))
-A1, A2, B1, B2 = symbols("A1 A2 B1 B2")
-identity("|A + i kappa B|^2 - |A - i kappa B|^2 = 4 kappa Im(A conj(B))  (A = A1 + i A2, B = B1 + i B2)",
-         (A1 - ka*B2)**2 + (A2 + ka*B1)**2 - (A1 + ka*B2)**2 - (A2 - ka*B1)**2, 4*ka*(A2*B1 - A1*B2))
+section("Lemma 4.1.2 [lem:polar]")
+rel_identity("(30) [eq:ctsy]: (ct + sy)(ct - sy) = t^2 - S  (c^2 = 1 - S, y^2 = 1 - t^2)", (c*t + s*y)*(c*t - s*y), t**2 - Sx, RC)
+identity("e^(2 i phi) + e^(-2 i psi) = 2 e^(i (phi - psi)) cos(psi + phi), with zz = e^(i phi), w = e^(i psi)",
+         zz**2 + w**-2, zz/w*(zz*w + 1/(zz*w)))
+rel_identity("cos(psi) cos(alpha) - sin(psi) sin(alpha) = -(ct + sy) for cos(psi) = -t, sin(psi) = y", (-t)*c - y*s, -(c*t + s*y), RC)
+# (R + mu)(E e^(i psi)) is proportional to R N: with w = -t + iy the vector (R + mu)^(-1) R N is -(1/2) e^(i psi) E
+wp = -t + I*y
+wm = -t - I*y                               # e^(-i psi)
+rel_identity("first coordinate: N_+ e^(i alpha) = -(1/2) e^(i psi) E_+ (e^(2 i alpha) + e^(-2 i psi)) with E_+ = N_+/(ct + sy)",
+             (c + I*s)*(c*t + s*y), -R(1, 2)*wp*((c + I*s)**2 + wm**2), RC)
+rel_identity("second coordinate: N_- e^(-i alpha) = -(1/2) e^(i psi) E_- (e^(-2 i alpha) + e^(-2 i psi)) with E_- = N_-/(ct - sy)",
+             (c - I*s)*(c*t - s*y), -R(1, 2)*wp*((c - I*s)**2 + wm**2), RC)
+rel_identity("third coordinate: r = -(1/2) e^(i psi) E_3 (1 + e^(-2 i psi)) with E_3 = r/t", t, -R(1, 2)*wp*(1 + wm**2), RC)
 
-section("Lemma 4.1.3 [lem:ids]")
-rel_identity("(c eta_0 + 2sy)^2 + kappa_L^2 S = eta_0 (E_0 + s E_1)  (kappa_L^2 = eta^2 - 4, c^2 = 1 - S, y^2 = 1 - t^2)",
-             (c*eta0 + 2*s*y)**2 + (eta**2 - 4)*Sx, eta0*(E0 + s*E1), RC)
-rel_identity("(c eta_0 - 2sy)^2 + kappa_L^2 S = eta_0 (E_0 - s E_1)",
-             (c*eta0 - 2*s*y)**2 + (eta**2 - 4)*Sx, eta0*(E0 - s*E1), RC)
-rel_identity("hence a_+^2 + kappa_L^2 b_+^2 = (N_+/r)^2 eta_0/(E_0 + s E_1)", ap**2 + (eta**2 - 4)*bp**2, (Np/r)**2*eta0/(E0 + s*E1), RC)
-rel_identity("and a_-^2 + kappa_L^2 b_-^2 = (N_-/r)^2 eta_0/(E_0 - s E_1)", am**2 + (eta**2 - 4)*bm**2, (Nm/r)**2*eta0/(E0 - s*E1), RC)
-identity("so (a) is N_+^2/(E_0 + s E_1) + N_-^2/(E_0 - s E_1) = r^2/eta_0; with N_+-^2 = (delta +- s sin(theta))/S and r^2 = Z/S (part (c)) "
-         "this is 8 S c y eta_0 sin(theta) = 2 delta E_0 eta_0 - Z E_2",
-         ((dl + s*sig)/Sx/(E0 + s*E1) + (dl - s*sig)/Sx/(E0 - s*E1) - (Zs/Sx)/eta0)*Sx*E2*eta0,
-         2*dl*E0*eta0 - Zs*E2 - 8*Sx*c*y*eta0*sig)
-rel_identity("2 delta E_0 eta_0 - Z E_2 = S eta_0 y^2 (eta + 2t) for Z = t eta_0/4, delta = (Z + S)/2  (c^2 = 1 - S, y^2 = 1 - t^2)",
-             2*((t*eta0/4 + Sx)/2)*E0*eta0 - (t*eta0/4)*E2, Sx*eta0*y**2*(eta + 2*t), RC)
-# So (a) is the relation y(eta + 2t) = 8c sin(theta) of Lemma 3.2.5 (the imaginary part of the trace).
-D_a = expand(64*(Zq - delta**2) - (1 - t**2)*(eta + 2*t)**2)
-check("consistency: 64(Z - delta^2) = y^2 (eta + 2t)^2 modulo Theta = 0, with delta from (23), Z = 2 delta - S, y^2 = 1 - t^2; "
-      "by c^2 sin^2(theta) = Z - delta^2 this is the square of y(eta + 2t) = 8c sin(theta)",
-      expand(sp.rem(D_a, Theta_S, eta)) == 0)
-identity("(b) C = a_+ b_- + a_- b_+ = 2sc eta_0 varpi for varpi = N_+ N_-/(r^2 E_2)", Cq, 2*s*c*eta0*varpi)
-identity("(b) a_+ b_- - a_- b_+ = 4 S y varpi", ap*bm - am*bp, 4*Sx*y*varpi)
-identity("(b) b_+ b_- = S varpi", bp*bm, Sx*varpi)
-identity("(c) Z = 2 delta - S = t eta_0/4 by (23)", Zq, t*eta0/4)
-identity("(c) delta = (Z + S)/2", (Zq + Sx)/2, delta)
-identity("(c) r^2 = 2 delta/S - 1 = Z/S and 1 + r^2 = 2 delta/S  [eq:dict]", (2*dl/Sx - 1) + I*(1 + (2*dl - Sx)/Sx), (2*dl - Sx)/Sx + I*2*dl/Sx)
-identity("(c) N_+^2 + N_-^2 = 2 delta/S for N_+-^2 = (delta +- s sin(theta))/S", (dl + s*sig)/Sx + (dl - s*sig)/Sx, 2*dl/Sx)
-identity("(c) N_+ N_- = (r^2 - 1)/(2c) = (delta - S)/(cS) for r^2 = 2 delta/S - 1", ((2*dl/Sx - 1) - 1)/(2*c), (dl - Sx)/(c*Sx))
-identity("(c) c^2 sin^2(theta) = 2 delta - delta^2 - S = Z - delta^2", 2*dl - dl**2 - Sx, (2*dl - Sx) - dl**2)
-rel_identity("consistency of Lemma 4.1.1: N_+^2 N_-^2 = (N_+ N_-)^2, i.e. c^2 delta^2 - S (c^2 sin^2(theta)) = (delta - S)^2 with c^2 sin^2(theta) = Z - delta^2  (c^2 = 1 - S)",
-             c**2*dl**2 - Sx*((2*dl - Sx) - dl**2), (dl - Sx)**2, RC)
+section("Lemma 4.1.3 [lem:formsclosed]")
+# lambda and mu are free here; v = e^(2 i alpha)
+la_, mm = symbols("lambda_f mu_f")
+identity("1 - (v + mu)(1 + lambda)/((v + lambda)(1 + mu)) = (mu - lambda)(v - 1)/((1 + mu)(v + lambda))",
+         1 - (v + mm)*(1 + la_)/((v + la_)*(1 + mm)), (mm - la_)*(v - 1)/((1 + mm)*(v + la_)))
+pp, pm_ = zz + la_/zz, 1/zz + la_*zz        # p_+-, zz = e^(i alpha)
+identity("the ratio of the two differences is -p_-/p_+ with p_+- = e^(+-i alpha) + lambda e^(-+i alpha)",
+         (zz**2 - 1)*(zz**-2 + la_)/((zz**-2 - 1)*(zz**2 + la_)), -pm_/pp)
+identity("(q + 1)/(1 - q) at q = -p_-/p_+ is (p_+ - p_-)/(p_+ + p_-)", (1 - pm_/pp)/(1 + pm_/pp), (pp - pm_)/(pp + pm_))
+identity("(p_+ - p_-)/(p_+ + p_-) = -i (s/c) (lambda - 1)/(lambda + 1), with s = (zz - 1/zz)/(2i), c = (zz + 1/zz)/2",
+         (pp - pm_)/(pp + pm_), -I*((zz - 1/zz)/(2*I))/((zz + 1/zz)/2)*(la_ - 1)/(la_ + 1))
+identity("(lambda - 1)(conj(lambda) + 1) = L (kappa_L + 2 i sin(psi)) for lambda = L e^(i psi)",
+         (lam - 1)*(lamb + 1), L*(kapL + (w - 1/w)))
+identity("|lambda + 1|^2 = L (eta + 2 cos(psi)) = L eta_0", (lam + 1)*(lamb + 1), L*(etaL + w + 1/w))
+kk, et0, kaf = symbols("k eta_0 kappa", positive=True)
+identity("-i (s/c)(kappa_L + 2iy)/eta_0 = (2y - i kappa_L)/k for k = c eta_0/s", -I*s/c*(kaf + 2*I*y)/et0, (2*y - I*kaf)/(c*et0/s))
+v1, v2, v3r, v4, v5, v6 = symbols("v1:7", real=True)
+VP, VM, V3 = v1 + I*v2, v3r + I*v4, v5 + I*v6            # V_+, V_-, v_3
+zp = (2*y - I*kaf)/kk
+Phi_sq = (absq(V3 - (1 + conj(zp))*VP/2 - (1 - conj(zp))*VM/2) - absq(V3 - (1 + zp)*VP/2 - (1 - zp)*VM/2))
+im_ = lambda e: (e - conj(e))/(2*I)
+identity("(34) [eq:Phinormal]: |<v, e_->|^2 - |<v, e_+>|^2 = -(2 kappa_L/k) Im((v_3 - V_+) conj(v_3 - V_-))",
+         Phi_sq, -2*kaf/kk*im_((V3 - VP)*conj(V3 - VM)))
 
 section("Lemma 4.1.4 [lem:xicoords]")
-# z = e^(i phi); R_phi v = (z v_+, v_-/z, v_3); v_+ = v1 + i v2, v_- = v3 + i v4, v_3 = v5 + i v6 with real v_j.
-v1, v2, v3r, v4, v5, v6 = symbols("v1:7", real=True)
-vP, vM, v3c = v1 + I*v2, v3r + I*v4, v5 + I*v6
-Aphi = a_p*zz*vP + a_m*vM/zz - v3c
-Bphi = b_p*zz*vP - b_m*vM/zz
-prod = Aphi*conj(Bphi, (zz,))
-xi1 = b_p*vP*conj(v3c) + b_m*v3c*conj(vM)
-xi2 = (a_p*b_m + a_m*b_p)*vP*conj(vM)
-harm = zz*xi1 - zz**2*xi2
-identity("Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)",
-         (prod - conj(prod, (zz,)))/(2*I), (harm - conj(harm, (zz,)))/(2*I))
+identity("-Im((v_3 - V_+) conj(v_3 - V_-)) = Im(V_+ conj(v_3) + v_3 conj(V_-) - V_+ conj(V_-))",
+         -im_((V3 - VP)*conj(V3 - VM)), im_(VP*conj(V3) + V3*conj(VM) - VP*conj(VM)))
+rotP, rotM = zz*VP, VM/zz                    # R_phi multiplies V_+, V_- by e^(i phi), e^(-i phi)
+harm = zz*(VP*conj(V3) + V3*conj(VM)) - zz**2*VP*conj(VM)
+expr = rotP*conj(V3) + V3*conj(rotM, (zz,)) - rotP*conj(rotM, (zz,))
+identity("under R_phi this becomes Im(e^(i phi)(V_+ conj(v_3) + v_3 conj(V_-)) - e^(2 i phi) V_+ conj(V_-))", expr, harm)
 
 # ============================================================ Section 4.2 ===
-# Independent variables: Lambda and varsigma.  The trace relation (29)
+# Independent variables: Lambda and varsigma.  The trace relation (36)
 # [eq:tracex] is used to express t^2 by them; S = varsigma t^2.
 La, vs = symbols("Lambda varsigma", positive=True)
 xq = La - 4
@@ -683,9 +583,6 @@ Zn = tt*La/4
 dn = (Zn + Sq)/2
 e02 = tt*La**2                             # eta_0^2
 hq = tt*(La + 2)**2                        # h = eta^2
-E0q2 = tt*(La + 4*Sq)**2                   # E_0^2
-E1q2 = 16*cq2*(1 - tt)                     # E_1^2
-E2q = E0q2 - Sq*E1q2
 Tf = symbols("t2")
 
 
@@ -704,49 +601,51 @@ check("as a polynomial in C - 9/10 it has positive coefficients", coeffs_positiv
 check("cos^2(pi/10) = (5 + sqrt5)/8 > 9/10, since 5 > (11/5)^2", is_zero(cos(pi/10)**2 - (5 + sqrt(5))/8) and (5 + R(11, 5))/8 == R(9, 10) and R(11, 5)**2 < 5)
 
 section("Lemma 4.2.1 [lem:trace]")
-m4 = 3 - 4*vs*Tf
-identity("Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2",
-         Tf*(La + 2)**2 - 2*Tf*(La + 2)*(4*Tf + m4 + 3) + (m4 - 3)**2 + 4*Tf*(m4 + 6), Tf*(xq**2 - 8*Tf*(1 - vs)*Tq))
+identity("(35) [eq:Zdict]: Z - t^2 = t^2 x/4, Z + t^2 = t^2 (Lambda + 4)/4 for Z = t^2 Lambda/4",
+         Tf*La/4 - Tf + I*(Tf*La/4 + Tf), Tf*xq/4 + I*Tf*(La + 4)/4)
+identity("(35): Z - S = t^2 (1 - varsigma)(rho + 4)/4 and 2Z + t^2 + S = t^2 T/2",
+         Tf*La/4 - vs*Tf + I*(Tf*La/2 + Tf + vs*Tf), Tf*(1 - vs)*(rho + 4)/4 + I*Tf*Tq/2)
+identity("(35): vartheta = (Z - t^2)/(Z - S)", vth, (Tf*La/4 - Tf)/(Tf*La/4 - vs*Tf))
+identity("(22) in these parameters: (Z - t^2)^2 - t^2 (t^2 - S)(2Z + t^2 + S) = t^4 (x^2 - 8 t^2 (1 - varsigma) T)/16",
+         (Tf*La/4 - Tf)**2 - Tf*(Tf - vs*Tf)*(Tf*La/2 + Tf + vs*Tf), Tf**2*(xq**2 - 8*Tf*(1 - vs)*Tq)/16)
 identity("varsigma rho = rho - x", vs*rho, rho - xq)
 identity("Lambda = rho + 4 - varsigma rho", La, rho + 4 - vs*rho)
 identity("Lambda - 4 varsigma = (1 - varsigma)(rho + 4)", La - 4*vs, (1 - vs)*(rho + 4))
 identity("T + varsigma rho = rho + 6 + 2 varsigma", Tq + vs*rho, rho + 6 + 2*vs)
 identity("8 t^2 = rho x/T", 8*tt, rho*xq/Tq)
-identity("(a) E_2 = t^2 (Lambda - 4 varsigma)^2/(1 - varsigma)", E2q, tt*(La - 4*vs)**2/(1 - vs))
-identity("(b) 8 delta = t^2 (Lambda + 4 varsigma)", 8*dn, tt*(La + 4*vs))
-identity("(c) h = rho x (Lambda + 2)^2/(8T)", hq, rho*xq*(La + 2)**2/(8*Tq))
-check("(c) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)",
+identity("(a) 8 delta = t^2 (Lambda + 4 varsigma)", 8*dn, tt*(La + 4*vs))
+identity("(b) h = rho x (Lambda + 2)^2/(8T)", hq, rho*xq*(La + 2)**2/(8*Tq))
+check("(b) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)",
       R(36, 5)*R(16, 5)**2 == R(73728, 1000) and 8*(R(36, 5) + 2) == R(736, 10))
 
 section("Lemma 4.2.2 [lem:constants]")
 jq = vs*rho**2/(Tq*(rho + 4))
-identity("j = 2 S t^2/(Z - S)", jq, 2*Sq*tt/(Zn - Sq))
-identity("Z - S = t^2 (1 - varsigma)(rho + 4)/4", Zn - Sq, tt*(1 - vs)*(rho + 4)/4)
-identity("G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)", e02*(1 - Sq/Zn)/E2q, La/(rho + 4))
-identity("c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64", Zn - dn**2, (1 - tt)*tt*(La + 4)**2/64)
-identity("the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2",
-         dn*(E0q2 + Sq*E1q2) - Sq*(1 - tt)*tt*(La + 4)*(La + 4*Sq), E2q*(Zn - Sq + 2*Sq*tt)/2)
-Zf, Lf, tf2, Sf2 = symbols("Z_f L_f t2_f S_f2")
-E2f = tf2*(Lf + 4*Sf2)**2 - 16*Sf2*(1 - Sf2)*(1 - tf2)
-E0f = tf2*(Lf + 4*Sf2)**2
-identity("the same for independent Lambda, t, S (the trace relation is not needed): the difference is t^2 (Lambda + 4S)/4 times the expression displayed",
-         ((tf2*Lf/4 + Sf2)/2*(2*E0f - E2f) - Sf2*(1 - tf2)*tf2*(Lf + 4)*(Lf + 4*Sf2)) - E2f*(tf2*Lf/4 - Sf2 + 2*Sf2*tf2)/2,
-         tf2*(Lf + 4*Sf2)/4*((tf2*Lf + 4*Sf2)*(Lf + 4*Sf2) - E2f - 4*Sf2*(1 - tf2)*(Lf + 4)))
-identity("and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4)) = 0",
-         (tf2*Lf + 4*Sf2)*(Lf + 4*Sf2) - E2f - 4*Sf2*(1 - tf2)*(Lf + 4), 0)
-rv = symbols("rho_v", positive=True)
-xv, Tv = (1 - vs)*rv, (1 - vs)*rv + 6 + 2*vs
-identity("T(rho + 4) + varsigma rho^2 = rho T_1 + 4T with T_1 = T + varsigma rho = rho + 6 + 2 varsigma",
-         Tv*(rv + 4) + vs*rv**2 + I*(Tv + vs*rv), rv*(rv + 6 + 2*vs) + 4*Tv + I*(rv + 6 + 2*vs))
-T1v = rv + 6 + 2*vs
-identity("the difference of the two sides divided by 8 varsigma rho^2 T is the displayed expression",
-         ((8*Tv - vs*rv*xv)*(rv*T1v + 4*Tv)**2 - 8*Tv*(rv*T1v + 4*Tv - vs*rv**2)**2 - vs*rv**2*(8*Tv - rv*xv)*T1v**2)/(8*vs*rv**2*Tv),
-         2*(rv*T1v + 4*Tv) - vs*rv**2 - (1 - vs)*(rv*T1v + 2*Tv) - T1v**2)
-identity("which equals (1 + varsigma) rho T_1 + (6 + 2 varsigma) T - varsigma rho^2 - T_1^2 = 0",
-         2*(rv*T1v + 4*Tv) - vs*rv**2 - (1 - vs)*(rv*T1v + 2*Tv) - T1v**2 + I*((1 + vs)*rv*T1v + (6 + 2*vs)*Tv - vs*rv**2 - T1v**2), 0)
-identity("(8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2",
-         (8*Tv - vs*rv*xv)*(Tv*(rv + 4) + vs*rv**2)**2 - 8*Tv**3*(rv + 4)**2, vs*rv**2*(8*Tv - rv*xv)*(Tv + vs*rv)**2)
-identity("c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2",
+identity("(38) [eq:jforms]: 2 S t^2/(Z - S) = varsigma rho^2/(T(rho + 4)) = j", 2*Sq*tt/(Zn - Sq), jq)
+identity("(38): 2 S t^2/(Z - t^2) = varsigma rho/T", 2*Sq*tt/(Zn - tt), vs*rho/Tq)
+Zc = symbols("Z_c", positive=True)
+k0c = t**2 + Sx - 2*Sx*t**2
+rel_identity("(ct - sy)^2 = (t^2 + S - 2St^2) - 2csty  (c^2 = 1 - S, y^2 = 1 - t^2)", (c*t - s*y)**2, k0c - 2*c*s*t*y, RC)
+rel_identity("(ct + sy)^2 = (t^2 + S - 2St^2) + 2csty", (c*t + s*y)**2, k0c + 2*c*s*t*y, RC)
+sumN, difN = (Zc + Sx)/Sx, y*(Zc + t**2)/(s*c*t)       # N_+^2 + N_-^2 and N_+^2 - N_-^2, by Lemma 4.1.1 and (21)
+identity("N_+^2 - N_-^2 = 2 sin(theta)/s = y(Z + t^2)/(sct) by 2ct sin(theta) = y(Z + t^2)", 2*(y*(Zc + t**2)/(2*c*t))/s, difN)
+mp2 = (sumN + difN)/2*(k0c - 2*c*s*t*y)                # m_+^2 = N_+^2 (ct - sy)^2
+mm2 = (sumN - difN)/2*(k0c + 2*c*s*t*y)                # m_-^2 = N_-^2 (ct + sy)^2
+rel_identity("S(m_+^2 + m_-^2) = (Z + S)(t^2 + S - 2St^2) - 2S(1 - t^2)(Z + t^2)", Sx*(mp2 + mm2), (Zc + Sx)*k0c - 2*Sx*(1 - t**2)*(Zc + t**2), RC)
+identity("(Z + S)(t^2 + S - 2St^2) - 2S(1 - t^2)(Z + t^2) = (t^2 - S)(Z - S + 2St^2)",
+         (Zc + Sx)*k0c - 2*Sx*(1 - t**2)*(Zc + t**2), (t**2 - Sx)*(Zc - Sx + 2*Sx*t**2))
+rel_identity("(sct/y)(m_-^2 - m_+^2) = 2(1 - S)t^2 (Z + S) - (Z + t^2)(t^2 + S - 2St^2)", s*c*t/y*(mm2 - mp2), 2*(1 - Sx)*t**2*(Zc + Sx) - (Zc + t**2)*k0c, RC)
+identity("2(1 - S)t^2 (Z + S) - (Z + t^2)(t^2 + S - 2St^2) = (t^2 - S)(Z - t^2 + 2St^2)",
+         2*(1 - Sx)*t**2*(Zc + Sx) - (Zc + t**2)*k0c, (t**2 - Sx)*(Zc - t**2 + 2*Sx*t**2))
+NN2 = (Zc - Sx)/(c*Sx)                                 # 2 N_+ N_-
+identity("cosh(2 beta_0) = (t^2 - S)(Z - S + 2St^2)/(S * 2N_+N_- (t^2 - S)) = c(1 + 2St^2/(Z - S))",
+         (Zc - Sx + 2*Sx*t**2)/(Sx*NN2), c*(1 + 2*Sx*t**2/(Zc - Sx)))
+identity("sinh(2 beta_0) = y(Z - t^2 + 2St^2)/(sct * 2N_+N_-) = sy(Z - t^2 + 2St^2)/(t(Z - S))",
+         y*(Zc - t**2 + 2*Sx*t**2)/(s*c*t*NN2), s*y*(Zc - t**2 + 2*Sx*t**2)/(t*(Zc - Sx)))
+identity("G = E_3^2 (t^2 - S)/(2N_+N_-) = cZ(t^2 - S)/(t^2 (Z - S)) for E_3^2 = Z/(St^2)",
+         Zc/(Sx*t**2)*(t**2 - Sx)/NN2, c*Zc*(t**2 - Sx)/(t**2*(Zc - Sx)))
+identity("G/c = Z(t^2 - S)/(t^2 (Z - S)) = Lambda/(rho + 4)", Zn*(tt - Sq)/(tt*(Zn - Sq)), La/(rho + 4))
+identity("(Z - t^2 + 2St^2)/(Z - S) = vartheta (1 + varsigma rho/T)", (Zn - tt + 2*Sq*tt)/(Zn - Sq), vth*(1 + vs*rho/Tq))
+identity("consistency: c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2",
          cq2*(1 + jq)**2 - 1, vs*(1 - tt)*vth**2*(1 + vs*rho/Tq)**2)
 Mq, sq, rq = symbols("delta_q s_q r_q", positive=True)
 stq, cqq = symbols("sin_theta c_q", positive=True)
@@ -754,12 +653,18 @@ r2q = 2*Mq/sq**2 - 1
 lhsq = (rq**2 - 1)*(2*stq/sq) - 4*rq*(r2q - 1)/(2*cqq)
 identity("(r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)",
          lhsq.subs(Mq, sq**2*(rq**2 + 1)/2), -(2*(rq**2 - 1)/(cqq*sq))*(rq*sq - cqq*stq))
-identity("the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
-         (Zn - Sq)*8/(4*(La + 4)*tt)*vth*(1 + vs*rho/Tq), xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
+identity("the product: s(Z - S)/(4c^2 sin(theta)) * sinh(2 beta_0) = S(Z - t^2 + 2St^2)/(2c(Z + t^2)) for sin(theta) = y(Z + t^2)/(2ct)",
+         s*(Zc - Sx)/(4*c**2*(y*(Zc + t**2)/(2*c*t)))*(s*y*(Zc - t**2 + 2*Sx*t**2)/(t*(Zc - Sx))), Sx*(Zc - t**2 + 2*Sx*t**2)/(2*c*(Zc + t**2)))
+identity("(Z - t^2 + 2St^2)/(Z + t^2) = x (rho + 6 + 2 varsigma)/((Lambda + 4) T)",
+         (Zn - tt + 2*Sq*tt)/(Zn + tt), xq*(rho + 6 + 2*vs)/((La + 4)*Tq))
 identity("c^2 j kappa_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)",
          jq*xq*(rho + 4)/(16*(La + 4))*(1 - vs)*(rho + 6 + 2*vs)/Tq, Sq*xq*(rho + 6 + 2*vs)/(2*(La + 4)*Tq))
 identity("(1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 ",
          (1 - vs)*(rho + 6 + 2*vs) + I*(Tq - (xq + (1 - vs)*(6 + 2*vs))), xq + (1 - vs)*(6 + 2*vs) + I*(6*vs + 2*vs**2))
+
+section("Remark 4.2.3 [rem:meaning]")
+identity("j = 2St^2/(Z - S) = 2t^2/(r^2 - 1) for Z = S r^2", 2*Sx*t**2/(Sx*r**2 - Sx), 2*t**2/(r**2 - 1))
+identity("(N_+^2 + N_-^2)/(2N_+N_-) = c(1 + r^2)/(r^2 - 1) = c(1 + 2/(r^2 - 1))", c*(1 + r**2)/(r**2 - 1), c*(1 + 2/(r**2 - 1)))
 
 section("Lemma 4.3.1 [lem:slices]")
 Xs, Ys = symbols("X Y", real=True)
@@ -770,31 +675,33 @@ identity("(b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - 
 identity("(b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)", L**4 - 1 + I*(L**2 + L**-2), L**2*kapL*etaL + I*(etaL**2 - 2))
 identity("(b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta", Yc_L + I*2*kapL*L**2/(L**4 - 1), (etaL - 2/etaL) + I*2/etaL)
 identity("(b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta", (etaL - 2/etaL) - 2/etaL + I*((etaL - 2/etaL) + 2/etaL), kapL**2/etaL + I*etaL)
-identity("(c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)",
-         absq(a_p - (Xs - I*Ys)*b_p) + absq(a_m + (Xs - I*Ys)*b_m) - 1, (a_p**2 + a_m**2 - 1) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m))
-identity("(c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)",
-         (-ka**2*(b_p**2 + b_m**2)) + (Xs**2 + Ys**2)*(b_p**2 + b_m**2) - 2*Xs*(a_p*b_p - a_m*b_m), (b_p**2 + b_m**2)*(Xs**2 + Ys**2 - ka**2) - 2*Xs*(a_p*b_p - a_m*b_m))
-identity("(31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B",
-         (-(A1 + I*A2) - I*ka*(B1 + I*B2))/(-(A1 + I*A2) + I*ka*(B1 + I*B2)), ((A1 + I*A2)/(B1 + I*B2) + I*ka)/((A1 + I*A2)/(B1 + I*B2) - I*ka))
+GG, be = symbols("G_c e2b", positive=True)              # be = e^(2 beta_0)
+dd, ee = symbols("d_s epsilon_s", real=True)
+zs = dd - I*ee
+identity("(c) the norm of the polar vector: (E_3^2/4)(|1 + zeta|^2/E_+^2 + |1 - zeta|^2/E_-^2) - 1 = G((1 + |zeta|^2) cosh(2 beta_0) + 2d sinh(2 beta_0)) - 1 "
+         "with E_3^2/E_+-^2 = 2G e^(+-2 beta_0)",
+         (2*GG*be*absq(1 + zs) + 2*GG/be*absq(1 - zs))/4 - 1, GG*((1 + dd**2 + ee**2)*(be + 1/be)/2 + 2*dd*(be - 1/be)/2) - 1)
+Vp_, Vm_, v3_, zz1 = symbols("V_p V_m v_3 zeta_1")
+zv = (2*v3_ - Vp_ - Vm_)/(Vp_ - Vm_)
+identity("(a) v_3 - (1 + zeta_1)V_+/2 - (1 - zeta_1)V_-/2 = (V_+ - V_-)(zeta(v) - zeta_1)/2",
+         v3_ - (1 + zz1)*Vp_/2 - (1 - zz1)*Vm_/2, (Vp_ - Vm_)*(zv - zz1)/2)
+identity("(a) 2y - k zeta_+ = i kappa_L", 2*y - kk*zp, I*kaf)
+identity("(41) [eq:wmeaning]: (zeta - zeta_-)/(zeta - zeta_+) = (w + i kappa_L)/(w - i kappa_L) for zeta = (2y - w)/k",
+         ((2*y - w)/kk - conj(zp))/((2*y - w)/kk - zp), (w + I*kaf)/(w - I*kaf))
+identity("(40) [eq:line]: zeta(v) = zeta is V_+(1 + zeta) + V_-(1 - zeta) = 2v_3", Vp_*(1 + zv) + Vm_*(1 - zv), 2*v3_)
 
 section("Section 4.3.1 [ssec:normslice]")
-kq = symbols("k_q", positive=True)
-identity("(k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]",
-         2*((kq + 2*y - w)*b_p*vp + (kq - 2*y + w)*b_m*vm),
-         (2*kq*b_p*vp)*(1 + (2*y - w)/kq) + (2*kq*b_m*vm)*(1 - (2*y - w)/kq))
-identity("a_+ = (k + 2y) b_+ for k = c eta_0/s", ap, (c*eta0/s + 2*y)*bp)
-identity("a_- = (k - 2y) b_-", am, (c*eta0/s - 2*y)*bm)
 hh = symbols("h", positive=True)
-check("(36) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3", is_zero(6*(1 - t**2) + R(12, 4) - (9 - 6*t**2)))
-identity("(35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h",
+check("(45) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3", is_zero(6*(1 - t**2) + R(12, 4) - (9 - 6*t**2)))
+identity("(44) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h",
          R(3, 2)*(4*(1 - t**2) + hh - 4 + 4/hh) + 12/hh, R(3, 2)*hh + 18/hh - 6*t**2)
-identity("(37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)",
+identity("(46) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)",
          6*(1 - t**2) + R(5, 8)*(hh - 4 + 4/hh) + 12/hh, R(7, 2) - 6*t**2 + R(5, 8)*hh + R(29, 2)/hh)
 
 section("Lemma 4.4.1 [lem:key]")
 tL = hh/(La + 2)**2                         # t^2 in terms of h and Lambda
 Om0 = R(3, 2)*hh + 18/hh - 6*tL - tL*La**2
-identity("(38) [eq:Om0]", Om0, hh*La*(La + 12)/(2*(La + 2)**2) + 18/hh)
+identity("(47) [eq:Om0]", Om0, hh*La*(La + 12)/(2*(La + 2)**2) + 18/hh)
 qq = (La + 2)*(La - 4)
 identity("4 rho Lambda/(rho + 4) at rho = 8h/q is 8 Lambda h/(2h + q)", 4*(8*hh/qq)*La/(8*hh/qq + 4), 8*La*hh/(2*hh + qq))
 identity("(1 - varsigma) T = (1 - varsigma)(Lambda + 4 - 2(1 - varsigma))", (1 - vs)*Tq, (1 - vs)*(La + 4 - 2*(1 - vs)))
@@ -820,7 +727,7 @@ check("at Lambda = 4 these are < 5/2 and = 5/2", R(32, 36) + R(9, 8) < R(5, 2) a
 
 section("Proposition 4.4.2 [prop:nustar]")
 Wq = symbols("W", positive=True)            # |2y - w|^2
-identity("(39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S",
+identity("(48) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S",
          cq2*La/(rho + 4)*(1 + Wq*Sq/(cq2*e02)), La/(rho + 4)*(1 + vs*(Wq - e02)/La**2))
 o1, ep1 = symbols("omega_0 kappa_1", positive=True)
 nst = (La + vs*o1)/(rho + 4)
@@ -861,7 +768,7 @@ identity("e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d e
 
 section("Lemma 4.5.3 [lem:reduce]")
 hs = R(7, 2) + R(29, 2)/hh + hh*(R(5, 8) - (La**2 + 6)/(La + 2)**2)
-identity("7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (41) for t^2 = h/(Lambda + 2)^2",
+identity("7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (50) for t^2 = h/(Lambda + 2)^2",
          R(7, 2) - 6*tL + R(5, 8)*hh + R(29, 2)/hh - tL*La**2, hs)
 identity("1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho", 1 - La/(rho + 4) + I*La/(rho + 4), vs*vth + I*vth*La/rho)
 check("6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32",

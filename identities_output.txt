@@ -28,16 +28,16 @@ Lemma 2.2.6 [lem:numbers]
   ok   (3 sqrt5)^2 = 45 < 49, so 3 sqrt5 < 7 and (sqrt5 - 1)/4 < 1/3
 
 Proposition 2.2.7 [prop:WB]
-  ok   G_c(c-y) = s^6(9s^2-1) + 2cs^2(12c^4-33c^2+20) y + c^2(16c^4-104c^2+85) y^2 + 64c^3 y^3
+  ok   G_c(c - eps_c) = s^6(9s^2-1) + 2cs^2(12c^4-33c^2+20) eps_c + c^2(16c^4-104c^2+85) eps_c^2 + 64c^3 eps_c^3
   ok   12*C**2 - 33*C + 20: vertex at C = 11/8 > 8/9, so it decreases on [0, 8/9]; value 4/27 at C = 8/9
   ok   16*C**2 - 104*C + 85: vertex at C = 13/4 > 8/9, so it decreases on [0, 8/9]; value 421/81 at C = 8/9
   ok   9s^2 - 1 = 8 - 9c^2, so 9s^2 > 1 iff c^2 < 8/9  (s^2 = 1 - c^2)
 
 Lemma 2.2.9 [lem:6164]
-  ok   G_c(61/(64c)) = -(1-c^2) U(c^2)/512
-  ok   U(61/64) = 333/512
-  ok   U'(x) = 1536x^2 + 8576x - 9022, and U''(x) = 3072x + 8576 > 0 for x > 0
-  ok   U'(61/64) = 4379/8 > 0
+  ok   G_c(61/(64c)) = -(1-c^2) G_aux(c^2)/512
+  ok   G_aux(61/64) = 333/512
+  ok   G_aux'(x) = 1536x^2 + 8576x - 9022, and G_aux''(x) = 3072x + 8576 > 0 for x > 0
+  ok   G_aux'(61/64) = 4379/8 > 0
 
 Proposition 2.2.10 [prop:limit] and the remark after it
   ok   G_1(x) = (1-x)^2 (61-64x)
@@ -127,106 +127,80 @@ Supplement, Lemma 2.1 [lem:C0] and Proposition 2.2 [prop:endpoint]
 Lemma 2.3.7 [lem:cone]
   ok   (sqrt p + sqrt q)^2 - r^2 (sqrt p - sqrt q)^2 = (1 + r^2) 2 sqrt(pq) - (r^2 - 1) when p + q = 1; by (8) this is (r^2 - 1)(1/c - 1) > 0
 
-Proposition 3.2.2 [prop:W1meaning]
-  ok   (21) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)
-
-Lemma 3.2.3 [lem:qq]
-  ok   (zeta + 1)(zeta + v)(zeta + 1/v) = zeta^3 + m zeta^2 + m zeta + 1 with m = 1 + v + 1/v, v = e^(2 i alpha)
-  ok   2 lambda (lambda - 1/conj(lambda)) (lambda - conj(lambda)/lambda) = 2(lambda^3 + 1 - |lambda|^2 - lambda^2/conj(lambda))
-  ok   2(lambda^3 + 1 - e^(2l) - e^(l + 3 i psi)) - Pi_0 = Pi_1
-  ok   Pi_0 has the coefficient list (1, mL, mL^2, L^3) in powers of e^(i psi)
-  ok   Pi_1 has the coefficient list (1 - 2L^2, -mL, -mL^2, L^3 - 2L) in powers of e^(i psi)
-
-Lemma 3.2.4 [lem:Tpsi]
+Lemma 3.2.2 [lem:spectral]
   ok   tau = lambda + 1/conj(lambda) + conj(lambda)/lambda = eta e^(i psi) + e^(-2 i psi)
   ok   cos(2 psi) = 2t^2 - 1 for t = -cos(psi)
-  ok   cos(3 psi) = -4t^3 + 3t for t = -cos(psi)
-  ok   |tau|^2 = (eta w + w^-2)(eta/w + w^2) = eta^2 + eta (w^3 + w^-3) + 1
-  ok   |tau|^2 + 2(m+6) Re tau + (m+6)^2 - 16(m+1) = Theta(eta, t)
-  ok   64c^2 = 16(m+1) for m = 4c^2 - 1
-  ok   |sum b_j w^j|^2 = sum b_j^2 + sum_k (w^k + w^-k) sum_j b_j b_(j+k) for real b_j, |w| = 1
-  ok   (eta - 2t) Theta - 4 Psi = eta^3 - 2mt eta^2 + (m^2 + 4mt^2 - 2m - 3) eta - 2t(m^2 + 6m + 36t^2 - 27)
-  ok   L^3 ((eta - 2t) Theta - 4 Psi) = (L^6 + 1) - 2mt(L^5 + L) + (m^2 + 4mt^2 - 2m)(L^4 + L^2) - 2t(m^2 + 8m + 36t^2 - 27) L^3
-  ok   |Pi_0|^2 = L^3 ((eta - 2t) Theta - 4 Psi) + 16 t (m + 4t^2 - 3) L^3
-  ok   |Pi_1|^2 = L^3 ((eta - 2t) Theta - 4 Psi) + 4 t (m + 4t^2 - 3) L (L^2 + 1)^2
-  ok   cosh^2(l) = (L^2 + 1)^2/(4L^2), so cosh^2(l) 16 t (m+4t^2-3) L^3 = 4 t (m+4t^2-3) L (L^2+1)^2
-  ok   Lemma 3.2.4(b): cosh^2(l) |Pi_0|^2 - |Pi_1|^2 = e^(3l) sinh^2(l) ((eta - 2t) Theta - 4 Psi)
-
-Lemma 3.2.5 [lem:spectral]
-  ok   Theta = Theta_2 + (eta - 2)(eta + 2 - 2t(4t^2 + m + 3))
-  ok   d Theta_2/dm = 2(m - 3 - 2t(1 - t))
-  ok   Theta_2 = 4(1 - t)^2 (1 - 4t) at m = 3
-  ok   for t <= 1/4 and m < 3: 2t(4t^2 + m + 3) < (1/2)(1/4 + 6) = 25/8 < 4 < eta + 2
   ok   Im tau = eta sin(psi) - sin(2 psi) = sin(psi)(eta - 2 cos(psi)) for tau = eta e^(i psi) + e^(-2 i psi)
-  ok   at psi = pi: tau = -eta + 1; with tau = -5 - 4c^2 - 8c this is eta = 6 + 8c + 4c^2 = 4(1+c)^2 + 2
-  ok   t^2 (4t^2 + m + 3)^2 - (m - 3)^2 - 4t^2 (m + 6) = (m + 4t^2 - 3)(m t^2 - m + 4t^4 + 9t^2 + 3)
-  ok   with m = 3 - 4S this is 16(t^2 - S)(t^4 + (3 - S)t^2 + S), the radicand of (22)
-  ok   the roots of Theta(., t) are eta = t(4t^2 + m + 3) -+ sqrt(radicand)
-  ok   t^2 = S, m = 3 - 4S: t(4t^2 + m + 3) = 6t
-  ok   at theta = pi (t = 1, m = 4c^2 - 1): t(4t^2 + m + 3) = 6 + 4c^2
-  ok   at theta = pi (t = 1, S = 1 - c^2): the radicand is 64c^2 = (8c)^2
-  ok   Re tau: -6 - m + 8c cos(theta) = -1 + 4S - 8 delta (m = 3 - 4S, c cos(theta) = 1 - delta)
-  ok   -eta t + 2t^2 - 1 = -1 + 4S - 8 delta is 8 delta = 4S - 2t^2 + eta t
-  ok   c^2 sin^2(theta) = c^2 - (c cos(theta))^2 = 2 delta - delta^2 - S (c^2 = 1 - S, c cos(theta) = 1 - delta)
+  ok   Re tau: -5 - 4c^2 + 8c cos(theta) = -1 + 4S - 8 delta = -1 - 4Z (c^2 = 1 - S, c cos(theta) = 1 - delta, Z = 2 delta - S)
+  ok   -eta t + 2t^2 - 1 = -1 - 4Z is 4Z = t(eta - 2t), that is, eta = (4Z + 2t^2)/t
+  ok   t(eta + 2t)/4 = Z + t^2
+  ok   c^2 sin^2(theta) = c^2 - (c cos(theta))^2 = 2 delta - delta^2 - S = Z - delta^2 (c^2 = 1 - S, c cos(theta) = 1 - delta)
+  ok   4t^2 (Z - delta^2) = t^2 (4Z - (Z + S)^2) for 2 delta = Z + S
+  ok   t^2 (4Z - (Z+S)^2) = (1 - t^2)(Z + t^2)^2 is (Z + t^2)^2 - 4t^2 Z = t^2 [(Z + t^2)^2 - (Z + S)^2]
+  ok   the two sides of this are (Z - t^2)^2 and t^2 (t^2 - S)(2Z + t^2 + S), which is (22) [eq:tracerel]
+  ok   (22) with Z = z t^2, S = varsigma t^2, divided by t^4: (z - 1)^2 = (1 - varsigma)(2z + 1 + varsigma) t^2
+  ok   eta = 2t(2z + 1) for Z = z t^2
+  ok   (1 - varsigma)(2z + 1 + varsigma) = (1 - z)(1 + 3z) + (z - varsigma)(3z + varsigma)
+  ok   (1 - z)(2z + 1)^2 = 1 + 3z - 4z^3
+  ok   2z + 1 - (1 - varsigma)(2z + 1 + varsigma) = varsigma (2z + varsigma) > 0
+  ok   (2z + 1)^(-2) = 1/16 and (z - 1)^2/(2z + 1) = 1/16 at z = 3/2
+  ok   the derivative of (z - 1)^2/(2z + 1) is 2(z - 1)(z + 2)/(2z + 1)^2, positive for z > 1
+
+Proposition 3.2.3 [prop:W1meaning]
+  ok   (24) [eq:par]: Phi(v_0 + c_N N) + Phi(-v_0 + c_N N) = 2 Phi(v_0) + 2 |c_N|^2 Phi(N)
+
+Lemma 3.2.4 [lem:qq]
+  ok   det(z - g) = det(z + R)(1 - F(z)) as polynomials in z (full 3 x 3 determinant)
+  ok   <e(z), e(1/conj z)> = z <(R + z)^(-2) R N, N> = -z F'(z)/2, coordinate by coordinate
+  ok   the coordinates of e(z) and e(1/conj z): z_j d_j/(d_j + z) conj(d_j/(d_j + 1/conj z)) = z d_j/(d_j + z)^2 for |d_j| = 1
 
 Theorem 3.2.1 [thm:W1]
-  ok   Psi + 2t(1 + t^2) Theta = Psi_1 eta + 2t Psi_0, Psi_1 = 3 - m - 3(m+1)t^2 - 4(m+6)t^4 - 16t^6, Psi_0 = m^2 - 3m + (m^2-3m+36)t^2 + 4(m+6)t^4
-  ok   Psi_1 and Psi_0 are even in t
-  ok   m = 3 - 4S, t^2 = S + x: Psi_1 = -[8S(3S+1) + 4(4S^2+15S+3)x + 4(8S+9)x^2 + 16x^3]
-  ok   m = 3 - 4S, t^2 = S + x: Psi_0 = 8S(5S+3) + 4(9+15S-4S^2)x + 4(9-4S)x^2
-  ok   eta_mid = t(4t^2 + m + 3) = 2t(2t^2 + 3 - 2S)  (m = 3 - 4S)
-  ok   2t(2t^2 + 3 - 2S) = 2t(2x + 3)  (S = t^2 - x)
-  ok   Psi_0 + (2x + 3) Psi_1 = -8 Psi_2
-  ok   Psi + 2t(1+t^2) Theta = Psi_1 (eta - eta_mid) - 16 t Psi_2  (m = 3 - 4S, S = t^2 - x)
-  ok   all coefficients of -Psi_1 and of Psi_2, as polynomials in S and x, are positive
-  ok   eta - eta_mid = sqrt(16 x (t^4 + (3 - S) t^2 + S)) by (22): the radicand with t^2 = S + x
+  ok   |4q - 1|^2 - 1 = 8|q|^2 (2 - Re(1/q)) for q = q_1 + i q_2
+  ok   <N, N> = 1: (1/2) Re(1/q) + 1/(4 nu) = 1 is Re(1/q) = 2 - 1/(2 nu), and then 8|q|^2 (2 - Re(1/q)) = 4|q|^2/nu
+  ok   |mu - 1/conj(lambda)|^2 = L^(-2) |lambda - mu|^2
+  ok   |lambda - 1/conj(lambda)|^2 = (L - 1/L)^2
+  ok   cos(psi + a) cos(psi - a) = cos^2(psi) - sin^2(a)
+  ok   |mu + e^(2 i phi)|^2 = 2 + 2 cos(2 phi + 2 psi) = 4 cos^2(phi + psi), with u = e^(i phi)
+  ok   L^(-1) |1 + lambda|^2 = eta + 2 cos(psi)
+  ok   L^(-1) (lambda + v)(lambda + 1/v) = e^(i psi) (lambda + 1/lambda + v + 1/v)  (v = e^(2 i alpha))
+  ok   lambda + 1/lambda = eta cos(psi) + i (L - 1/L) sin(psi)
+  ok   (L - 1/L)^2 = eta^2 - 4
+  ok   the left side of (25) is (16/t^2)[Z^2 + S t^2 (2Z + t^2 + S - 1)]
+  ok   t^2 (Z - S)^2 - (t^2 - S)[...] = S [(Z - t^2)^2 - t^2 (t^2 - S)(2Z + t^2 + S)], which is 0 by (22)
+  ok   8 * 8t(t^2 - S) / (64 Z (Z - S)^2/(t (t^2 - S))) = t^2 (t^2 - S)^2/(Z (Z - S)^2), the square of the factor in (20)
+  ok   d/dX X(X - S)^2 = (X - S)(3X - S), positive for X > S
 
 Lemma 4.1.1 [lem:Npm]
   ok   1 - cos(theta + alpha) = delta + s sin(theta) for delta = 1 - c cos(theta), c = cos(alpha), s = sin(alpha)
   ok   1 - cos(theta - alpha) = delta - s sin(theta)
-  ok   N_+^2 = (1 + r^2) p = (delta + s sin(theta))/S for 1 + r^2 = 2 delta/S and p = (delta + s sin(theta))/(2 delta)  [eq:dict, eq:pq]
-  ok   N_+ N_- = (1 + r^2) sqrt(pq) = (r^2 - 1)/(2c) by (8) [eq:product]
+  ok   N_+^2 + N_-^2 = 2 delta/S = (Z + S)/S = 1 + r^2 for Z = 2 delta - S = S r^2
+  ok   N_+^2 - N_-^2 = 2 sin(theta)/s
+  ok   2c N_+ N_- = 2c (1 + r^2) sqrt(pq) = r^2 - 1 by (8) [eq:product]
+  ok   consistency: N_+^2 N_-^2 = (N_+ N_-)^2, i.e. c^2 delta^2 - S (c^2 sin^2(theta)) = (delta - S)^2 with c^2 sin^2(theta) = Z - delta^2  (c^2 = 1 - S)
+  ok   (29) [eq:cosine]: N_+^2 + N_-^2 - 2c N_+ N_- = (1 + r^2) - (r^2 - 1) = 2
   ok   (N_+ + r N_-)(r^2 - N_-^2) - (N_+ N_- + r)(r N_+ - N_-) = r N_-(r^2 + 1 - N_+^2 - N_-^2): the two forms of kappa_D in (16) [eq:kappa] agree when N_+^2 + N_-^2 = 1 + r^2
 
-Lemma 4.1.2 [lem:formsclosed]: the eigenvectors in rotation coordinates
-  ok   k = 1: the first coordinate of -(1 + lambda_0)(R + lambda_0)^(-1) R N/r is -(N_+/r)(1 + lambda_0)/(e^(i alpha) + lambda_0 e^(-i alpha))
-  ok   k = 1: |e^(i phi) + lambda_0 e^(-i phi)|^2 = L^k (eta + 2 cos(2 phi - psi))  (eta = L + 1/L)
-  ok   k = 1: (1 + lambda_0) conj(e^(i phi) + lambda_0 e^(-i phi)) = e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)
-  ok   k = 1: L^(-k)[e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)] = eta cos(phi) + 2 cos(phi - psi) + k i kappa_L sin(phi)
-  ok   k = -1: the first coordinate of -(1 + lambda_0)(R + lambda_0)^(-1) R N/r is -(N_+/r)(1 + lambda_0)/(e^(i alpha) + lambda_0 e^(-i alpha))
-  ok   k = -1: |e^(i phi) + lambda_0 e^(-i phi)|^2 = L^k (eta + 2 cos(2 phi - psi))  (eta = L + 1/L)
-  ok   k = -1: (1 + lambda_0) conj(e^(i phi) + lambda_0 e^(-i phi)) = e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)
-  ok   k = -1: L^(-k)[e^(-i phi) + L^(2k) e^(i phi) + 2 L^k cos(psi - phi)] = eta cos(phi) + 2 cos(phi - psi) + k i kappa_L sin(phi)
-  ok   eta + 2 cos(2 alpha - psi) = eta + 2((c^2 - s^2)(-t) + 2scy) = E_0 + s E_1  (c^2 = 1 - S)
-  ok   eta + 2 cos(-2 alpha - psi) = E_0 - s E_1
-  ok   phi = alpha: eta c + 2(-ct + sy) + i kappa_L s = c eta_0 + 2sy + i kappa_L s, so the first coordinate of e_+ is -(a_+ + i kappa_L b_+)
-  ok   phi = -alpha: eta c + 2(-ct - sy) - i kappa_L s = c eta_0 - 2sy - i kappa_L s, so the second coordinate of e_+ is -(a_- - i kappa_L b_-)
-  ok   (e^(i alpha) + lambda e^(-i alpha))(c eta_0 + 2sy + i kappa_L s) = (1 + lambda)(E_0 + s E_1)  (c^2 = 1 - S, y^2 = 1 - t^2)
-  ok   (e^(-i alpha) + lambda e^(i alpha))(c eta_0 - 2sy - i kappa_L s) = (1 + lambda)(E_0 - s E_1)
-  ok   <v, e_+> = v_+ conj(e_1) + v_- conj(e_2) - v_3 conj(e_3) = -A(v) + i kappa_L B(v) for e_+ = -(a_+ + i kappa_L b_+, a_- - i kappa_L b_-, 1)
-  ok   |A + i kappa B|^2 - |A - i kappa B|^2 = 4 kappa Im(A conj(B))  (A = A1 + i A2, B = B1 + i B2)
+Lemma 4.1.2 [lem:polar]
+  ok   (30) [eq:ctsy]: (ct + sy)(ct - sy) = t^2 - S  (c^2 = 1 - S, y^2 = 1 - t^2)
+  ok   e^(2 i phi) + e^(-2 i psi) = 2 e^(i (phi - psi)) cos(psi + phi), with zz = e^(i phi), w = e^(i psi)
+  ok   cos(psi) cos(alpha) - sin(psi) sin(alpha) = -(ct + sy) for cos(psi) = -t, sin(psi) = y
+  ok   first coordinate: N_+ e^(i alpha) = -(1/2) e^(i psi) E_+ (e^(2 i alpha) + e^(-2 i psi)) with E_+ = N_+/(ct + sy)
+  ok   second coordinate: N_- e^(-i alpha) = -(1/2) e^(i psi) E_- (e^(-2 i alpha) + e^(-2 i psi)) with E_- = N_-/(ct - sy)
+  ok   third coordinate: r = -(1/2) e^(i psi) E_3 (1 + e^(-2 i psi)) with E_3 = r/t
 
-Lemma 4.1.3 [lem:ids]
-  ok   (c eta_0 + 2sy)^2 + kappa_L^2 S = eta_0 (E_0 + s E_1)  (kappa_L^2 = eta^2 - 4, c^2 = 1 - S, y^2 = 1 - t^2)
-  ok   (c eta_0 - 2sy)^2 + kappa_L^2 S = eta_0 (E_0 - s E_1)
-  ok   hence a_+^2 + kappa_L^2 b_+^2 = (N_+/r)^2 eta_0/(E_0 + s E_1)
-  ok   and a_-^2 + kappa_L^2 b_-^2 = (N_-/r)^2 eta_0/(E_0 - s E_1)
-  ok   so (a) is N_+^2/(E_0 + s E_1) + N_-^2/(E_0 - s E_1) = r^2/eta_0; with N_+-^2 = (delta +- s sin(theta))/S and r^2 = Z/S (part (c)) this is 8 S c y eta_0 sin(theta) = 2 delta E_0 eta_0 - Z E_2
-  ok   2 delta E_0 eta_0 - Z E_2 = S eta_0 y^2 (eta + 2t) for Z = t eta_0/4, delta = (Z + S)/2  (c^2 = 1 - S, y^2 = 1 - t^2)
-  ok   consistency: 64(Z - delta^2) = y^2 (eta + 2t)^2 modulo Theta = 0, with delta from (23), Z = 2 delta - S, y^2 = 1 - t^2; by c^2 sin^2(theta) = Z - delta^2 this is the square of y(eta + 2t) = 8c sin(theta)
-  ok   (b) C = a_+ b_- + a_- b_+ = 2sc eta_0 varpi for varpi = N_+ N_-/(r^2 E_2)
-  ok   (b) a_+ b_- - a_- b_+ = 4 S y varpi
-  ok   (b) b_+ b_- = S varpi
-  ok   (c) Z = 2 delta - S = t eta_0/4 by (23)
-  ok   (c) delta = (Z + S)/2
-  ok   (c) r^2 = 2 delta/S - 1 = Z/S and 1 + r^2 = 2 delta/S  [eq:dict]
-  ok   (c) N_+^2 + N_-^2 = 2 delta/S for N_+-^2 = (delta +- s sin(theta))/S
-  ok   (c) N_+ N_- = (r^2 - 1)/(2c) = (delta - S)/(cS) for r^2 = 2 delta/S - 1
-  ok   (c) c^2 sin^2(theta) = 2 delta - delta^2 - S = Z - delta^2
-  ok   consistency of Lemma 4.1.1: N_+^2 N_-^2 = (N_+ N_-)^2, i.e. c^2 delta^2 - S (c^2 sin^2(theta)) = (delta - S)^2 with c^2 sin^2(theta) = Z - delta^2  (c^2 = 1 - S)
+Lemma 4.1.3 [lem:formsclosed]
+  ok   1 - (v + mu)(1 + lambda)/((v + lambda)(1 + mu)) = (mu - lambda)(v - 1)/((1 + mu)(v + lambda))
+  ok   the ratio of the two differences is -p_-/p_+ with p_+- = e^(+-i alpha) + lambda e^(-+i alpha)
+  ok   (q + 1)/(1 - q) at q = -p_-/p_+ is (p_+ - p_-)/(p_+ + p_-)
+  ok   (p_+ - p_-)/(p_+ + p_-) = -i (s/c) (lambda - 1)/(lambda + 1), with s = (zz - 1/zz)/(2i), c = (zz + 1/zz)/2
+  ok   (lambda - 1)(conj(lambda) + 1) = L (kappa_L + 2 i sin(psi)) for lambda = L e^(i psi)
+  ok   |lambda + 1|^2 = L (eta + 2 cos(psi)) = L eta_0
+  ok   -i (s/c)(kappa_L + 2iy)/eta_0 = (2y - i kappa_L)/k for k = c eta_0/s
+  ok   (34) [eq:Phinormal]: |<v, e_->|^2 - |<v, e_+>|^2 = -(2 kappa_L/k) Im((v_3 - V_+) conj(v_3 - V_-))
 
 Lemma 4.1.4 [lem:xicoords]
-  ok   Im[A(R_phi v) conj(B(R_phi v))] = Im[e^(i phi) xi_1 - e^(2 i phi) xi_2] with xi_1 = b_+ v_+ conj(v_3) + b_- v_3 conj(v_-), xi_2 = C v_+ conj(v_-)
+  ok   -Im((v_3 - V_+) conj(v_3 - V_-)) = Im(V_+ conj(v_3) + v_3 conj(V_-) - V_+ conj(V_-))
+  ok   under R_phi this becomes Im(e^(i phi)(V_+ conj(v_3) + v_3 conj(V_-)) - e^(2 i phi) V_+ conj(V_-))
 
 Section 4 [eq:range]: the interval is not empty
   ok   64 G_c(7/(8c)) = 64C^4 + 512C^3 - 1440C^2 + 1176C - 307 with C = c^2
@@ -234,54 +208,63 @@ Section 4 [eq:range]: the interval is not empty
   ok   cos^2(pi/10) = (5 + sqrt5)/8 > 9/10, since 5 > (11/5)^2
 
 Lemma 4.2.1 [lem:trace]
-  ok   Theta = t^2 (x^2 - 8 t^2 (1 - varsigma) T) for eta = t(Lambda + 2), m = 3 - 4S, S = varsigma t^2
+  ok   (35) [eq:Zdict]: Z - t^2 = t^2 x/4, Z + t^2 = t^2 (Lambda + 4)/4 for Z = t^2 Lambda/4
+  ok   (35): Z - S = t^2 (1 - varsigma)(rho + 4)/4 and 2Z + t^2 + S = t^2 T/2
+  ok   (35): vartheta = (Z - t^2)/(Z - S)
+  ok   (22) in these parameters: (Z - t^2)^2 - t^2 (t^2 - S)(2Z + t^2 + S) = t^4 (x^2 - 8 t^2 (1 - varsigma) T)/16
   ok   varsigma rho = rho - x
   ok   Lambda = rho + 4 - varsigma rho
   ok   Lambda - 4 varsigma = (1 - varsigma)(rho + 4)
   ok   T + varsigma rho = rho + 6 + 2 varsigma
   ok   8 t^2 = rho x/T
-  ok   (a) E_2 = t^2 (Lambda - 4 varsigma)^2/(1 - varsigma)
-  ok   (b) 8 delta = t^2 (Lambda + 4 varsigma)
-  ok   (c) h = rho x (Lambda + 2)^2/(8T)
-  ok   (c) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)
+  ok   (a) 8 delta = t^2 (Lambda + 4 varsigma)
+  ok   (b) h = rho x (Lambda + 2)^2/(8T)
+  ok   (b) at Lambda = 36/5: Lambda (Lambda - 4)^2 = 73.728 > 73.6 = 8(Lambda + 2)
 
 Lemma 4.2.2 [lem:constants]
-  ok   j = 2 S t^2/(Z - S)
-  ok   Z - S = t^2 (1 - varsigma)(rho + 4)/4
-  ok   G/c = eta_0^2 (1 - S/Z)/E_2 = Lambda/(rho + 4)
-  ok   c^2 sin^2(theta) = Z - delta^2 = y^2 t^2 (Lambda + 4)^2/64
-  ok   the bracket for cosh(2 beta_0): delta (E_0^2 + 16 S c^2 y^2) - S y^2 t^2 (Lambda + 4)(Lambda + 4S) = E_2 (Z - S + 2 S t^2)/2
-  ok   the same for independent Lambda, t, S (the trace relation is not needed): the difference is t^2 (Lambda + 4S)/4 times the expression displayed
-  ok   and that expression is 4 S y^2 ((Lambda + 4S) + 4(1 - S) - (Lambda + 4)) = 0
-  ok   T(rho + 4) + varsigma rho^2 = rho T_1 + 4T with T_1 = T + varsigma rho = rho + 6 + 2 varsigma
-  ok   the difference of the two sides divided by 8 varsigma rho^2 T is the displayed expression
-  ok   which equals (1 + varsigma) rho T_1 + (6 + 2 varsigma) T - varsigma rho^2 - T_1^2 = 0
-  ok   (8T - varsigma rho x)(T(rho + 4) + varsigma rho^2)^2 - 8T^3 (rho + 4)^2 = varsigma rho^2 (8T - rho x)(T + varsigma rho)^2
-  ok   c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2
+  ok   (38) [eq:jforms]: 2 S t^2/(Z - S) = varsigma rho^2/(T(rho + 4)) = j
+  ok   (38): 2 S t^2/(Z - t^2) = varsigma rho/T
+  ok   (ct - sy)^2 = (t^2 + S - 2St^2) - 2csty  (c^2 = 1 - S, y^2 = 1 - t^2)
+  ok   (ct + sy)^2 = (t^2 + S - 2St^2) + 2csty
+  ok   N_+^2 - N_-^2 = 2 sin(theta)/s = y(Z + t^2)/(sct) by 2ct sin(theta) = y(Z + t^2)
+  ok   S(m_+^2 + m_-^2) = (Z + S)(t^2 + S - 2St^2) - 2S(1 - t^2)(Z + t^2)
+  ok   (Z + S)(t^2 + S - 2St^2) - 2S(1 - t^2)(Z + t^2) = (t^2 - S)(Z - S + 2St^2)
+  ok   (sct/y)(m_-^2 - m_+^2) = 2(1 - S)t^2 (Z + S) - (Z + t^2)(t^2 + S - 2St^2)
+  ok   2(1 - S)t^2 (Z + S) - (Z + t^2)(t^2 + S - 2St^2) = (t^2 - S)(Z - t^2 + 2St^2)
+  ok   cosh(2 beta_0) = (t^2 - S)(Z - S + 2St^2)/(S * 2N_+N_- (t^2 - S)) = c(1 + 2St^2/(Z - S))
+  ok   sinh(2 beta_0) = y(Z - t^2 + 2St^2)/(sct * 2N_+N_-) = sy(Z - t^2 + 2St^2)/(t(Z - S))
+  ok   G = E_3^2 (t^2 - S)/(2N_+N_-) = cZ(t^2 - S)/(t^2 (Z - S)) for E_3^2 = Z/(St^2)
+  ok   G/c = Z(t^2 - S)/(t^2 (Z - S)) = Lambda/(rho + 4)
+  ok   (Z - t^2 + 2St^2)/(Z - S) = vartheta (1 + varsigma rho/T)
+  ok   consistency: c^2 (1 + j)^2 - 1 = varsigma y^2 vartheta^2 (1 + varsigma rho/T)^2
   ok   (r^2 - 1)(N_+^2 - N_-^2) - 4 r N_+ N_- = -(2(r^2 - 1)/(cs))(rs - c sin(theta)), with N_+^2 - N_-^2 = 2 sin(theta)/s, N_+ N_- = (r^2 - 1)/(2c), rs = sqrt(Z)
-  ok   the product: (Z - S)/(4 (Lambda + 4) t^2/8) vartheta (1 + varsigma rho/T) = x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
+  ok   the product: s(Z - S)/(4c^2 sin(theta)) * sinh(2 beta_0) = S(Z - t^2 + 2St^2)/(2c(Z + t^2)) for sin(theta) = y(Z + t^2)/(2ct)
+  ok   (Z - t^2 + 2St^2)/(Z + t^2) = x (rho + 6 + 2 varsigma)/((Lambda + 4) T)
   ok   c^2 j kappa_1 (1 - varsigma)(rho + 6 + 2 varsigma)/T = S x (rho + 6 + 2 varsigma)/(2 (Lambda + 4) T)
   ok   (1 - varsigma)(rho + 6 + 2 varsigma) = x + (1 - varsigma)(6 + 2 varsigma), and T minus this is 6 varsigma + 2 varsigma^2 
+
+Remark 4.2.3 [rem:meaning]
+  ok   j = 2St^2/(Z - S) = 2t^2/(r^2 - 1) for Z = S r^2
+  ok   (N_+^2 + N_-^2)/(2N_+N_-) = c(1 + r^2)/(r^2 - 1) = c(1 + 2/(r^2 - 1))
 
 Lemma 4.3.1 [lem:slices]
   ok   (b) |w + i kappa_L|^2 - L^4 |w - i kappa_L|^2 = -(L^4 - 1)[X^2 + (Y - Y_c)^2 - rho^2] with Y_c = kappa_L (L^4 + 1)/(L^4 - 1), rho = 2 kappa_L L^2/(L^4 - 1): the Apollonius disc |w + i kappa_L| >= L^2 |w - i kappa_L| has centre i Y_c and radius rho
   ok   (b) L^4 - 1 = L^2 kappa_L eta and L^2 + L^(-2) = eta^2 - 2  (eta = L + 1/L)
   ok   (b) hence Y_c = (L^2 + L^(-2))/eta = eta - 2/eta and rho = 2/eta
   ok   (b) the lowest point of D_g is i kappa_L^2/eta and the highest i eta
-  ok   (c) <M_w, M_w> = |a_+ - conj(w) b_+|^2 + |a_- + conj(w) b_-|^2 - 1 = (a_+^2 + a_-^2 - 1) + |w|^2 (b_+^2 + b_-^2) - 2X(a_+ b_+ - a_- b_-)
-  ok   (c) with Lemma 4.1.3(a): <M_w, M_w> = (b_+^2 + b_-^2)(|w|^2 - kappa_L^2) - 2X(a_+ b_+ - a_- b_-)
-  ok   (31) [eq:wmeaning]: <v, e_->/<v, e_+> = (-A - i kappa B)/(-A + i kappa B) = (w + i kappa)/(w - i kappa) for w = A/B
+  ok   (c) the norm of the polar vector: (E_3^2/4)(|1 + zeta|^2/E_+^2 + |1 - zeta|^2/E_-^2) - 1 = G((1 + |zeta|^2) cosh(2 beta_0) + 2d sinh(2 beta_0)) - 1 with E_3^2/E_+-^2 = 2G e^(+-2 beta_0)
+  ok   (a) v_3 - (1 + zeta_1)V_+/2 - (1 - zeta_1)V_-/2 = (V_+ - V_-)(zeta(v) - zeta_1)/2
+  ok   (a) 2y - k zeta_+ = i kappa_L
+  ok   (41) [eq:wmeaning]: (zeta - zeta_-)/(zeta - zeta_+) = (w + i kappa_L)/(w - i kappa_L) for zeta = (2y - w)/k
+  ok   (40) [eq:line]: zeta(v) = zeta is V_+(1 + zeta) + V_-(1 - zeta) = 2v_3
 
 Section 4.3.1 [ssec:normslice]
-  ok   (k + 2y - w) b_+ v_+ + (k - 2y + w) b_- v_- = 1 times 2 is (32) [eq:line]
-  ok   a_+ = (k + 2y) b_+ for k = c eta_0/s
-  ok   a_- = (k - 2y) b_-
-  ok   (36) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3
-  ok   (35) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h
-  ok   (37) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)
+  ok   (45) [eq:Dm]: 6y^2 + 12/h <= 9 - 6t^2 for h >= 4, because 12/4 = 3
+  ok   (44) [eq:Om]: (3/2)(4y^2 + Y_c^2) + 12/h = (3/2) h + 18/h - 6 t^2 with Y_c^2 = h - 4 + 4/h
+  ok   (46) [eq:Hm]: 6y^2 + (5/8) Y_c^2 + 12/h = 7/2 - 6t^2 + (5/8) h + 29/(2h)
 
 Lemma 4.4.1 [lem:key]
-  ok   (38) [eq:Om0]
+  ok   (47) [eq:Om0]
   ok   4 rho Lambda/(rho + 4) at rho = 8h/q is 8 Lambda h/(2h + q)
   ok   (1 - varsigma) T = (1 - varsigma)(Lambda + 4 - 2(1 - varsigma))
   ok   h = 4, Lambda = 6 - u: left side
@@ -298,7 +281,7 @@ Lemma 4.4.1 [lem:key]
   ok   at Lambda = 4 these are < 5/2 and = 5/2
 
 Proposition 4.4.2 [prop:nustar]
-  ok   (39) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S
+  ok   (48) [eq:nu]: c G (1 + W/k^2) = Lambda/(rho + 4) (1 + varsigma (W - eta_0^2)/Lambda^2) with k^2 = c^2 eta_0^2/S
   ok   (1 - kappa*(1 + j(1 + kappa_1))) T (rho + 4)^2/varsigma
   ok   (10/9)(8(Lambda + 2)/Lambda + 4(Lambda - 4))/(16(Lambda + 4))
   ok   the last function is > 26 at 4 and > 9 at 36/5, and its second derivative 3 - (5/18)(6 Lambda + 1) is < 0 on [4, 36/5]
@@ -316,7 +299,7 @@ Lemma 4.5.1 [lem:circle]
   ok   e^2 ((d cos + epsilon sin)^2 + sin^2) - d^2 cos^2 is the square of d epsilon cos + e^2 sin
 
 Lemma 4.5.3 [lem:reduce]
-  ok   7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (41) for t^2 = h/(Lambda + 2)^2
+  ok   7/2 - 6t^2 + (5/8) h + 29/(2h) - eta_0^2 = Q of (50) for t^2 = h/(Lambda + 2)^2
   ok   1 - Lambda/(rho + 4) = varsigma vartheta and Lambda/(rho + 4) = vartheta Lambda/rho
   ok   6 + 3/(1 - 1/10) = 28/3; (4)/(28/3)^2 = 9/196; 4*2/(28/3) = 6/7; 15 * 64 < 31^2, so sqrt15/4 < 31/32
   ok   (1 - varsigma vartheta^2) = (Lambda + 4 varsigma vartheta)/(rho + 4)
@@ -355,4 +338,4 @@ Proposition 4.5.5 [prop:twovar]
   ok   Case 3: the logarithmic derivatives
   ok   Case 3: e^(u/3) <= 1/(1 - u/3) <= 1 + u/2 for 0 <= u <= 1 (equality at 1), and 2.907/2 < 1.816
 
-284 checks, all passed.
+267 checks, all passed.
